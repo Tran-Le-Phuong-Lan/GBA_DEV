@@ -429,6 +429,22 @@ void win_textbox(int bgnr, int left, int top, int right, int bottom, int bldy)
             
             - after putting down the meeple, as the game rule (1 meeple /1 carcassonne game tile), the game state must be `GET_TILE`. BUT before exit to `GET_TILE`, we must update the cursor/screen relative position and the background scroll positions as in  `MEEPLE_EXPLORE` - `KEY_B`
 
+            - TODO
+
+                - check the condition whether the meeple is allowed to put downed?
+
+                - when valid put-down, check whether the related feature is gonna be merged?
+
+                    - if merged, update all the meeples relating to this feature - to point for the same feature root
+
+                    - if not, check whether the feature finished?
+
+                        - if yes, let the meeple be retreived -> point count immediately for the owner of the meeple
+
+                        - if not, continue the game loop `GET_TILE`
+
+                - SOLUTION: 1 player structure (see [`player_data.h`](./include/player_data.h)) 
+
 
         - to not put down a meeple, `KEY_B` 
             

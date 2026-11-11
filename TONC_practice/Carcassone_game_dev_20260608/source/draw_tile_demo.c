@@ -3085,7 +3085,7 @@ void game_loop()
 	// POINT COUNT 
 	// ===
 	// === reg, bg 1
-	BG_POINT prev_bg1_pt;
+	// BG_POINT prev_bg1_pt;
 	AFF_SRC_EX asx_prev;
 	BG_POINT bg1_pt_prev;
 	// (virtual/conceptual) carcassonne map - upper layer
@@ -3101,6 +3101,11 @@ void game_loop()
 	u32 field_points =0, prev_field_points =0;
 	u32 fcity_points=0, fstr_points=0;
 	u32 ufcity_points=0, ufstr_points=0;
+	// TODO
+	// player
+	PLAYER players[1];
+	players[0].cur_meeple = 0;
+	players[0].remained_meeple = 7;
 
 	// === 
 	// FEATURE REPORT 
@@ -4212,6 +4217,11 @@ void game_loop()
 				y = INIT_OBJ_Y;
 				// 3. change current_game_state (because of not allowing putting down another meeple)
 				current_game_state = GET_TILE;
+
+				// player data registration
+				// TODO
+				players[0].cur_meeple = players[0].cur_meeple +1;
+				players[0].remained_meeple = players[0].remained_meeple -1;
 				
 
 			}
@@ -4451,14 +4461,16 @@ void game_loop()
 		// 	amount_type_features_percatile[str_idx],eoflgs[str_idx*4+0], eoflgs[str_idx*4+1], eoflgs[str_idx*4+2], eoflgs[str_idx*4+3]
 		// 	);
 		
-		tte_printf("#{es;P}tid-ct_x/y-left-oc/fc-ost/fst-of/ff:\n%d-%ld/%ld-%d/%d-%d/%d-%d/%d-%d/%d\npoints-field:%d-fc:%d-fstr:%d\n-ufc:%d-ufstrs:%d",
+		// TODO
+		tte_printf("#{es;P}tid-ct_x/y-left-oc/fc-ost/fst-of/ff:\n%d-%ld/%ld-%d/%d-%d/%d-%d/%d-%d/%d\npoints-field:%d-fc:%d-fstr:%d\n-ufc:%d-ufstrs:%d-meeple/left:%d/%d",
 			rand_cat_id, ctile_idx, ctile_idy,
 			carcassonne_number_of_tiles, CAR_TILES_MAX, 
 			num_game_cities, num_game_fcities,
 			num_game_strs, num_game_fstrs,
 			num_game_fds, num_game_ffds,
 			field_points, fcity_points, fstr_points,
-			ufcity_points, ufstr_points
+			ufcity_points, ufstr_points,
+			players[0].cur_meeple, players[0].remained_meeple
 			);
 		
 		// POINT COUNT

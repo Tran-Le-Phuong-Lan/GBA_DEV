@@ -7,6 +7,7 @@ extern "C" {
 
 #include "carcas_infos.h"
 #include "feature_tracking.h"
+#include "player_data.h"
 
 #ifdef __cplusplus
 };
