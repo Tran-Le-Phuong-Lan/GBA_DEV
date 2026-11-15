@@ -3076,6 +3076,15 @@ void copy_graphic_arrays (CAS_TILE_MAP* arr_sc, int arr_sz_sc, CAS_TILE_MAP* arr
 		}
 	}
 }
+
+COORD_2D convert_1D_to_2D_coord (s32 coord_1D, u32 map_width)
+{
+	COORD_2D result;
+	result.x = coord_1D % map_width;
+	result.y = coord_1D / map_width;
+	return result;
+}
+
 // === 
 // 0. MAIN GAME LOOP
 // ===
@@ -3106,6 +3115,7 @@ void game_loop()
 	PLAYER players[1];
 	players[0].cur_meeple = 0;
 	players[0].remained_meeple = 7;
+
 
 	// === 
 	// FEATURE REPORT 
@@ -4201,28 +4211,157 @@ void game_loop()
 			if (key_hit(KEY_A))
 			{
 				// TODO
-				// put down a meeple.
-				// 1. update the graphic info for bg1 about meeple
-				// draw something on the bg1
 				u32 meeple_x=0, meeple_y=0;
 				meeple_x = (x-obj_x_min)/8;
 				meeple_y = (y-obj_y_min)/8;
-				// in tiles-bg1.s, index of meeple tile is the 12.
-				carcassonne_full_map_layer1_graphic_meeple[carcassonne_number_of_tiles-1][(meeple_y)*3 + meeple_x]= 12;
-				// 2. update the bg scroll position, and the correct cursor relative to screen position
-				asx = asx_prev;
-				bg1_pt= bg1_pt_prev;
-					// set the obj position back to original
-				x = INIT_OBJ_X;
-				y = INIT_OBJ_Y;
-				// 3. change current_game_state (because of not allowing putting down another meeple)
-				current_game_state = GET_TILE;
+				// to use with func `create_cartilemap_node`
+				u16 meeple_nodes_sz= 10;
+				GAME_FEATURE_NODE_ptr meeple_nodes[meeple_nodes_sz];
 
 				// player data registration
 				// TODO
-				players[0].cur_meeple = players[0].cur_meeple +1;
-				players[0].remained_meeple = players[0].remained_meeple -1;
-				
+				// at the current meeple 
+				// 1. check which feature the meeple wants to claim, create the feature node for the meeple
+				u16 meeple_tile_vram_id = cas_tile_map_id[rand_cat][meeple_y*3 + meeple_x] + CAR_TILE_OFFSET_IN_VRAM;
+				GAME_FEATURES meeple_feature_type = meeple_tile_vram_description[meeple_tile_vram_id];
+				COORD_2D meeple_position;
+				meeple_position = convert_1D_to_2D_coord(carcassonne_full_map[carcassonne_number_of_tiles-1].car_map_coord, CAR_MAP_WIDTH_x);
+				init_cartilemap_node_array(meeple_nodes,meeple_nodes_sz);
+				u32 node_idx_link_meeple = 0;
+				switch (meeple_feature_type)
+				{
+					case CITY:
+						{
+							create_cartilemap_node(feature_end_open_flgs, feature_end_open_flgs_width, (u16)meeple_feature_type,
+													rand_cat_id, meeple_position, 
+													meeple_nodes, meeple_nodes_sz);
+							// 1.2 need to link the meeple to the correct node based on the meeple position
+							// on the current carcassonne tile, only if there are multiple nodes of the same feature
+							// on the current carcasonne tile.
+							if (amount_type_features_percatile[(u16)meeple_feature_type] > 1)
+							{
+								// according to the game carcassonne graphic,
+								// if there are more than two nodes of the same feature exists,
+								// the tile that meeple claim of the feature 
+								// can NEVER be in the middle.
+								// In other word, in this case,
+								// the position of the meeple should match with the opening 
+								// direction of the node.
+								for (node_idx_link_meeple=0; node_idx_link_meeple<4; node_idx_link_meeple++)
+								{
+									if (((meeple_nodes[node_idx_link_meeple]->child_top_lk) != (&end_node))
+										&& (meeple_y==0))
+									{
+										break;
+									}
+									if (((meeple_nodes[node_idx_link_meeple]->child_r_lk) != (&end_node))
+										&& (meeple_x==2))
+									{
+										break;
+									}
+									if (((meeple_nodes[node_idx_link_meeple]->child_bot_lk) != (&end_node))
+										&& (meeple_y==2))
+									{
+										break;
+									}
+									if (((meeple_nodes[node_idx_link_meeple]->child_l_lk) != (&end_node))
+										&& (meeple_x==0))
+									{
+										break;
+									}
+
+								}
+							}
+							break;
+						}
+					default:
+						{
+							// at the moment, not allow to put the meeple down,
+						}
+
+				}
+				// 2. sweep through the corresponding unfinished+finished feature structure
+					// check whether there are any valid put-down meeple,
+					// if not indicate the invalid, and continue the game in phase `MEEPLE_DECISION`
+				if (meeple_nodes[0]==NULL)
+				{
+					
+					current_game_state = MEEPLE_DECISION;
+
+					// load the cas graphics into the buffer of the cursor: the shaded
+					for (cas_r = 0; cas_r < 3; cas_r++)
+					{
+						for (cas_col=0; cas_col<3; cas_col++)
+						{
+							if (cas_r == 0 && cas_col == 0)
+							{
+								// arrow TID = 10 [index in tiles-bg1.s file]
+								//				  CBB TILE_index
+								memcpy32(&tile_mem[4][cas_r*8 + cas_col*2], 
+									&elem_bg1_tile_set[11], 
+									16 // 1 DTILE = 16 x u32
+								);						
+							}
+							else
+							{
+								//  transparent tile
+								//				  CBB TILE_index
+								memcpy32(&tile_mem[4][cas_r*8 + cas_col*2], 
+									&elem_bg1_tile_set[0], 
+									16 // 1 DTILE = 16 x u32
+								);					
+							}
+
+						}
+					}
+				}
+				else
+				{
+					// TODO
+					// to check whether the feature node belong to the feature structure
+					// 3. sweep through all the used meeple to see
+					// whether the feature structure is already owned.
+					// 4. decide
+					// 	if not, register the feature structure to the meeple
+					//	and change the meeple status of the player.
+					players[0].cur_meeple = players[0].cur_meeple +1;
+					players[0].remained_meeple = players[0].remained_meeple -1;
+					// 	if yes, indicate x side for not allowing.
+					// 5. continue the loop.
+
+					// put down a meeple.
+					// 1. update the graphic info for bg1 about meeple
+					// draw something on the bg1
+					// in tiles-bg1.s, index of meeple tile is the 12.
+					carcassonne_full_map_layer1_graphic_meeple[carcassonne_number_of_tiles-1][(meeple_y)*3 + meeple_x]= 12;
+					
+					// delete the `meeple_nodes`
+					switch (meeple_feature_type)
+					{
+						case CITY:
+							{
+								u32 iter=0;
+								for (iter=0; iter<amount_type_features_percatile[(u16)meeple_feature_type]; iter++)
+								{
+									free(meeple_nodes[iter]);
+								}
+								break;
+							}
+						default:
+							break;
+					}
+					init_cartilemap_node_array(meeple_nodes,meeple_nodes_sz);
+					
+					// 2. update the bg scroll position, and the correct cursor relative to screen position 
+					// before exiting to `GET_TILE` 
+					asx = asx_prev;
+					bg1_pt= bg1_pt_prev;
+						// set the obj position back to original
+					x = INIT_OBJ_X;
+					y = INIT_OBJ_Y;
+					// 3. change current_game_state (because of not allowing putting down another meeple)
+					current_game_state = GET_TILE;
+				}
 
 			}
 
@@ -4448,6 +4587,8 @@ void game_loop()
 			|| prev_field_points != field_points
 			) 
 		{
+
+		// TODO
 		// cpt =city per tile
 		// oc = open game city
 		// fc = finised game city
@@ -4461,7 +4602,6 @@ void game_loop()
 		// 	amount_type_features_percatile[str_idx],eoflgs[str_idx*4+0], eoflgs[str_idx*4+1], eoflgs[str_idx*4+2], eoflgs[str_idx*4+3]
 		// 	);
 		
-		// TODO
 		tte_printf("#{es;P}tid-ct_x/y-left-oc/fc-ost/fst-of/ff:\n%d-%ld/%ld-%d/%d-%d/%d-%d/%d-%d/%d\npoints-field:%d-fc:%d-fstr:%d\n-ufc:%d-ufstrs:%d-meeple/left:%d/%d",
 			rand_cat_id, ctile_idx, ctile_idy,
 			carcassonne_number_of_tiles, CAR_TILES_MAX, 

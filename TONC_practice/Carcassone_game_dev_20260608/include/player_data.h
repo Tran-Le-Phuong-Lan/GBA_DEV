@@ -24,4 +24,6 @@ typedef struct PLAYER
 
 } ALIGN4 PLAYER, *PLAYER_ptr;
 
+extern GAME_FEATURES meeple_tile_vram_description[29];
+
 #endif

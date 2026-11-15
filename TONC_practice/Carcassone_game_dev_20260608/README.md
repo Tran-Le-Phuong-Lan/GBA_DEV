@@ -271,6 +271,29 @@ void win_textbox(int bgnr, int left, int top, int right, int bottom, int bldy)
 
 - To track all strees, cities, fields created during the games
 
+<a id="feature-end-open-flgs"></a>
+
+- at the current carcassonne tile, the information of how many street / city nodes and their corresponding open/closed direction is stored in `amount_type_features_percatile` - `feature_end_open_flgs`.
+
+    - The information in both `amount_type_features_percatile` - `feature_end_open_flgs` are kept until the game phase is changed to another `GET_TILE`. Both share the same concept `city_idx = 0, str_idx= 1;`
+
+    - `amount_type_features_percatile` is 1D array of size 2, each element shows how many streets/cities on the current cacarssonne tile. This array is calculated based on `feature_end_open_flgs` by the func `report_amount_features_per_cartilemap`
+
+    -  `feature_end_open_flgs` is 1D array whose data is organized as if 2D. with `feature_end_open_flgs_width = 10;`
+
+    ```
+        @ line 3125 in file `./source/draw_tile_demo.c`
+        // 0xffff = no info
+		// 0xTRBL; 1=end, 0=open
+		// for example, 0x0000 = all sides are open; 0x1010= only T and B are open
+		// feature_end_open_flgs is 2D array, index as row*width+col
+		// feature_end_open_flgs[0][10] = feature_end_open_flgs[0*feature_end_open_flgs_width + i] (i=0..9) : CITY
+            // BUT in the game context, only the first 4 of 10, contains meaning full information
+		// feature_end_open_flgs[1][10] = feature_end_open_flgs[0*feature_end_open_flgs_width + i] (i=0..9) : STREET
+            // BUT in the game context, only the first 4 of 10, contains meaning full information
+		// feature_flgs_size = number feature type (i.e CITY, STREET) * feature_end_open_flgs_width
+    ```
+
 - To implement the feature tracking (street, city, church, field) in carcassonne games:
 
     - Solution: 
@@ -432,6 +455,10 @@ void win_textbox(int bgnr, int left, int top, int right, int bottom, int bldy)
             - TODO
 
                 - check the condition whether the meeple is allowed to put downed?
+
+                    - check which feature the meeple wants to claim (city/ street/ field, etc): using `carcassonne_full_map` to extract `car_tid` to be used idexing into `cas_tile_map_id`.
+
+                    - ? reuse feature tracking functions: create the corresponding node -> check whether the node existing in any existing feature -> allowed to put down meeple = register the feature to the meeple. [see](#feature-end-open-flgs). The reused from feature tracking, `feature_end_open_flgs` - `amount_type_features_percatile` , `create_cartilemap_node`, and `node_exist_return_node`
 
                 - when valid put-down, check whether the related feature is gonna be merged?
 
