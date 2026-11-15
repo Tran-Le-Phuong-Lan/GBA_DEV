@@ -62,3 +62,33 @@ GAME_FEATURES meeple_tile_vram_description[29] = // manual update
     // 28
     MEEPLE_TILE
 };
+
+void init_meeple_data(MEEPLE_DATA_ptr meeple_arr)
+{
+    u32 iter=0;
+    for (iter=0; iter< 7; iter++)
+    {
+        meeple_arr[iter].pos.x = -1;
+        meeple_arr[iter].pos.y = -1;
+        meeple_arr[iter].owned_feature_type =NA_FEATURE;
+        meeple_arr[iter].owned_feature_root.root =NULL;
+    }
+}
+
+void init_player(PLAYER_ptr player)
+{
+    player->cur_meeple = 0;
+    player->remained_meeple = 7;
+    init_meeple_data(player->player_meeples);
+    player->points = 0;
+
+}
+
+void init_players(PLAYER_ptr players_arr, u32 players_arr_sz)
+{
+    u32 iter=0;
+    for(iter=0; iter<players_arr_sz; iter++)
+    {
+        init_player(&players_arr[iter]);
+    }
+}

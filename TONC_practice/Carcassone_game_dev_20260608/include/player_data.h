@@ -8,7 +8,7 @@
 typedef struct MEEPLE_DATA
 {
 	// position
-    COORD_2D  x,y;
+    COORD_2D  pos;
     // owns which feature
     GAME_FEATURES owned_feature_type;
     // root of the owned feature
@@ -21,8 +21,13 @@ typedef struct PLAYER
     u8 cur_meeple;
     u8 remained_meeple;
 	MEEPLE_DATA player_meeples[7];
+    u32 points;
 
 } ALIGN4 PLAYER, *PLAYER_ptr;
+
+void init_meeple_data(MEEPLE_DATA_ptr meeple_arr);
+void init_player(PLAYER_ptr player);
+void init_players(PLAYER_ptr players_arr, u32 players_arr_sz);
 
 extern GAME_FEATURES meeple_tile_vram_description[29];
 

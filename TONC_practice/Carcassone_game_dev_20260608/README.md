@@ -458,7 +458,7 @@ void win_textbox(int bgnr, int left, int top, int right, int bottom, int bldy)
 
                     - check which feature the meeple wants to claim (city/ street/ field, etc): using `carcassonne_full_map` to extract `car_tid` to be used idexing into `cas_tile_map_id`.
 
-                    - ? reuse feature tracking functions: create the corresponding node -> check whether the node existing in any existing feature -> allowed to put down meeple = register the feature to the meeple. [see](#feature-end-open-flgs). The reused from feature tracking, `feature_end_open_flgs` - `amount_type_features_percatile` , `create_cartilemap_node`, and `node_exist_return_node`
+                    - ? reuse feature tracking functions: create the corresponding node -> check whether the node existing in any existing feature -> allowed to put down meeple = register the feature to the meeple. [see](#feature-end-open-flgs). The reused from feature tracking, `feature_end_open_flgs` - `amount_type_features_percatile` , `create_cartilemap_node` -> `node_exist_return_node`, `track_game_cities`, `track_game_fcities`
 
                 - when valid put-down, check whether the related feature is gonna be merged?
 
