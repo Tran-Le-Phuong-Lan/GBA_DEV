@@ -474,7 +474,13 @@ void win_textbox(int bgnr, int left, int top, int right, int bottom, int bldy)
 
                             - The meeple put down has the wrong direction claim! 
 
-                            - at `PUT_DOWN_TILE`, even though we are only allow points for finished cities claimed by player. The game allows player to gain point when a street is finished ! BUT THIS ONLY HAPPENS when The meeple put down has the wrong direction claim! got retrieved. ???
+                                - **DEBUG**: by showing the information of which node the meeple is linked to!
+                                            -> even thoug the citi is finished, when the meeple is put on it, the meeple found the citi in the unfinished array instead of the finished array? Why
+                                            -> because the condition inside the `for(iter=0; iter<meeple_ufeature_arr_sz; iter++)` is WRONG! -> apply the same changes to fix the bug in unfinished feature sweep to the finished feature sweep. it seems to work at the moment. There is still BUGS !
+                                            
+                            - at `PUT_DOWN_TILE`, after two meeple successfully putting down, the player somehow gains 
+
+                                
                         
                         - MISSING   
 
