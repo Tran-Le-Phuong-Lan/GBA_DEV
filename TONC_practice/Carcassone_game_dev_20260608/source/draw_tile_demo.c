@@ -3990,19 +3990,22 @@ void game_loop()
 							delete_array_finished_structures(track_game_fstrs, track_game_fstrs_sz);
 							init_array(encountered_fstrs, track_game_fstrs_sz);
 								
-								// TODO
 								// MEEPLE
 								// === RETRIEVE?
+							// TODO
+								// when the feature is merged, the meeples which owns the cities related
+								// to the merged feature, must be updated
 							// Check among all meeple, whether any of them have a finished feature related to the just-put-down tile. 
 							u32 iter_meeple=0, idx_fcity=0; // each player has 7 meeples
+							bool retrieve_meeple=false;
 							for (iter_meeple=0; iter_meeple < 7; iter_meeple++)
 							{
-								if(players[0].player_meeples[meeple_iter].owned_feature_type != NA_FEATURE)
+								if(players[0].player_meeples[iter_meeple].owned_feature_type != NA_FEATURE)
 								{
 									GAME_FEATURE_NODE_START *features_arr = NULL;
 									u16 features_arr_sz = 0;
 
-									switch(players[0].player_meeples[meeple_iter].owned_feature_type)
+									switch(players[0].player_meeples[iter_meeple].owned_feature_type)
 									{
 										case CITY:
 											features_arr = track_game_fcities;
@@ -4018,7 +4021,7 @@ void game_loop()
 										u32 iter_fcities =0;
 										for(iter_fcities=0; iter_fcities<features_arr_sz; iter_fcities++)
 										{
-											if (players[0].player_meeples[meeple_iter].owned_feature_root == features_arr[iter_fcities])
+											if (players[0].player_meeples[iter_meeple].owned_feature_root.root == features_arr[iter_fcities].root)
 											{
 												retrieve_meeple = true;
 												s32 iter_idx =0;
@@ -4048,12 +4051,13 @@ void game_loop()
 									if (retrieve_meeple)
 									{
 										// let player retrieve the meeple
-										players[0].player_meeples[meeple_iter].owned_feature_type = NA_FEATURE;
-										players[0].player_meeples[meeple_iter].owned_feature_root = NULL;
+										players[0].player_meeples[iter_meeple].owned_feature_type = NA_FEATURE;
+										players[0].player_meeples[iter_meeple].owned_feature_root.root = NULL;
 										players[0].cur_meeple = players[0].cur_meeple -1;
 										players[0].remained_meeple = players[0].remained_meeple +1;
 											// delete the meeple
-										carcassonne_full_map_layer1_graphic_meeple[carcassonne_number_of_tiles-1][(players[0].player_meeples[meeple_iter].pos.y)*3 + players[0].player_meeples[meeple_iter].pos.x]= 0;
+										
+										carcassonne_full_map_layer1_graphic_meeple[players[0].player_meeples[iter_meeple].carcasonne_tile_pos][(players[0].player_meeples[iter_meeple].pos.y)*3 + players[0].player_meeples[iter_meeple].pos.x]= 0;
 											// reset the condition
 										retrieve_meeple = false;
 									}
@@ -4300,6 +4304,9 @@ void game_loop()
 			if (key_hit(KEY_A))
 			{
 				bool MEEPLE_PUT_DOWN_VALID = false;
+				GAME_FEATURE_NODE_START meeple_owned_feature;
+				meeple_owned_feature.root=NULL;
+				bool from_finished_feature = false;
 				// TODO
 				u32 meeple_x=0, meeple_y=0;
 				meeple_x = (x-obj_x_min)/8;
@@ -4380,7 +4387,8 @@ void game_loop()
 				// 2. sweep through the corresponding unfinished+finished feature structure
 					// check whether there are any valid put-down meeple,
 					// if not indicate the invalid, and continue the game in phase `MEEPLE_DECISION`
-				if (meeple_nodes[0]==NULL)
+				if ((meeple_nodes[0]==NULL)
+					|| (node_idx_link_meeple==4))
 				{
 					MEEPLE_PUT_DOWN_VALID = false;
 				}
@@ -4390,9 +4398,6 @@ void game_loop()
 					// to check whether the feature node belong to the feature structure
 					// 3. sweep through all the used meeple to see
 					// whether the feature structure is already owned.
-					GAME_FEATURE_NODE_START meeple_owned_feature;
-					meeple_owned_feature.root=NULL;
-					bool from_finished_feature = false;
 					GAME_FEATURE_NODE_START *meeple_ufeature_arr = NULL, *meeple_ffeature_arr = NULL;
 					u16 meeple_ufeature_arr_sz= 0, meeple_ffeature_arr_sz= 0;
 						// to check whether the feature node belong to the feature structure
@@ -4464,47 +4469,60 @@ void game_loop()
 						{
 							// found_node_cond = node_exist_return_node(fcity_arr[iter_fc].root, temp_node, &found_node);
 							meeple_found_node_cond=node_exist_return_node(meeple_ffeature_arr[iter].root, meeple_nodes[node_idx_link_meeple], &meeple_found_node);
-							s32 iter_idx =0;
-							for (iter_idx=0; iter_idx< 4; iter_idx++)
+							
+							if (meeple_found_node_cond!=NULL)
 							{
-								if (idx_just_fcity[iter_idx]== iter)
+
+								s32 iter_idx =0;
+								for (iter_idx=0; iter_idx< 4; iter_idx++)
 								{
-									break;
-								}
-							}
-							if ((meeple_found_node_cond!=NULL)
-								&& (iter_idx==4))
-							{
-								MEEPLE_PUT_DOWN_VALID = true;
-								if (amount_type_features_percatile[(u16)meeple_feature_type] > 1)
-								{
-									if(meeple_node_open_dir==TOP)
+									if (idx_just_fcity[iter_idx]== iter)
 									{
-										meeple_found_node->child_top_lk != &end_node;
-										meeple_owned_feature.root = meeple_ffeature_arr[iter].root;
-										break;
-									}
-									if(meeple_node_open_dir==RIGHT)
-									{
-										meeple_found_node->child_r_lk != &end_node;
-										meeple_owned_feature.root = meeple_ffeature_arr[iter].root;
-										break;
-									}
-									if(meeple_node_open_dir==BOT)
-									{
-										meeple_found_node->child_bot_lk != &end_node;
-										meeple_owned_feature.root = meeple_ffeature_arr[iter].root;
-										break;
-									}
-									if(meeple_node_open_dir==LEFT)
-									{
-										meeple_found_node->child_l_lk != &end_node;
-										meeple_owned_feature.root = meeple_ffeature_arr[iter].root;
 										break;
 									}
 								}
-								else{
-									meeple_owned_feature.root = meeple_ffeature_arr[iter].root;
+								if (iter_idx==4)
+								{
+									// the finished cities has never been claimed before
+									// the current meeple takes it
+									MEEPLE_PUT_DOWN_VALID = true;
+									if (amount_type_features_percatile[(u16)meeple_feature_type] > 1)
+									{
+										if(meeple_node_open_dir==TOP)
+										{
+											meeple_found_node->child_top_lk != &end_node;
+											meeple_owned_feature.root = meeple_ffeature_arr[iter].root;
+											break;
+										}
+										if(meeple_node_open_dir==RIGHT)
+										{
+											meeple_found_node->child_r_lk != &end_node;
+											meeple_owned_feature.root = meeple_ffeature_arr[iter].root;
+											break;
+										}
+										if(meeple_node_open_dir==BOT)
+										{
+											meeple_found_node->child_bot_lk != &end_node;
+											meeple_owned_feature.root = meeple_ffeature_arr[iter].root;
+											break;
+										}
+										if(meeple_node_open_dir==LEFT)
+										{
+											meeple_found_node->child_l_lk != &end_node;
+											meeple_owned_feature.root = meeple_ffeature_arr[iter].root;
+											break;
+										}
+									}
+									else{
+										meeple_owned_feature.root = meeple_ffeature_arr[iter].root;
+									}
+
+								}
+								else
+								{
+									// the finished cities has been claimed before
+									// the current meeple CAN NOT take it
+									MEEPLE_PUT_DOWN_VALID = false;
 								}
 								
 							}
@@ -4531,82 +4549,57 @@ void game_loop()
 								}
 							}
 						}
-						if (!another_meeple_owned_feature)
+						if (another_meeple_owned_feature)
+						{
+							MEEPLE_PUT_DOWN_VALID = false;
+						}
+						else
 						{
 							MEEPLE_PUT_DOWN_VALID = true;
 						}
 					}
-
-					if (!MEEPLE_PUT_DOWN_VALID)
+				}
+				if (MEEPLE_PUT_DOWN_VALID)
+				{
+					if (from_finished_feature)
 					{
-						
-						current_game_state = MEEPLE_DECISION;
-
-						// load the cas graphics into the buffer of the cursor: the shaded
-						for (cas_r = 0; cas_r < 3; cas_r++)
-						{
-							for (cas_col=0; cas_col<3; cas_col++)
-							{
-								if (cas_r == 0 && cas_col == 0)
-								{
-									// arrow TID = 10 [index in tiles-bg1.s file]
-									//				  CBB TILE_index
-									memcpy32(&tile_mem[4][cas_r*8 + cas_col*2], 
-										&elem_bg1_tile_set[11], 
-										16 // 1 DTILE = 16 x u32
-									);						
-								}
-								else
-								{
-									//  transparent tile
-									//				  CBB TILE_index
-									memcpy32(&tile_mem[4][cas_r*8 + cas_col*2], 
-										&elem_bg1_tile_set[0], 
-										16 // 1 DTILE = 16 x u32
-									);					
-								}
-
-							}
-						}
+						// the player has points, 
+						// but no need register the meeple,
+						// or change the player meeple status
+						players[0].points = players[0].points +1;
 					}
 					else
 					{
-					
-						if (from_finished_feature)
-						{
-							// the player has points, 
-							// but no need register the meeple,
-							// or change the player meeple status
-							players[0].points = players[0].points +1;
-						}
-						else
-						{
 
-							u32 meeple_iter=0;
-							for (meeple_iter=0; meeple_iter < 7; meeple_iter++)
+						u32 meeple_iter=0;
+						for (meeple_iter=0; meeple_iter < 7; meeple_iter++)
+						{
+							if (players[0].player_meeples[meeple_iter].owned_feature_type == NA_FEATURE)
 							{
-								if (players[0].player_meeples[meeple_iter].owned_feature_type == NA_FEATURE)
-								{
-									break;
-								}
-								
-							}
-							if (meeple_iter<7)
-								// there is empty meeple to register this feature
-							{
-								players[0].player_meeples[meeple_iter].owned_feature_type = meeple_feature_type;
-								players[0].player_meeples[meeple_iter].owned_feature_root.root = meeple_owned_feature.root;	
-								players[0].player_meeples[meeple_iter].pos.y = 	meeple_y;
-								players[0].player_meeples[meeple_iter].pos.x = 	meeple_x;		
-								players[0].cur_meeple = players[0].cur_meeple +1;
-								players[0].remained_meeple = players[0].remained_meeple -1;
-								// delete the retrieved meeple
-								carcassonne_full_map_layer1_graphic_meeple[carcassonne_number_of_tiles-1][(meeple_y)*3 + meeple_x]= 12;
+								break;
 							}
 							
 						}
+						if (meeple_iter<7)
+							// there is empty meeple to register this feature
+						{
+							players[0].player_meeples[meeple_iter].owned_feature_type = meeple_feature_type;
+							players[0].player_meeples[meeple_iter].owned_feature_root.root = meeple_owned_feature.root;	
+							players[0].player_meeples[meeple_iter].pos.y = 	meeple_y;
+							players[0].player_meeples[meeple_iter].pos.x = 	meeple_x;
+							players[0].player_meeples[meeple_iter].carcasonne_tile_pos = carcassonne_number_of_tiles-1;	
+							players[0].cur_meeple = players[0].cur_meeple +1;
+							players[0].remained_meeple = players[0].remained_meeple -1;
+							// delete the retrieved meeple
+							carcassonne_full_map_layer1_graphic_meeple[carcassonne_number_of_tiles-1][(meeple_y)*3 + meeple_x]= 12;
+						}
+						
 					}
-
+					// reset the just-finished feature array
+					idx_just_fcity[0] = -1;
+					idx_just_fcity[1] = -1;
+					idx_just_fcity[2] = -1;
+					idx_just_fcity[3] = -1;
 					// 2. update the bg scroll position, and the correct cursor relative to screen position 
 					// before exiting to `GET_TILE` 
 					asx = asx_prev;
@@ -4614,29 +4607,57 @@ void game_loop()
 						// set the obj position back to original
 					x = INIT_OBJ_X;
 					y = INIT_OBJ_Y;
-					// 3. change current_game_state (because of not allowing putting down another meeple)
+					// 3. change current_game_state
 					current_game_state = GET_TILE;
-					
-					// delete the `meeple_nodes`
-					switch (meeple_feature_type)
-					{
-						case CITY:
-							{
-								u32 iter=0;
-								for (iter=0; iter<amount_type_features_percatile[(u16)meeple_feature_type]; iter++)
-								{
-									delete_node(meeple_nodes[iter]);
-								}
-								break;
-							}
-						default:
-							break;
-					}
-					init_cartilemap_node_array(meeple_nodes,meeple_nodes_sz);
 				}
+				else
+				{
 
-				
+					// load the cas graphics into the buffer of the cursor: the shaded
+					for (cas_r = 0; cas_r < 3; cas_r++)
+					{
+						for (cas_col=0; cas_col<3; cas_col++)
+						{
+							if (cas_r == 0 && cas_col == 0)
+							{
+								// arrow TID = 10 [index in tiles-bg1.s file]
+								//				  CBB TILE_index
+								memcpy32(&tile_mem[4][cas_r*8 + cas_col*2], 
+									&elem_bg1_tile_set[11], 
+									16 // 1 DTILE = 16 x u32
+								);						
+							}
+							else
+							{
+								//  transparent tile
+								//				  CBB TILE_index
+								memcpy32(&tile_mem[4][cas_r*8 + cas_col*2], 
+									&elem_bg1_tile_set[0], 
+									16 // 1 DTILE = 16 x u32
+								);					
+							}
 
+						}
+					}
+					current_game_state = MEEPLE_DECISION;
+					
+				}
+				// delete the `meeple_nodes`
+				switch (meeple_feature_type)
+				{
+					case CITY:
+						{
+							u32 iter=0;
+							for (iter=0; iter<amount_type_features_percatile[(u16)meeple_feature_type]; iter++)
+							{
+								delete_node(meeple_nodes[iter]);
+							}
+							break;
+						}
+					default:
+						break;
+				}
+				init_cartilemap_node_array(meeple_nodes,meeple_nodes_sz);
 			}
 
 			if (key_hit(KEY_B))
@@ -4876,7 +4897,7 @@ void game_loop()
 		// 	amount_type_features_percatile[str_idx],eoflgs[str_idx*4+0], eoflgs[str_idx*4+1], eoflgs[str_idx*4+2], eoflgs[str_idx*4+3]
 		// 	);
 		
-		tte_printf("#{es;P}tid-ct_x/y-left-oc/fc-ost/fst-of/ff:\n%d-%ld/%ld-%d/%d-%d/%d-%d/%d-%d/%d\npoints-field:%d-fc:%d-fstr:%d\n-ufc:%d-ufstrs:%d-meeple/left:%d/%d",
+		tte_printf("#{es;P}tid-ct_x/y-left-oc/fc-ost/fst-of/ff:\n%d-%ld/%ld-%d/%d-%d/%d-%d/%d-%d/%d\npoints-field:%d-fc:%d-fstr:%d\n-ufc:%d-ufstrs:%d-meeple/left/pts:%d/%d/%d",
 			rand_cat_id, ctile_idx, ctile_idy,
 			carcassonne_number_of_tiles, CAR_TILES_MAX, 
 			num_game_cities, num_game_fcities,
@@ -4884,7 +4905,7 @@ void game_loop()
 			num_game_fds, num_game_ffds,
 			field_points, fcity_points, fstr_points,
 			ufcity_points, ufstr_points,
-			players[0].cur_meeple, players[0].remained_meeple
+			players[0].cur_meeple, players[0].remained_meeple, players[0].points
 			);
 		
 		// POINT COUNT

@@ -7,7 +7,8 @@
 
 typedef struct MEEPLE_DATA
 {
-	// position
+    u16 carcasonne_tile_pos;
+	// relative position
     COORD_2D  pos;
     // owns which feature
     GAME_FEATURES owned_feature_type;

@@ -470,6 +470,16 @@ void win_textbox(int bgnr, int left, int top, int right, int bottom, int bldy)
 
                             5. from 3. and 4. above, the player earns points only based on how many finished features which have been triggered by the just-put-down carcassonne tile.
 
+                        - CURRENT BUGS
+
+                            - The meeple put down has the wrong direction claim! 
+
+                            - at `PUT_DOWN_TILE`, even though we are only allow points for finished cities claimed by player. The game allows player to gain point when a street is finished ! BUT THIS ONLY HAPPENS when The meeple put down has the wrong direction claim! got retrieved. ???
+                        
+                        - MISSING   
+
+                            - when the feature is merged, the meeples which owns the cities related to the merged feature, must be updated
+
                              
 
                     - check which feature the meeple wants to claim (city/ street/ field, etc): using `carcassonne_full_map` to extract `car_tid` to be used idexing into `cas_tile_map_id`.

@@ -68,6 +68,7 @@ void init_meeple_data(MEEPLE_DATA_ptr meeple_arr)
     u32 iter=0;
     for (iter=0; iter< 7; iter++)
     {
+        meeple_arr[iter].carcasonne_tile_pos = -1;
         meeple_arr[iter].pos.x = -1;
         meeple_arr[iter].pos.y = -1;
         meeple_arr[iter].owned_feature_type =NA_FEATURE;
