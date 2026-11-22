@@ -456,6 +456,22 @@ void win_textbox(int bgnr, int left, int top, int right, int bottom, int bldy)
 
                 - check the condition whether the meeple is allowed to put downed?
 
+                    - check whether any feature finsihed related to the just-put-down carcassonne tile. let the player retrieve their meeples realted to the finished features. mark the just-finished features, as a invalid area for the current meeple to de put down.
+
+                        - NOTE
+
+                            1. Because this event only happens when a carcassonne tile is put-down, this check must be moved to the game phase `PUT_DOWN_TILE` - `KEY_A` - `// POINT COUNT`
+
+                            2. According to the game logic, the any finised feature happens must relate to the just-put-down tile.
+
+                            3. A meeple can own maximum 1 feature / 1 type (either 1 city or 1 street or 1 church etc. But there is no way a meeple owns 2 cities or 2 streets, etc)
+
+                            4. 1 feature / type can be owned by different meeples. for example, 1 city can be owned by 2 or 3 meeples. 
+
+                            5. from 3. and 4. above, the player earns points only based on how many finished features which have been triggered by the just-put-down carcassonne tile.
+
+                             
+
                     - check which feature the meeple wants to claim (city/ street/ field, etc): using `carcassonne_full_map` to extract `car_tid` to be used idexing into `cas_tile_map_id`.
 
                     - ? reuse feature tracking functions: create the corresponding node -> check whether the node existing in any existing feature -> allowed to put down meeple = register the feature to the meeple. [see](#feature-end-open-flgs). The reused from feature tracking, `feature_end_open_flgs` - `amount_type_features_percatile` , `create_cartilemap_node` -> `node_exist_return_node`, `track_game_cities`, `track_game_fcities`
