@@ -3126,6 +3126,7 @@ void game_loop()
 	// DEBUG
 	DIRECTION debug_meeple_dir = NA_DIR;
 	bool debug_meeple_fin = false, debug_meeple_ufin = false;
+	bool debug_invalid_node = false, debug_invalid_no_root=false, debug_invalid_another_meeple=false;
 
 
 
@@ -4074,7 +4075,7 @@ void game_loop()
 								if (idx_just_fcity[iter_idx]!=-1)
 								{
 									// earn points
-									players[0].points = players[0].points +1;
+									players[0].points = players[0].points +20;
 								}
 							}
 						}
@@ -4271,6 +4272,13 @@ void game_loop()
 					// reset
 				prev_drawn_field = 0;
 				field_points = 0;
+
+				// TODO
+				// reset the just-finished feature array
+				idx_just_fcity[0] = -1;
+				idx_just_fcity[1] = -1;
+				idx_just_fcity[2] = -1;
+				idx_just_fcity[3] = -1;
 			}
 		}
 
@@ -4350,7 +4358,7 @@ void game_loop()
 								// In other word, in this case,
 								// the position of the meeple should match with the opening 
 								// direction of the node.
-								for (node_idx_link_meeple=0; node_idx_link_meeple<4; node_idx_link_meeple++)
+								for (node_idx_link_meeple=0; node_idx_link_meeple<amount_type_features_percatile[(u16)meeple_feature_type]; node_idx_link_meeple++)
 								{
 									if (((meeple_nodes[node_idx_link_meeple]->child_top_lk) != (&end_node))
 										&& (meeple_y==0))
@@ -4389,19 +4397,21 @@ void game_loop()
 					default:
 						{
 							// at the moment, not allow to put the meeple down,
+							break;
 						}
 
 				}
 				// 2. sweep through the corresponding unfinished+finished feature structure
 					// check whether there are any valid put-down meeple,
 					// if not indicate the invalid, and continue the game in phase `MEEPLE_DECISION`
-				if ((meeple_nodes[0]==NULL)
-					|| (node_idx_link_meeple==4))
+				if (meeple_nodes[0]==NULL)
 				{
 					MEEPLE_PUT_DOWN_VALID = false;
+					debug_invalid_node = true;
 				}
 				else
 				{
+					debug_invalid_node = false;
 					// TODO
 					// to check whether the feature node belong to the feature structure
 					// 3. sweep through all the used meeple to see
@@ -4449,7 +4459,6 @@ void game_loop()
 							{
 								meeple_owned_feature.root = meeple_ufeature_arr[iter].root;
 									// BUG
-								debug_meeple_ufin = true;
 								break;
 							}
 							if(meeple_node_open_dir==LEFT
@@ -4467,6 +4476,8 @@ void game_loop()
 						// the meeple wants to claim a finsihed feature
 						// ===
 						from_finished_feature = true;
+						debug_meeple_ufin = false;
+						debug_meeple_fin = true;
 						for(iter=0; iter<track_game_cities_sz; iter++)
 						{
 							// found_node_cond = node_exist_return_node(fcity_arr[iter_fc].root, temp_node, &found_node);
@@ -4488,6 +4499,8 @@ void game_loop()
 									// the finished cities has never been claimed before
 									// the current meeple takes it
 									MEEPLE_PUT_DOWN_VALID = true;
+									debug_invalid_no_root = false;
+
 									if((meeple_node_open_dir==TOP)
 										&& (meeple_found_node->child_top_lk != &end_node))
 									{
@@ -4503,7 +4516,6 @@ void game_loop()
 									if((meeple_node_open_dir==BOT)
 										&& (meeple_found_node->child_bot_lk != &end_node))
 									{
-										debug_meeple_fin = true;
 										meeple_owned_feature.root = meeple_ffeature_arr[iter].root;
 										break;
 									}
@@ -4521,6 +4533,7 @@ void game_loop()
 									// the finished cities has been claimed before
 									// the current meeple CAN NOT take it
 									MEEPLE_PUT_DOWN_VALID = false;
+									debug_invalid_no_root = true;
 								}
 								
 							}
@@ -4531,7 +4544,8 @@ void game_loop()
 						// ===
 						// the meeple wants to claim an unfinished feature
 						// ===
-
+						debug_meeple_ufin = true;
+						debug_meeple_fin = false;
 						// sweep through all the used meeple to see whether this feature already owned
 						u32 meeple_iter=0, another_meeple_owned_feature_idx = 0;
 						bool another_meeple_owned_feature = false;
@@ -4550,10 +4564,12 @@ void game_loop()
 						if (another_meeple_owned_feature)
 						{
 							MEEPLE_PUT_DOWN_VALID = false;
+							debug_invalid_another_meeple = true;
 						}
 						else
 						{
 							MEEPLE_PUT_DOWN_VALID = true;
+							debug_invalid_another_meeple = false;
 						}
 					}
 				}
@@ -4579,7 +4595,7 @@ void game_loop()
 						// the player has points, 
 						// but no need register the meeple,
 						// or change the player meeple status
-						players[0].points = players[0].points +1;
+						players[0].points = players[0].points +10;
 					}
 					else
 					{
@@ -4673,6 +4689,7 @@ void game_loop()
 				// set the obj position back to original
 				x = INIT_OBJ_X;
 				y = INIT_OBJ_Y;
+
 			}
 
 		}
@@ -4862,24 +4879,24 @@ void game_loop()
 			}
 		}
 		
-		if (prev_num_game_cities!=num_game_cities
-			|| prev_num_game_fcities!=num_game_fcities
-			|| prev_feature_end_open_flgs[0]!=feature_end_open_flgs[city_idx*feature_end_open_flgs_width +0]
-			|| prev_feature_end_open_flgs[1]!=feature_end_open_flgs[city_idx*feature_end_open_flgs_width +1]
-			|| prev_feature_end_open_flgs[2]!=feature_end_open_flgs[city_idx*feature_end_open_flgs_width +2]
-			|| prev_feature_end_open_flgs[3]!=feature_end_open_flgs[city_idx*feature_end_open_flgs_width +3]
-			|| prev_num_game_strs!=num_game_strs
-			|| prev_num_game_fstrs!=num_game_fstrs
-			|| prev_feature_end_open_flgs[4]!=feature_end_open_flgs[str_idx*feature_end_open_flgs_width +0]
-			|| prev_feature_end_open_flgs[5]!=feature_end_open_flgs[str_idx*feature_end_open_flgs_width +1]
-			|| prev_feature_end_open_flgs[6]!=feature_end_open_flgs[str_idx*feature_end_open_flgs_width +2]
-			|| prev_feature_end_open_flgs[7]!=feature_end_open_flgs[str_idx*feature_end_open_flgs_width +3]
-			|| prev_ctile_coord.x != ctile_idx
-			|| prev_ctile_coord.y != ctile_idy
-			|| prev_num_game_fds!=num_game_fds
-			|| prev_num_game_ffds!=num_game_ffds
-			|| prev_field_points != field_points
-			) 
+		// if (prev_num_game_cities!=num_game_cities
+		// 	|| prev_num_game_fcities!=num_game_fcities
+		// 	|| prev_feature_end_open_flgs[0]!=feature_end_open_flgs[city_idx*feature_end_open_flgs_width +0]
+		// 	|| prev_feature_end_open_flgs[1]!=feature_end_open_flgs[city_idx*feature_end_open_flgs_width +1]
+		// 	|| prev_feature_end_open_flgs[2]!=feature_end_open_flgs[city_idx*feature_end_open_flgs_width +2]
+		// 	|| prev_feature_end_open_flgs[3]!=feature_end_open_flgs[city_idx*feature_end_open_flgs_width +3]
+		// 	|| prev_num_game_strs!=num_game_strs
+		// 	|| prev_num_game_fstrs!=num_game_fstrs
+		// 	|| prev_feature_end_open_flgs[4]!=feature_end_open_flgs[str_idx*feature_end_open_flgs_width +0]
+		// 	|| prev_feature_end_open_flgs[5]!=feature_end_open_flgs[str_idx*feature_end_open_flgs_width +1]
+		// 	|| prev_feature_end_open_flgs[6]!=feature_end_open_flgs[str_idx*feature_end_open_flgs_width +2]
+		// 	|| prev_feature_end_open_flgs[7]!=feature_end_open_flgs[str_idx*feature_end_open_flgs_width +3]
+		// 	|| prev_ctile_coord.x != ctile_idx
+		// 	|| prev_ctile_coord.y != ctile_idy
+		// 	|| prev_num_game_fds!=num_game_fds
+		// 	|| prev_num_game_ffds!=num_game_ffds
+		// 	|| prev_field_points != field_points
+		// 	) 
 		{
 
 		// TODO
@@ -4895,11 +4912,11 @@ void game_loop()
 		// 	amount_type_features_percatile[city_idx],eoflgs[city_idx*4+0], eoflgs[city_idx*4+1], eoflgs[city_idx*4+2], eoflgs[city_idx*4+3],
 		// 	amount_type_features_percatile[str_idx],eoflgs[str_idx*4+0], eoflgs[str_idx*4+1], eoflgs[str_idx*4+2], eoflgs[str_idx*4+3]
 		// 	);
-		tte_printf("#{es;P}oc/fc-ost/fst-of/ff-mdir/total/pts/f/uf:\n%d/%d-%d/%d-%d/%d-%d/%d/%d/%d/%d\ncpt:%d-%s/%s/%s/%s\nstpt:%d-%s/%s/%s/%s",
+		tte_printf("#{es;P}oc/fc-ost/fst-of/ff-mdir/total/pts/f/uf:\n%d/%d-%d/%d-%d/%d-%d/%d/%d/%d/%d-in/ir/im:%d/%d/%d/\ncpt:%d-%s/%s/%s/%s\nstpt:%d-%s/%s/%s/%s",
 			num_game_cities, num_game_fcities,
 			num_game_strs, num_game_fstrs,
 			num_game_fds, num_game_ffds,
-			debug_meeple_dir, players[0].remained_meeple, players[0].points, debug_meeple_fin, debug_meeple_ufin,
+			debug_meeple_dir, players[0].remained_meeple, players[0].points, debug_meeple_fin, debug_meeple_ufin, debug_invalid_node, debug_invalid_no_root, debug_invalid_another_meeple,
 			amount_type_features_percatile[city_idx],eoflgs[city_idx*4+0], eoflgs[city_idx*4+1], eoflgs[city_idx*4+2], eoflgs[city_idx*4+3],
 			amount_type_features_percatile[str_idx],eoflgs[str_idx*4+0], eoflgs[str_idx*4+1], eoflgs[str_idx*4+2], eoflgs[str_idx*4+3]
 			);

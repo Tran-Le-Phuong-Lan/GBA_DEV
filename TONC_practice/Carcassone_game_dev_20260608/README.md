@@ -476,9 +476,15 @@ void win_textbox(int bgnr, int left, int top, int right, int bottom, int bldy)
 
                                 - **DEBUG**: by showing the information of which node the meeple is linked to!
                                             -> even thoug the citi is finished, when the meeple is put on it, the meeple found the citi in the unfinished array instead of the finished array? Why
-                                            -> because the condition inside the `for(iter=0; iter<meeple_ufeature_arr_sz; iter++)` is WRONG! -> apply the same changes to fix the bug in unfinished feature sweep to the finished feature sweep. it seems to work at the moment. There is still BUGS !
+                                            -> because the condition inside the `for(iter=0; iter<meeple_ufeature_arr_sz; iter++)` is WRONG! -> apply the same changes to fix the bug in unfinished feature sweep to the finished feature sweep. it seems to work at the moment. 
                                             
                             - at `PUT_DOWN_TILE`, after two meeple successfully putting down, the player somehow gains 
+
+                                - **DEBUG**: this is related to the `idx_just_fcity` is not reset when totally exit from the option of putting down meeple by pressing `KEY_B` in phase `MEEPLE_EXPLORE`. This is fixed by reseting `idx_just_fcity` in `MEEPLE_EXPLORE` when pressing `KEY_B`.
+
+                            - Another BUG: after 3 first tiles, no more meeple can be put down!
+
+                                - **DEBUG**: why???? 
 
                                 
                         
