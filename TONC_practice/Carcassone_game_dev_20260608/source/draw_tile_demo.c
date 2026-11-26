@@ -4391,7 +4391,29 @@ void game_loop()
 
 								}
 							}
-							
+							else
+							{
+								if ((meeple_nodes[node_idx_link_meeple]->child_top_lk) != (&end_node))
+								{
+									meeple_node_open_dir = TOP;
+									break;
+								}
+								if ((meeple_nodes[node_idx_link_meeple]->child_r_lk) != (&end_node))
+								{
+									meeple_node_open_dir = RIGHT;
+									break;
+								}
+								if ((meeple_nodes[node_idx_link_meeple]->child_bot_lk) != (&end_node))
+								{
+									meeple_node_open_dir = BOT;
+									break;
+								}
+								if ((meeple_nodes[node_idx_link_meeple]->child_l_lk) != (&end_node))
+								{
+									meeple_node_open_dir = LEFT;
+									break;
+								}
+							}
 							break;
 						}
 					default:
@@ -4408,6 +4430,9 @@ void game_loop()
 				{
 					MEEPLE_PUT_DOWN_VALID = false;
 					debug_invalid_node = true;
+					debug_invalid_no_root = false;
+					debug_invalid_another_meeple = false;
+
 				}
 				else
 				{
@@ -4534,6 +4559,8 @@ void game_loop()
 									// the current meeple CAN NOT take it
 									MEEPLE_PUT_DOWN_VALID = false;
 									debug_invalid_no_root = true;
+									debug_invalid_node = false;
+									debug_invalid_another_meeple = false;
 								}
 								
 							}
@@ -4565,6 +4592,8 @@ void game_loop()
 						{
 							MEEPLE_PUT_DOWN_VALID = false;
 							debug_invalid_another_meeple = true;
+							debug_invalid_no_root = false;
+							debug_invalid_node = false;
 						}
 						else
 						{

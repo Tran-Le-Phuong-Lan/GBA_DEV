@@ -484,7 +484,7 @@ void win_textbox(int bgnr, int left, int top, int right, int bottom, int bldy)
 
                             - Another BUG: after 3 first tiles, no more meeple can be put down!
 
-                                - **DEBUG**: why???? 
+                                - **DEBUG**: why???? because when there is only 1 feature node on the current tile, the `meeple_node_open_dir` = `NA_FEATURE` by default. This causes the bug because the later on in the algorithm,  `meeple_node_open_dir` is needed even if only 1 feature node existing.
 
                                 
                         
