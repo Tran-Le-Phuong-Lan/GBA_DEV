@@ -990,6 +990,41 @@ bool node_exist (GAME_FEATURE_NODE_ptr feature_root, GAME_FEATURE_NODE_ptr new_n
     return false;
 }
 
+bool node_exist_by_node_addr (GAME_FEATURE_NODE_ptr feature_root, GAME_FEATURE_NODE_ptr node_addr)
+{
+    if(feature_root==NULL || feature_root->game_feature== END_FEATURE)
+    {
+        return false;
+    }
+
+    if (feature_root == node_addr)
+    {
+        return true;
+    }
+
+    if (node_exist_by_node_addr(feature_root->child_top_lk, node_addr))
+    {
+        return true;
+    }
+    
+    if (node_exist_by_node_addr(feature_root->child_r_lk, node_addr))
+    {
+        return true;
+    }
+
+    if (node_exist_by_node_addr(feature_root->child_bot_lk, node_addr))
+    {
+        return true;
+    }
+
+    if (node_exist_by_node_addr(feature_root->child_l_lk, node_addr))
+    {
+        return true;
+    }
+
+    return false;
+}
+
 GAME_FEATURE_NODE_ptr node_exist_return_node (GAME_FEATURE_NODE_ptr feature_root, GAME_FEATURE_NODE_ptr input_node, GAME_FEATURE_NODE_ptr *found_node)
     // return pointer to node, if node already exists in the feature; otherwise,
     // return NULL

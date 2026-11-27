@@ -78,6 +78,10 @@ bool node_exist (GAME_FEATURE_NODE_ptr feature_root, GAME_FEATURE_NODE_ptr new_n
     // return true, if node already exists in the feature; otherwise,
     // return false
 
+bool node_exist_by_node_addr (GAME_FEATURE_NODE_ptr feature_root, GAME_FEATURE_NODE_ptr node_addr);
+    // return true, if node addr already exists in the feature; otherwise,
+    // return false
+
 GAME_FEATURE_NODE_ptr find_node (GAME_FEATURE_NODE_ptr feature_root, GAME_FEATURE_NODE_ptr new_node, DIRECTION* child_direction);
     // return NULL, if can not find where in the feature to add the new node; otherwise,
     // return pointer to where the new node can be inserted, and which direction to insert it in `*child_direction`.

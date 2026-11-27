@@ -485,14 +485,10 @@ void win_textbox(int bgnr, int left, int top, int right, int bottom, int bldy)
                             - Another BUG: after 3 first tiles, no more meeple can be put down!
 
                                 - **DEBUG**: why???? because when there is only 1 feature node on the current tile, the `meeple_node_open_dir` = `NA_FEATURE` by default. This causes the bug because the later on in the algorithm,  `meeple_node_open_dir` is needed even if only 1 feature node existing.
+                            
+                        - when the feature is merged, the meeples which owns the cities related to the merged feature, must be updated
 
-                                
-                        
-                        - MISSING   
-
-                            - when the feature is merged, the meeples which owns the cities related to the merged feature, must be updated
-
-                             
+                            - solution: create func `node_exist_by_node_addr` in [feature_tracking.h](./include/feature_tracking.h). Use the func in game phase `PUT_DOWN_TILE`, to know know whether the address owned by the meeple exists in a finished feature.
 
                     - check which feature the meeple wants to claim (city/ street/ field, etc): using `carcassonne_full_map` to extract `car_tid` to be used idexing into `cas_tile_map_id`.
 

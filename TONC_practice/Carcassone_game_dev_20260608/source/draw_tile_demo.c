@@ -4025,7 +4025,8 @@ void game_loop()
 										u32 iter_fcities =0;
 										for(iter_fcities=0; iter_fcities<features_arr_sz; iter_fcities++)
 										{
-											if (players[0].player_meeples[iter_meeple].owned_feature_root.root == features_arr[iter_fcities].root)
+											// if (players[0].player_meeples[iter_meeple].owned_feature_root.root == features_arr[iter_fcities].root)
+											if (node_exist_by_node_addr(features_arr[iter_fcities].root, players[0].player_meeples[iter_meeple].owned_feature_root.root))
 											{
 												retrieve_meeple = true;
 												s32 iter_idx =0;
@@ -4075,7 +4076,7 @@ void game_loop()
 								if (idx_just_fcity[iter_idx]!=-1)
 								{
 									// earn points
-									players[0].points = players[0].points +20;
+									players[0].points = players[0].points +2;
 								}
 							}
 						}
@@ -4624,7 +4625,7 @@ void game_loop()
 						// the player has points, 
 						// but no need register the meeple,
 						// or change the player meeple status
-						players[0].points = players[0].points +10;
+						players[0].points = players[0].points +1;
 					}
 					else
 					{
