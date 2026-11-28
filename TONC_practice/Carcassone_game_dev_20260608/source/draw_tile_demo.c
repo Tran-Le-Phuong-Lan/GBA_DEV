@@ -4001,7 +4001,7 @@ void game_loop()
 								// to the merged feature, must be updated
 							// Check among all meeple, whether any of them have a finished feature related to the just-put-down tile. 
 							u32 iter_meeple=0, idx_fcity=0; // each player has 7 meeples
-							bool retrieve_meeple=false;
+							bool retrieve_meeple=false, not_count=false;
 							for (iter_meeple=0; iter_meeple < 7; iter_meeple++)
 							{
 								if(players[0].player_meeples[iter_meeple].owned_feature_type != NA_FEATURE)
@@ -4041,6 +4041,7 @@ void game_loop()
 													// the just-finished city is not registered
 												{
 													// register it..
+													not_count = true;
 													idx_just_fcity[idx_fcity] = iter_fcities;
 													idx_fcity = idx_fcity+1;
 												}
@@ -4064,21 +4065,41 @@ void game_loop()
 										
 										carcassonne_full_map_layer1_graphic_meeple[players[0].player_meeples[iter_meeple].carcasonne_tile_pos][(players[0].player_meeples[iter_meeple].pos.y)*3 + players[0].player_meeples[iter_meeple].pos.x]= 0;
 											// reset the condition
+										
+										// earn points
+										if (not_count)
+										{
+											u32 total_points = 0;
+											// u32 traverse_and_count(GAME_FEATURE_NODE_ptr feature_root, DIRECTION parent_dir, GAME_FEATURES feature)
+											DIRECTION pdir = NA_DIR;
+											GAME_FEATURE_NODE encountered_strjucs_arr[6]=
+											{
+												{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+												{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+												{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+												{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+												{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+												{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL}
+											};
+											total_points = total_points + traverse_and_count(features_arr[idx_just_fcity[idx_fcity-1]].root, pdir, CITY,
+																				encountered_strjucs_arr, 6);
+											players[0].points = players[0].points +2*total_points;
+											not_count=false;
+										}
 										retrieve_meeple = false;
 									}
 								}
 							}
 
-							// player earn points for how many different feature finished
-							s32 iter_idx =0;
-							for (iter_idx=0; iter_idx< 4; iter_idx++)
-							{
-								if (idx_just_fcity[iter_idx]!=-1)
-								{
-									// earn points
-									players[0].points = players[0].points +2;
-								}
-							}
+							// // player earn points for how many different feature finished
+							// s32 iter_idx =0;
+							// for (iter_idx=0; iter_idx< 4; iter_idx++)
+							// {
+							// 	if (idx_just_fcity[iter_idx]!=-1)
+							// 	{
+									
+							// 	}
+							// }
 						}
 
 					};
@@ -4625,7 +4646,22 @@ void game_loop()
 						// the player has points, 
 						// but no need register the meeple,
 						// or change the player meeple status
-						players[0].points = players[0].points +1;
+						// earn points
+						u32 total_points = 0;
+						// u32 traverse_and_count(GAME_FEATURE_NODE_ptr feature_root, DIRECTION parent_dir, GAME_FEATURES feature)
+						DIRECTION pdir = NA_DIR;
+						GAME_FEATURE_NODE encountered_strjucs_arr[6]=
+						{
+							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL}
+						};
+						total_points = total_points + traverse_and_count(meeple_owned_feature.root, pdir, CITY,
+															encountered_strjucs_arr, 6);
+						players[0].points = players[0].points +2*total_points;
 					}
 					else
 					{
@@ -4651,6 +4687,36 @@ void game_loop()
 							players[0].remained_meeple = players[0].remained_meeple -1;
 							// delete the retrieved meeple
 							carcassonne_full_map_layer1_graphic_meeple[carcassonne_number_of_tiles-1][(meeple_y)*3 + meeple_x]= 12;
+						}
+						else
+						{
+							// load the cas graphics into the buffer of the cursor: the shaded
+							for (cas_r = 0; cas_r < 3; cas_r++)
+							{
+								for (cas_col=0; cas_col<3; cas_col++)
+								{
+									if (cas_r == 0 && cas_col == 0)
+									{
+										// arrow TID = 10 [index in tiles-bg1.s file]
+										//				  CBB TILE_index
+										memcpy32(&tile_mem[4][cas_r*8 + cas_col*2], 
+											&elem_bg1_tile_set[11], 
+											16 // 1 DTILE = 16 x u32
+										);						
+									}
+									else
+									{
+										//  transparent tile
+										//				  CBB TILE_index
+										memcpy32(&tile_mem[4][cas_r*8 + cas_col*2], 
+											&elem_bg1_tile_set[0], 
+											16 // 1 DTILE = 16 x u32
+										);					
+									}
+
+								}
+							}
+							current_game_state = MEEPLE_DECISION;
 						}
 						
 					}
@@ -4909,24 +4975,24 @@ void game_loop()
 			}
 		}
 		
-		// if (prev_num_game_cities!=num_game_cities
-		// 	|| prev_num_game_fcities!=num_game_fcities
-		// 	|| prev_feature_end_open_flgs[0]!=feature_end_open_flgs[city_idx*feature_end_open_flgs_width +0]
-		// 	|| prev_feature_end_open_flgs[1]!=feature_end_open_flgs[city_idx*feature_end_open_flgs_width +1]
-		// 	|| prev_feature_end_open_flgs[2]!=feature_end_open_flgs[city_idx*feature_end_open_flgs_width +2]
-		// 	|| prev_feature_end_open_flgs[3]!=feature_end_open_flgs[city_idx*feature_end_open_flgs_width +3]
-		// 	|| prev_num_game_strs!=num_game_strs
-		// 	|| prev_num_game_fstrs!=num_game_fstrs
-		// 	|| prev_feature_end_open_flgs[4]!=feature_end_open_flgs[str_idx*feature_end_open_flgs_width +0]
-		// 	|| prev_feature_end_open_flgs[5]!=feature_end_open_flgs[str_idx*feature_end_open_flgs_width +1]
-		// 	|| prev_feature_end_open_flgs[6]!=feature_end_open_flgs[str_idx*feature_end_open_flgs_width +2]
-		// 	|| prev_feature_end_open_flgs[7]!=feature_end_open_flgs[str_idx*feature_end_open_flgs_width +3]
-		// 	|| prev_ctile_coord.x != ctile_idx
-		// 	|| prev_ctile_coord.y != ctile_idy
-		// 	|| prev_num_game_fds!=num_game_fds
-		// 	|| prev_num_game_ffds!=num_game_ffds
-		// 	|| prev_field_points != field_points
-		// 	) 
+		if (prev_num_game_cities!=num_game_cities
+			|| prev_num_game_fcities!=num_game_fcities
+			|| prev_feature_end_open_flgs[0]!=feature_end_open_flgs[city_idx*feature_end_open_flgs_width +0]
+			|| prev_feature_end_open_flgs[1]!=feature_end_open_flgs[city_idx*feature_end_open_flgs_width +1]
+			|| prev_feature_end_open_flgs[2]!=feature_end_open_flgs[city_idx*feature_end_open_flgs_width +2]
+			|| prev_feature_end_open_flgs[3]!=feature_end_open_flgs[city_idx*feature_end_open_flgs_width +3]
+			|| prev_num_game_strs!=num_game_strs
+			|| prev_num_game_fstrs!=num_game_fstrs
+			|| prev_feature_end_open_flgs[4]!=feature_end_open_flgs[str_idx*feature_end_open_flgs_width +0]
+			|| prev_feature_end_open_flgs[5]!=feature_end_open_flgs[str_idx*feature_end_open_flgs_width +1]
+			|| prev_feature_end_open_flgs[6]!=feature_end_open_flgs[str_idx*feature_end_open_flgs_width +2]
+			|| prev_feature_end_open_flgs[7]!=feature_end_open_flgs[str_idx*feature_end_open_flgs_width +3]
+			|| prev_ctile_coord.x != ctile_idx
+			|| prev_ctile_coord.y != ctile_idy
+			|| prev_num_game_fds!=num_game_fds
+			|| prev_num_game_ffds!=num_game_ffds
+			|| prev_field_points != field_points
+			) 
 		{
 
 		// TODO
@@ -4942,25 +5008,25 @@ void game_loop()
 		// 	amount_type_features_percatile[city_idx],eoflgs[city_idx*4+0], eoflgs[city_idx*4+1], eoflgs[city_idx*4+2], eoflgs[city_idx*4+3],
 		// 	amount_type_features_percatile[str_idx],eoflgs[str_idx*4+0], eoflgs[str_idx*4+1], eoflgs[str_idx*4+2], eoflgs[str_idx*4+3]
 		// 	);
-		tte_printf("#{es;P}oc/fc-ost/fst-of/ff-mdir/total/pts/f/uf:\n%d/%d-%d/%d-%d/%d-%d/%d/%d/%d/%d-in/ir/im:%d/%d/%d/\ncpt:%d-%s/%s/%s/%s\nstpt:%d-%s/%s/%s/%s",
-			num_game_cities, num_game_fcities,
-			num_game_strs, num_game_fstrs,
-			num_game_fds, num_game_ffds,
-			debug_meeple_dir, players[0].remained_meeple, players[0].points, debug_meeple_fin, debug_meeple_ufin, debug_invalid_node, debug_invalid_no_root, debug_invalid_another_meeple,
-			amount_type_features_percatile[city_idx],eoflgs[city_idx*4+0], eoflgs[city_idx*4+1], eoflgs[city_idx*4+2], eoflgs[city_idx*4+3],
-			amount_type_features_percatile[str_idx],eoflgs[str_idx*4+0], eoflgs[str_idx*4+1], eoflgs[str_idx*4+2], eoflgs[str_idx*4+3]
-			);
-		
-		// tte_printf("#{es;P}tid-ct_x/y-left-oc/fc-ost/fst-of/ff:\n%d-%ld/%ld-%d/%d-%d/%d-%d/%d-%d/%d\npoints-field:%d-fc:%d-fstr:%d\n-ufc:%d-ufstrs:%d-meeple/left/pts:%d/%d/%d",
-		// 	rand_cat_id, ctile_idx, ctile_idy,
-		// 	carcassonne_number_of_tiles, CAR_TILES_MAX, 
+		// tte_printf("#{es;P}oc/fc-ost/fst-of/ff-mdir/total/pts/f/uf:\n%d/%d-%d/%d-%d/%d-%d/%d/%d/%d/%d-in/ir/im:%d/%d/%d/\ncpt:%d-%s/%s/%s/%s\nstpt:%d-%s/%s/%s/%s",
 		// 	num_game_cities, num_game_fcities,
 		// 	num_game_strs, num_game_fstrs,
 		// 	num_game_fds, num_game_ffds,
-		// 	field_points, fcity_points, fstr_points,
-		// 	ufcity_points, ufstr_points,
-		// 	players[0].cur_meeple, players[0].remained_meeple, players[0].points
+		// 	debug_meeple_dir, players[0].remained_meeple, players[0].points, debug_meeple_fin, debug_meeple_ufin, debug_invalid_node, debug_invalid_no_root, debug_invalid_another_meeple,
+		// 	amount_type_features_percatile[city_idx],eoflgs[city_idx*4+0], eoflgs[city_idx*4+1], eoflgs[city_idx*4+2], eoflgs[city_idx*4+3],
+		// 	amount_type_features_percatile[str_idx],eoflgs[str_idx*4+0], eoflgs[str_idx*4+1], eoflgs[str_idx*4+2], eoflgs[str_idx*4+3]
 		// 	);
+		
+		tte_printf("#{es;P}tid-ct_x/y-left-oc/fc-ost/fst-of/ff:\n%d-%ld/%ld-%d/%d-%d/%d-%d/%d-%d/%d\npoints-field:%d-fc:%d-fstr:%d\n-ufc:%d-ufstrs:%d-meeples/pts:%d/%d",
+			rand_cat_id, ctile_idx, ctile_idy,
+			carcassonne_number_of_tiles, CAR_TILES_MAX, 
+			num_game_cities, num_game_fcities,
+			num_game_strs, num_game_fstrs,
+			num_game_fds, num_game_ffds,
+			field_points, fcity_points, fstr_points,
+			ufcity_points, ufstr_points,
+			players[0].remained_meeple, players[0].points
+			);
 		
 		// POINT COUNT
 		prev_field_points = field_points;
