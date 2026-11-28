@@ -3124,6 +3124,7 @@ void game_loop()
 			[3]= -1
 		};
 	// DEBUG
+	u32 player_uf_points = 0;
 	DIRECTION debug_meeple_dir = NA_DIR;
 	bool debug_meeple_fin = false, debug_meeple_ufin = false;
 	bool debug_invalid_node = false, debug_invalid_no_root=false, debug_invalid_another_meeple=false;
@@ -3360,8 +3361,8 @@ void game_loop()
 		// RENDERING AT THE BEGINNING OF EACH FRAME ===
 		// render_bg_v2(sae_prev.x, sae_prev.y, sae_curr_x, sae_curr_y, carcassonne_full_map, pse, 
 		// 	&tst_mvflag, &tst_updflg, &tst_start_ct, &tst_end_ct, &tst_rd_tid);
-		// TODO
-		if (current_game_state == MEEPLE_EXPLORE)
+		// TODO CURRENT
+		if (current_game_state == MEEPLE_EXPLORE || current_game_state == END)
 		{
 			render_bg_v2(sae_prev.x, sae_prev.y, sae_curr_x, sae_curr_y, 
 			carcassonne_full_map, pse,
@@ -4776,6 +4777,51 @@ void game_loop()
 		
 		if (carcassonne_number_of_tiles == CAR_TILES_MAX)
 		{
+			// TODO CURRENT
+			// count the ufinished cities for players
+			u32 iter_feature=0;
+			for(iter_feature=0; iter_feature<track_game_cities_sz; iter_feature++)
+			{
+				if(track_game_cities[iter_feature].root != NULL)
+				{
+					u32 meeple_iter=0;
+					for (meeple_iter=0; meeple_iter < 7; meeple_iter++)
+					{
+						if (players[0].player_meeples[meeple_iter].owned_feature_type != CITY)
+						{
+							if (node_exist_by_node_addr(track_game_cities[iter_feature].root, players[0].player_meeples[meeple_iter].owned_feature_root.root))
+							{
+								break;
+							}
+						}
+					}
+					if (meeple_iter == 7)
+					{
+						// this unfinished city is not owned by the player
+						// no points count for this unfinished city
+						player_uf_points = player_uf_points + 0;
+					}
+					else
+					{
+						// this unfinished city is not owned by the player with one or more meeples
+						// points count for this unfinished city
+						DIRECTION pdir = NA_DIR;
+						GAME_FEATURE_NODE encountered_strjucs_arr[6]=
+						{
+							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL}
+						};
+						player_uf_points = player_uf_points + traverse_and_count(track_game_cities[iter_feature].root, pdir, CITY,
+															encountered_strjucs_arr, 6);
+
+					}
+				}	
+			}
+			
 			current_game_state = END;
 		}
 
@@ -4842,10 +4888,12 @@ void game_loop()
 				}
 			}
 
+			// TODO CURRENT
 			if (key_hit(KEY_R))
 			{
 				// reset the graphic, so that only 1 field is drawn at a time
 				init_graphic_arrays(carcassonne_full_map_layer1_graphic, CAR_TILES_MAX);
+
 
 				if ((iter_field < track_game_field_sz)
 					&& track_game_fds[iter_field].root != NULL)
@@ -4853,10 +4901,11 @@ void game_loop()
 					draw_trees_field (track_game_fds[iter_field].root,
 						carcassonne_full_map_layer1, carcassonne_full_map_layer1_graphic);
 				}
-
-				render_cur_screen(sae_prev.x, sae_prev.y, sae_curr_x, sae_curr_y,
-				carcassonne_full_map_layer1, pse_1, carcassonne_full_map_layer1_graphic,
-				&tst_mvflag, &tst_updflg, &tst_start_ct, &tst_end_ct, &tst_rd_tid);	
+				
+				// TODO
+				// render_cur_screen(sae_prev.x, sae_prev.y, sae_curr_x, sae_curr_y,
+				// carcassonne_full_map_layer1, pse_1, carcassonne_full_map_layer1_graphic,
+				// &tst_mvflag, &tst_updflg, &tst_start_ct, &tst_end_ct, &tst_rd_tid);	
 				
 				// count the fcity points in the current field
 					// u32 count_field_points (CAR_MAP_INFO* car_fmap_layer1, CAS_TILE_MAP* car_fmap_layer1_graphic,
@@ -4874,6 +4923,16 @@ void game_loop()
 					prev_drawn_field = 0;
 				}
 				
+			}
+
+			// TODO 
+			if (key_hit(KEY_L))
+			{
+				// copy the bg1_graphic_meeple into the bg1_graphic,
+				// in order to show the placed-down meeple on the game area.
+				copy_graphic_arrays(carcassonne_full_map_layer1_graphic_meeple, CAR_TILES_MAX,
+									carcassonne_full_map_layer1_graphic, CAR_TILES_MAX);
+
 			}
 				
 		}
@@ -4959,24 +5018,24 @@ void game_loop()
 			}
 		}
 		
-		// if (prev_num_game_cities!=num_game_cities
-		// 	|| prev_num_game_fcities!=num_game_fcities
-		// 	|| prev_feature_end_open_flgs[0]!=feature_end_open_flgs[city_idx*feature_end_open_flgs_width +0]
-		// 	|| prev_feature_end_open_flgs[1]!=feature_end_open_flgs[city_idx*feature_end_open_flgs_width +1]
-		// 	|| prev_feature_end_open_flgs[2]!=feature_end_open_flgs[city_idx*feature_end_open_flgs_width +2]
-		// 	|| prev_feature_end_open_flgs[3]!=feature_end_open_flgs[city_idx*feature_end_open_flgs_width +3]
-		// 	|| prev_num_game_strs!=num_game_strs
-		// 	|| prev_num_game_fstrs!=num_game_fstrs
-		// 	|| prev_feature_end_open_flgs[4]!=feature_end_open_flgs[str_idx*feature_end_open_flgs_width +0]
-		// 	|| prev_feature_end_open_flgs[5]!=feature_end_open_flgs[str_idx*feature_end_open_flgs_width +1]
-		// 	|| prev_feature_end_open_flgs[6]!=feature_end_open_flgs[str_idx*feature_end_open_flgs_width +2]
-		// 	|| prev_feature_end_open_flgs[7]!=feature_end_open_flgs[str_idx*feature_end_open_flgs_width +3]
-		// 	|| prev_ctile_coord.x != ctile_idx
-		// 	|| prev_ctile_coord.y != ctile_idy
-		// 	|| prev_num_game_fds!=num_game_fds
-		// 	|| prev_num_game_ffds!=num_game_ffds
-		// 	|| prev_field_points != field_points
-		// 	) 
+		if (prev_num_game_cities!=num_game_cities
+			|| prev_num_game_fcities!=num_game_fcities
+			|| prev_feature_end_open_flgs[0]!=feature_end_open_flgs[city_idx*feature_end_open_flgs_width +0]
+			|| prev_feature_end_open_flgs[1]!=feature_end_open_flgs[city_idx*feature_end_open_flgs_width +1]
+			|| prev_feature_end_open_flgs[2]!=feature_end_open_flgs[city_idx*feature_end_open_flgs_width +2]
+			|| prev_feature_end_open_flgs[3]!=feature_end_open_flgs[city_idx*feature_end_open_flgs_width +3]
+			|| prev_num_game_strs!=num_game_strs
+			|| prev_num_game_fstrs!=num_game_fstrs
+			|| prev_feature_end_open_flgs[4]!=feature_end_open_flgs[str_idx*feature_end_open_flgs_width +0]
+			|| prev_feature_end_open_flgs[5]!=feature_end_open_flgs[str_idx*feature_end_open_flgs_width +1]
+			|| prev_feature_end_open_flgs[6]!=feature_end_open_flgs[str_idx*feature_end_open_flgs_width +2]
+			|| prev_feature_end_open_flgs[7]!=feature_end_open_flgs[str_idx*feature_end_open_flgs_width +3]
+			|| prev_ctile_coord.x != ctile_idx
+			|| prev_ctile_coord.y != ctile_idy
+			|| prev_num_game_fds!=num_game_fds
+			|| prev_num_game_ffds!=num_game_ffds
+			|| prev_field_points != field_points
+			) 
 		{
 
 		// TODO
@@ -4993,25 +5052,25 @@ void game_loop()
 		// 	amount_type_features_percatile[str_idx],eoflgs[str_idx*4+0], eoflgs[str_idx*4+1], eoflgs[str_idx*4+2], eoflgs[str_idx*4+3]
 		// 	);
 
-		tte_printf("#{es;P}oc/fc-ost/fst-of/ff-mdir/total/pts/f/uf:\n%d/%d-%d/%d-%d/%d-%d/%d/%d/%d/%d-in/ir/im:%d/%d/%d/\ncpt:%d-%s/%s/%s/%s\nstpt:%d-%s/%s/%s/%s",
-			num_game_cities, num_game_fcities,
-			num_game_strs, num_game_fstrs,
-			num_game_fds, num_game_ffds,
-			debug_meeple_dir, players[0].remained_meeple, players[0].points, debug_meeple_fin, debug_meeple_ufin, debug_invalid_node, debug_invalid_no_root, debug_invalid_another_meeple,
-			amount_type_features_percatile[city_idx],eoflgs[city_idx*4+0], eoflgs[city_idx*4+1], eoflgs[city_idx*4+2], eoflgs[city_idx*4+3],
-			amount_type_features_percatile[str_idx],eoflgs[str_idx*4+0], eoflgs[str_idx*4+1], eoflgs[str_idx*4+2], eoflgs[str_idx*4+3]
-			);
-		
-		// tte_printf("#{es;P}tid-ct_x/y-left-oc/fc-ost/fst-of/ff:\n%d-%ld/%ld-%d/%d-%d/%d-%d/%d-%d/%d\npoints-field:%d-fc:%d-fstr:%d\n-ufc:%d-ufstrs:%d-meeples/pts:%d/%d",
-		// 	rand_cat_id, ctile_idx, ctile_idy,
-		// 	carcassonne_number_of_tiles, CAR_TILES_MAX, 
+		// tte_printf("#{es;P}oc/fc-ost/fst-of/ff-mdir/total/pts/f/uf:\n%d/%d-%d/%d-%d/%d-%d/%d/%d/%d/%d-in/ir/im:%d/%d/%d/\ncpt:%d-%s/%s/%s/%s\nstpt:%d-%s/%s/%s/%s",
 		// 	num_game_cities, num_game_fcities,
 		// 	num_game_strs, num_game_fstrs,
 		// 	num_game_fds, num_game_ffds,
-		// 	field_points, fcity_points, fstr_points,
-		// 	ufcity_points, ufstr_points,
-		// 	players[0].remained_meeple, players[0].points
+		// 	debug_meeple_dir, players[0].remained_meeple, players[0].points, debug_meeple_fin, debug_meeple_ufin, debug_invalid_node, debug_invalid_no_root, debug_invalid_another_meeple,
+		// 	amount_type_features_percatile[city_idx],eoflgs[city_idx*4+0], eoflgs[city_idx*4+1], eoflgs[city_idx*4+2], eoflgs[city_idx*4+3],
+		// 	amount_type_features_percatile[str_idx],eoflgs[str_idx*4+0], eoflgs[str_idx*4+1], eoflgs[str_idx*4+2], eoflgs[str_idx*4+3]
 		// 	);
+		
+		tte_printf("#{es;P}tid-ct_x/y-left-oc/fc-ost/fst-of/ff:\n%d-%ld/%ld-%d/%d-%d/%d-%d/%d-%d/%d\npoints-field:%d-fc:%d-fstr:%d\n-ufc:%d-ufstrs:%d-meeples/pts/epts:%d/%d/%d",
+			rand_cat_id, ctile_idx, ctile_idy,
+			carcassonne_number_of_tiles, CAR_TILES_MAX, 
+			num_game_cities, num_game_fcities,
+			num_game_strs, num_game_fstrs,
+			num_game_fds, num_game_ffds,
+			field_points, fcity_points, fstr_points,
+			ufcity_points, ufstr_points,
+			players[0].remained_meeple, players[0].points, player_uf_points
+			);
 		
 		// POINT COUNT
 		prev_field_points = field_points;
