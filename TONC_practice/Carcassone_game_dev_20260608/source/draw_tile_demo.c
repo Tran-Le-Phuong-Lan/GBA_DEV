@@ -4775,7 +4775,8 @@ void game_loop()
 
 		}
 		
-		if (carcassonne_number_of_tiles == CAR_TILES_MAX)
+		if ((carcassonne_number_of_tiles == CAR_TILES_MAX) 
+			&& (current_game_state != END))
 		{
 			// TODO CURRENT
 			// count the ufinished cities for players
@@ -4787,7 +4788,7 @@ void game_loop()
 					u32 meeple_iter=0;
 					for (meeple_iter=0; meeple_iter < 7; meeple_iter++)
 					{
-						if (players[0].player_meeples[meeple_iter].owned_feature_type != CITY)
+						if (players[0].player_meeples[meeple_iter].owned_feature_type == CITY)
 						{
 							if (node_exist_by_node_addr(track_game_cities[iter_feature].root, players[0].player_meeples[meeple_iter].owned_feature_root.root))
 							{
