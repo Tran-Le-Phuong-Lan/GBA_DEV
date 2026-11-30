@@ -3123,6 +3123,12 @@ void game_loop()
 			[2]= -1,
 			[3]= -1
 		};
+	s32 idx_just_fstrs[4] = {
+			[0]= -1,
+			[1]= -1,
+			[2]= -1,
+			[3]= -1
+		};
 	// DEBUG
 	u32 player_uf_points = 0;
 	DIRECTION debug_meeple_dir = NA_DIR;
@@ -3175,7 +3181,7 @@ void game_loop()
 	GAME_FEATURE_NODE_START track_game_strs[track_game_strs_sz];
 	GAME_FEATURE_NODE_START track_game_fstrs[track_game_fstrs_sz];
 	init_features_per_tilemap(track_game_strs, track_game_strs_sz);
-	u8 encountered_fstrs[4]= {0}, encountered_ufstrs[20] = {0};
+	u8 encountered_fstrs[20]= {0}, encountered_ufstrs[20] = {0};
 	init_features_per_tilemap(track_game_fstrs, track_game_fstrs_sz);
 	u16 track_game_str_nodes_sz= 10;
 	GAME_FEATURE_NODE_ptr track_game_str_nodes[track_game_str_nodes_sz];
@@ -3515,8 +3521,8 @@ void game_loop()
 																encountered_fstrs, STREET);
 			
 			// void delete_array_finished_structures (GAME_FEATURE_NODE_START* game_f_array, u16 game_f_array_sz)
-			delete_array_finished_structures(track_game_fstrs, track_game_fstrs_sz);
-			init_array(encountered_fstrs, track_game_fstrs_sz);
+			// delete_array_finished_structures(track_game_fstrs, track_game_fstrs_sz);
+			// init_array(encountered_fstrs, track_game_fstrs_sz);
 		
 			 
 		}
@@ -3992,8 +3998,8 @@ void game_loop()
 																				encountered_fstrs, STREET);
 							
 							// void delete_array_finished_structures (GAME_FEATURE_NODE_START* game_f_array, u16 game_f_array_sz)
-							delete_array_finished_structures(track_game_fstrs, track_game_fstrs_sz);
-							init_array(encountered_fstrs, track_game_fstrs_sz);
+							// delete_array_finished_structures(track_game_fstrs, track_game_fstrs_sz);
+							// init_array(encountered_fstrs, track_game_fstrs_sz);
 								
 								// MEEPLE
 								// === RETRIEVE?
@@ -4009,13 +4015,24 @@ void game_loop()
 								{
 									GAME_FEATURE_NODE_START *features_arr = NULL;
 									u16 features_arr_sz = 0;
+									s32 *just_f = NULL;
 
 									switch(players[0].player_meeples[iter_meeple].owned_feature_type)
 									{
 										case CITY:
-											features_arr = track_game_fcities;
-											features_arr_sz = track_game_cities_sz;
-											break;
+											{
+												features_arr = track_game_fcities;
+												features_arr_sz = track_game_cities_sz;
+												just_f = idx_just_fcity;
+												break;
+											}
+										case STREET:
+											{
+												features_arr = track_game_fstrs;
+												features_arr_sz = track_game_fstrs_sz;
+												just_f = idx_just_fstrs;
+												break;
+											}
 										default:
 											break;
 									}
@@ -4033,7 +4050,7 @@ void game_loop()
 												s32 iter_idx =0;
 												for (iter_idx=0; iter_idx< 4; iter_idx++)
 												{
-													if (iter_fcities == idx_just_fcity[iter_idx])
+													if (iter_fcities == just_f[iter_idx])
 													{
 														break;
 													}
@@ -4043,7 +4060,7 @@ void game_loop()
 												{
 													// register it..
 													not_count = true;
-													idx_just_fcity[idx_fcity] = iter_fcities;
+													just_f[idx_fcity] = iter_fcities;
 													idx_fcity = idx_fcity+1;
 												}
 												break;
@@ -4057,16 +4074,6 @@ void game_loop()
 									// finished cities
 									if (retrieve_meeple)
 									{
-										// let player retrieve the meeple
-										players[0].player_meeples[iter_meeple].owned_feature_type = NA_FEATURE;
-										players[0].player_meeples[iter_meeple].owned_feature_root.root = NULL;
-										players[0].cur_meeple = players[0].cur_meeple -1;
-										players[0].remained_meeple = players[0].remained_meeple +1;
-											// delete the meeple
-										
-										carcassonne_full_map_layer1_graphic_meeple[players[0].player_meeples[iter_meeple].carcasonne_tile_pos][(players[0].player_meeples[iter_meeple].pos.y)*3 + players[0].player_meeples[iter_meeple].pos.x]= 0;
-											// reset the condition
-										
 										// earn points
 										if (not_count)
 										{
@@ -4082,21 +4089,46 @@ void game_loop()
 												{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
 												{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL}
 											};
-											total_points = total_points + traverse_and_count(features_arr[idx_just_fcity[idx_fcity-1]].root, pdir, CITY,
+											total_points = total_points + traverse_and_count(features_arr[just_f[idx_fcity-1]].root, pdir, 
+																				players[0].player_meeples[iter_meeple].owned_feature_type,
 																				encountered_strjucs_arr, 6);
-											players[0].points = players[0].points +2*total_points;
+											switch(players[0].player_meeples[iter_meeple].owned_feature_type)
+											{
+												case CITY:
+													{
+														total_points = total_points*2;
+														break;
+													}
+												case STREET:
+												default:
+													break;
+											}
+											players[0].points = players[0].points +total_points;
 											not_count=false;
 										}
+
+										// let player retrieve the meeple
+										players[0].player_meeples[iter_meeple].owned_feature_type = NA_FEATURE;
+										players[0].player_meeples[iter_meeple].owned_feature_root.root = NULL;
+										players[0].cur_meeple = players[0].cur_meeple -1;
+										players[0].remained_meeple = players[0].remained_meeple +1;
+											// delete the meeple
+										
+										carcassonne_full_map_layer1_graphic_meeple[players[0].player_meeples[iter_meeple].carcasonne_tile_pos][(players[0].player_meeples[iter_meeple].pos.y)*3 + players[0].player_meeples[iter_meeple].pos.x]= 0;
+											// reset the condition
+										
+										
 										retrieve_meeple = false;
 									}
 								}
+
 							}
 
 							// // player earn points for how many different feature finished
 							// s32 iter_idx =0;
 							// for (iter_idx=0; iter_idx< 4; iter_idx++)
 							// {
-							// 	if (idx_just_fcity[iter_idx]!=-1)
+							// 	if (just_f[iter_idx]!=-1)
 							// 	{
 									
 							// 	}
@@ -4302,6 +4334,11 @@ void game_loop()
 				idx_just_fcity[1] = -1;
 				idx_just_fcity[2] = -1;
 				idx_just_fcity[3] = -1;
+
+				idx_just_fstrs[0] = -1;
+				idx_just_fstrs[1] = -1;
+				idx_just_fstrs[2] = -1;
+				idx_just_fstrs[3] = -1;
 			}
 		}
 
@@ -4364,6 +4401,7 @@ void game_loop()
 				DIRECTION meeple_node_open_dir = NA_DIR;
 				switch (meeple_feature_type)
 				{
+					case STREET:
 					case CITY:
 						{
 							create_cartilemap_node(feature_end_open_flgs, feature_end_open_flgs_width, (u16)meeple_feature_type,
@@ -4448,6 +4486,7 @@ void game_loop()
 					// whether the feature structure is already owned.
 					GAME_FEATURE_NODE_START *meeple_ufeature_arr = NULL, *meeple_ffeature_arr = NULL;
 					u16 meeple_ufeature_arr_sz= 0, meeple_ffeature_arr_sz= 0;
+					s32 *just_f = NULL;
 						// to check whether the feature node belong to the feature structure
 					switch(meeple_feature_type)
 					{
@@ -4458,12 +4497,25 @@ void game_loop()
 
 								meeple_ffeature_arr = track_game_fcities;
 								meeple_ffeature_arr_sz = track_game_cities_sz;
+
+								just_f = idx_just_fcity;
+								break;
+							}
+						case STREET:
+							{
+								meeple_ufeature_arr = track_game_strs;
+								meeple_ufeature_arr_sz = track_game_strs_sz;
+
+								meeple_ffeature_arr = track_game_fstrs;
+								meeple_ffeature_arr_sz = track_game_fstrs_sz;
+
+								just_f = idx_just_fstrs;
 								break;
 							}
 						default:
 							break;
 					}
-					// to check whether the feature node belong to the feature structure
+					// to check whether the feature node belong to the unfinished feature structure
 					u32 iter=0;
 					GAME_FEATURE_NODE_ptr meeple_found_node_cond=NULL, meeple_found_node=NULL;
 					for(iter=0; iter<meeple_ufeature_arr_sz; iter++)
@@ -4508,7 +4560,7 @@ void game_loop()
 						from_finished_feature = true;
 						debug_meeple_ufin = false;
 						debug_meeple_fin = true;
-						for(iter=0; iter<track_game_cities_sz; iter++)
+						for(iter=0; iter<meeple_ffeature_arr_sz; iter++)
 						{
 							// found_node_cond = node_exist_return_node(fcity_arr[iter_fc].root, temp_node, &found_node);
 							meeple_found_node_cond=node_exist_return_node(meeple_ffeature_arr[iter].root, meeple_nodes[node_idx_link_meeple], &meeple_found_node);
@@ -4519,7 +4571,7 @@ void game_loop()
 								s32 iter_idx =0;
 								for (iter_idx=0; iter_idx< 4; iter_idx++)
 								{
-									if (idx_just_fcity[iter_idx]== iter)
+									if (just_f[iter_idx]== iter)
 									{
 										break;
 									}
@@ -4616,6 +4668,11 @@ void game_loop()
 					idx_just_fcity[1] = -1;
 					idx_just_fcity[2] = -1;
 					idx_just_fcity[3] = -1;
+
+					idx_just_fstrs[0] = -1;
+					idx_just_fstrs[1] = -1;
+					idx_just_fstrs[2] = -1;
+					idx_just_fstrs[3] = -1;
 					// 2. update the bg scroll position, and the correct cursor relative to screen position 
 					// before exiting to `GET_TILE` 
 					asx = asx_prev;
@@ -4644,9 +4701,20 @@ void game_loop()
 							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
 							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL}
 						};
-						total_points = total_points + traverse_and_count(meeple_owned_feature.root, pdir, CITY,
+						total_points = total_points + traverse_and_count(meeple_owned_feature.root, pdir, meeple_feature_type,
 															encountered_strjucs_arr, 6);
-						players[0].points = players[0].points +2*total_points;
+						switch(meeple_feature_type)
+						{
+							case CITY:
+								{
+									total_points = 2*total_points;
+									break;
+								}
+							case STREET:
+							default:
+								break;
+						}
+						players[0].points = players[0].points +total_points;
 					}
 					else
 					{
@@ -4741,6 +4809,7 @@ void game_loop()
 				// delete the `meeple_nodes`
 				switch (meeple_feature_type)
 				{
+					case STREET:
 					case CITY:
 						{
 							u32 iter=0;
