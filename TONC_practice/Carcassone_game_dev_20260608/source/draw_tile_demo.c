@@ -3177,11 +3177,11 @@ void game_loop()
 	u32 num_game_fcities=0, prev_num_game_fcities=0;
 
 		// STREET
-	u16 track_game_strs_sz= 30, track_game_fstrs_sz=4;
+	u16 track_game_strs_sz= 30, track_game_fstrs_sz=30;
 	GAME_FEATURE_NODE_START track_game_strs[track_game_strs_sz];
 	GAME_FEATURE_NODE_START track_game_fstrs[track_game_fstrs_sz];
 	init_features_per_tilemap(track_game_strs, track_game_strs_sz);
-	u8 encountered_fstrs[20]= {0}, encountered_ufstrs[20] = {0};
+	u8 encountered_fstrs[30]= {0}, encountered_ufstrs[30] = {0};
 	init_features_per_tilemap(track_game_fstrs, track_game_fstrs_sz);
 	u16 track_game_str_nodes_sz= 10;
 	GAME_FEATURE_NODE_ptr track_game_str_nodes[track_game_str_nodes_sz];
@@ -4849,6 +4849,7 @@ void game_loop()
 		{
 			// TODO CURRENT
 			// count the ufinished cities for players
+			// CITY
 			u32 iter_feature=0;
 			for(iter_feature=0; iter_feature<track_game_cities_sz; iter_feature++)
 			{
@@ -4885,13 +4886,57 @@ void game_loop()
 							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
 							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL}
 						};
-						player_uf_points = player_uf_points + traverse_and_count(track_game_cities[iter_feature].root, pdir, CITY,
+						player_uf_points = player_uf_points + traverse_and_count(track_game_cities[iter_feature].root, pdir, players[0].player_meeples[meeple_iter].owned_feature_type,
 															encountered_strjucs_arr, 6);
 
 					}
 				}	
 			}
 			
+			//STREET
+			for(iter_feature=0; iter_feature<track_game_strs_sz; iter_feature++)
+			{
+				if(track_game_cities[iter_feature].root != NULL)
+				{
+					u32 meeple_iter=0;
+					for (meeple_iter=0; meeple_iter < 7; meeple_iter++)
+					{
+						if (players[0].player_meeples[meeple_iter].owned_feature_type == STREET)
+						{
+							if (node_exist_by_node_addr(track_game_strs[iter_feature].root, players[0].player_meeples[meeple_iter].owned_feature_root.root))
+							{
+								break;
+							}
+						}
+					}
+					if (meeple_iter == 7)
+					{
+						// this unfinished city is not owned by the player
+						// no points count for this unfinished city
+						player_uf_points = player_uf_points + 0;
+					}
+					else
+					{
+						// this unfinished city is not owned by the player with one or more meeples
+						// points count for this unfinished city
+						DIRECTION pdir = NA_DIR;
+						GAME_FEATURE_NODE encountered_strjucs_arr[6]=
+						{
+							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL}
+						};
+						player_uf_points = player_uf_points + traverse_and_count(track_game_strs[iter_feature].root, pdir, players[0].player_meeples[meeple_iter].owned_feature_type,
+															encountered_strjucs_arr, 6);
+
+					}
+				}	
+			}
+
+
 			current_game_state = END;
 		}
 
