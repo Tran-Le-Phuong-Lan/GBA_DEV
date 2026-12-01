@@ -4685,36 +4685,70 @@ void game_loop()
 
 					if (from_finished_feature)
 					{
-						// the player has points, 
-						// but no need register the meeple,
-						// or change the player meeple status
-						// earn points
-						u32 total_points = 0;
-						// u32 traverse_and_count(GAME_FEATURE_NODE_ptr feature_root, DIRECTION parent_dir, GAME_FEATURES feature)
-						DIRECTION pdir = NA_DIR;
-						GAME_FEATURE_NODE encountered_strjucs_arr[6]=
+						if (players[0].remained_meeple == 0)
 						{
-							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
-							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
-							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
-							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
-							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
-							{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL}
-						};
-						total_points = total_points + traverse_and_count(meeple_owned_feature.root, pdir, meeple_feature_type,
-															encountered_strjucs_arr, 6);
-						switch(meeple_feature_type)
-						{
-							case CITY:
+							// no more meeple to count points for this finished feature
+							// load the cas graphics into the buffer of the cursor: the shaded
+							for (cas_r = 0; cas_r < 3; cas_r++)
+							{
+								for (cas_col=0; cas_col<3; cas_col++)
 								{
-									total_points = 2*total_points;
-									break;
+									if (cas_r == 0 && cas_col == 0)
+									{
+										// arrow TID = 10 [index in tiles-bg1.s file]
+										//				  CBB TILE_index
+										memcpy32(&tile_mem[4][cas_r*8 + cas_col*2], 
+											&elem_bg1_tile_set[11], 
+											16 // 1 DTILE = 16 x u32
+										);						
+									}
+									else
+									{
+										//  transparent tile
+										//				  CBB TILE_index
+										memcpy32(&tile_mem[4][cas_r*8 + cas_col*2], 
+											&elem_bg1_tile_set[0], 
+											16 // 1 DTILE = 16 x u32
+										);					
+									}
+
 								}
-							case STREET:
-							default:
-								break;
+							}
+							current_game_state = MEEPLE_DECISION;
 						}
-						players[0].points = players[0].points +total_points;
+						else
+						{
+							// the player has points, 
+							// but no need register the meeple,
+							// or change the player meeple status
+							// earn points
+							u32 total_points = 0;
+							// u32 traverse_and_count(GAME_FEATURE_NODE_ptr feature_root, DIRECTION parent_dir, GAME_FEATURES feature)
+							DIRECTION pdir = NA_DIR;
+							GAME_FEATURE_NODE encountered_strjucs_arr[6]=
+							{
+								{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+								{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+								{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+								{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+								{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+								{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL}
+							};
+							total_points = total_points + traverse_and_count(meeple_owned_feature.root, pdir, meeple_feature_type,
+																encountered_strjucs_arr, 6);
+							switch(meeple_feature_type)
+							{
+								case CITY:
+									{
+										total_points = 2*total_points;
+										break;
+									}
+								case STREET:
+								default:
+									break;
+							}
+							players[0].points = players[0].points +total_points;
+						}
 					}
 					else
 					{
