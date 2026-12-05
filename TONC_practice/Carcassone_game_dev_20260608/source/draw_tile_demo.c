@@ -8,7 +8,7 @@
 #include <math.h> // ceil(), floor()
 
 #include <tonc.h>
-#include "tiles-walllite.h"
+#include "tiles-2meebles.h"
 #include "carcas_data.h"
 #include "tiles-bg1.h"
 #include "carcas_libs.h"
@@ -286,7 +286,7 @@ void render_bg_v2 (s32 tile_prev_x, s32 tile_prev_y, s32 tile_cur_x, s32 tile_cu
 					car_map_id = CAR_BG_ID;
 					car_map_layer1_id = CAR_BG_ID;
 					int iter =0;
-					for(iter; iter < CAR_TILES_MAX; iter +=1)
+					for(iter=0; iter < CAR_TILES_MAX; iter +=1)
 					{
 						if(car_map_curr_coord == car_fmap[iter].car_map_coord)
 						{
@@ -668,7 +668,7 @@ void render_bg_v2_ (s32 tile_prev_x, s32 tile_prev_y, s32 tile_cur_x, s32 tile_c
 					// extract the CAR MAP TID
 					car_map_id = CAR_BG_ID;
 					int iter =0;
-					for(iter; iter < CAR_TILES_MAX; iter +=1)
+					for(iter=0; iter < CAR_TILES_MAX; iter +=1)
 					{
 						if(car_map_curr_coord == car_fmap[iter].car_map_coord)
 						{
@@ -829,10 +829,10 @@ void init_reg_bg ()
 	// Place the bg tile 
 	// into VRAM: cbb == 0
 	// tid for Carcassonne graphic starts from 1, tid 0 is the bg tile.
-	memcpy32(&tile8_mem[CBB_0][0], tiles_wallliteTiles, tiles_wallliteTilesLen/sizeof(u32));
+	memcpy32(&tile8_mem[CBB_0][0], tiles_2meeblesTiles, tiles_2meeblesTilesLen/sizeof(u32));
 
 	// no palette, only 256 colors
-	memcpy32(pal_bg_mem, tiles_walllitePal, tiles_walllitePalLen/sizeof(u32));
+	memcpy32(pal_bg_mem, tiles_2meeblesPal, tiles_2meeblesPalLen/sizeof(u32));
 }
 
 void init_reg_obj ()
@@ -840,7 +840,7 @@ void init_reg_obj ()
 	// SPrite is 8x8p@8bpp, bcz it shares data with the background (8x8p@8bpp)
 
 	// load in 256 palette (shared data with the background), 
-	memcpy32(pal_obj_mem, tiles_walllitePal, tiles_walllitePalLen/sizeof(u32));
+	memcpy32(pal_obj_mem, tiles_2meeblesPal, tiles_2meeblesPalLen/sizeof(u32));
 	
 	
 	// Place the cursor/sprite
@@ -1597,6 +1597,7 @@ void create_cartilemap_node (u16* flag_array, u16 flag_array_size_width, u16 fea
 						break;
 					default:
 						// nothing
+						break;
 				}
 				node_iter= node_iter+1;
 			}
@@ -1720,39 +1721,39 @@ bool is_only_city_tile (unsigned short tile_vram_id)
 		|| tile_vram_id == 23
 	);
 }
-bool is_city_and_field_tile (unsigned short tile_vram_id)
-{
-	return (
-		tile_vram_id == 15 // city with field
-		|| tile_vram_id == 16 // //
-		|| tile_vram_id == 17 // //
-		|| tile_vram_id == 18 // //
-		|| tile_vram_id == 19 // //
-		|| tile_vram_id == 20 // //
-		|| tile_vram_id == 21 // //
-		|| tile_vram_id == 22 // //
-		|| tile_vram_id == 24 // //
-		|| tile_vram_id == 25 // //
-	);
-}
-bool valid_adj_for_field_node (unsigned short adj_tile_vram_id)
-{
-	return (
-		tile_vram_description[adj_tile_vram_id] == FIELD
-		|| adj_tile_vram_id == 15 // city with field
-		|| adj_tile_vram_id == 16 // //
-		|| adj_tile_vram_id == 17 // //
-		|| adj_tile_vram_id == 18 // //
-		|| adj_tile_vram_id == 19 // //
-		|| adj_tile_vram_id == 20 // //
-		|| adj_tile_vram_id == 21 // //
-		|| adj_tile_vram_id == 22 // //
-		|| adj_tile_vram_id == 24 // //
-		|| adj_tile_vram_id == 25 // //
-		|| tile_vram_description[adj_tile_vram_id] == GARDEN
-		|| tile_vram_description[adj_tile_vram_id] == CHURCH
-	);
-}
+// bool is_city_and_field_tile (unsigned short tile_vram_id)
+// {
+// 	return (
+// 		tile_vram_id == 15 // city with field
+// 		|| tile_vram_id == 16 // //
+// 		|| tile_vram_id == 17 // //
+// 		|| tile_vram_id == 18 // //
+// 		|| tile_vram_id == 19 // //
+// 		|| tile_vram_id == 20 // //
+// 		|| tile_vram_id == 21 // //
+// 		|| tile_vram_id == 22 // //
+// 		|| tile_vram_id == 24 // //
+// 		|| tile_vram_id == 25 // //
+// 	);
+// }
+// bool valid_adj_for_field_node (unsigned short adj_tile_vram_id)
+// {
+// 	return (
+// 		tile_vram_description[adj_tile_vram_id] == FIELD
+// 		|| adj_tile_vram_id == 15 // city with field
+// 		|| adj_tile_vram_id == 16 // //
+// 		|| adj_tile_vram_id == 17 // //
+// 		|| adj_tile_vram_id == 18 // //
+// 		|| adj_tile_vram_id == 19 // //
+// 		|| adj_tile_vram_id == 20 // //
+// 		|| adj_tile_vram_id == 21 // //
+// 		|| adj_tile_vram_id == 22 // //
+// 		|| adj_tile_vram_id == 24 // //
+// 		|| adj_tile_vram_id == 25 // //
+// 		|| tile_vram_description[adj_tile_vram_id] == GARDEN
+// 		|| tile_vram_description[adj_tile_vram_id] == CHURCH
+// 	);
+// }
 void track_fields_game (GAME_FEATURE_NODE_START* field_feature_array, u16 field_feature_array_sz,
 							unsigned short *cur_car_tile_map_asm_id, COORD_2D curr_tile_coord_wo_wrap)
 {
@@ -4457,6 +4458,11 @@ void game_loop()
 							// {
 							
 							// }
+							break;
+						}
+					case FIELD:
+						{
+
 							break;
 						}
 					default:

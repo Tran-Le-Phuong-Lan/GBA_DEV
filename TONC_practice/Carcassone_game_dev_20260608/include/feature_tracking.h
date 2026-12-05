@@ -74,6 +74,10 @@ GAME_FEATURE_NODE_ptr create_node (s32 tx_coord, s32 ty_coord, u32 tid, GAME_FEA
     // return NULL, if no new node created; otherwise, 
     // return pointer to the newly created node.
 
+bool is_city_and_field_tile (unsigned short tile_vram_id);
+    // return true if the carcassonne tile contains both valid city and tile feature.
+bool valid_adj_for_field_node (unsigned short adj_tile_vram_id);
+    // return true, if the current node has a valid field adjacent to it.
 bool node_exist (GAME_FEATURE_NODE_ptr feature_root, GAME_FEATURE_NODE_ptr new_node);
     // return true, if node already exists in the feature; otherwise,
     // return false

@@ -61,6 +61,7 @@ GAME_FEATURES meeple_tile_vram_description[29] = // manual update
     CHURCH,
     // 28
     MEEPLE_TILE
+
 };
 
 void init_meeple_data(MEEPLE_DATA_ptr meeple_arr)

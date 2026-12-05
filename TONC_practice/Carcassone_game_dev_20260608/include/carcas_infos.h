@@ -23,7 +23,7 @@ enum GAME_STATE {
 typedef unsigned short CAS_TILE_MAP[9];
 #define cas_tile_map_id	((CAS_TILE_MAP*)tiles_gbcMap_v2)
 #define bg_tile_map_id	((CAS_TILE_MAP*)Bg_tile)
-#define elem_cas_tile_set	((TILE8*)tiles_wallliteTiles)
+#define elem_cas_tile_set	((TILE8*)tiles_2meeblesTiles)
 
 #define bg1_tile_map_id	((CAS_TILE_MAP*)Bg1_tile)
 #define elem_bg1_tile_set	((TILE8*)tiles_bg1Tiles)
