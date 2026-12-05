@@ -4,6 +4,7 @@
 // 20250115 - , Tran Le Phuong Lan & David Guttandin
 // 
 
+#include <stdio.h>
 #include <stdlib.h> // abs()
 #include <math.h> // ceil(), floor()
 #include "render.h"
@@ -5095,7 +5096,66 @@ void game_loop()
 						}
 					case FIELD:
 						{
+							
+							COORD_2D cur_tile_wo_wrap_coord;
+							cur_tile_wo_wrap_coord.x = sae_curr_x;
+							cur_tile_wo_wrap_coord.y = sae_curr_y;
+							create_field_nodes( cas_tile_map_id[rand_cat], cur_tile_wo_wrap_coord,
+												meeple_nodes, meeple_nodes_sz);
+							// 1.2 need to link the meeple to the correct node based on the meeple position
+							// on the current carcassonne tile, only if there are multiple nodes of the same feature
+							// on the current carcasonne tile.
+							// if (amount_type_features_percatile[(u16)meeple_feature_type] >= 1)
+							// {
+								// according to the game carcassonne graphic,
+								// if there are more than two nodes of the same feature exists,
+								// the tile that meeple claim of the feature 
+								// can NEVER be in the middle.
+								// In other word, in this case,
+								// the position of the meeple should match with the opening 
+								// direction of the node.
+								// TODO CURRENT
+								for (node_idx_link_meeple=0; node_idx_link_meeple<4; node_idx_link_meeple++)
+								{
+									if (meeple_nodes[node_idx_link_meeple]!=NULL)
+									{
+										if (((meeple_nodes[node_idx_link_meeple]->child_top_lk) != (&end_node))
+											&& (meeple_y==0))
+										{
+											meeple_node_open_dir = TOP;
+											debug_meeple_dir = TOP;
+											break;
+										}
+										if (((meeple_nodes[node_idx_link_meeple]->child_r_lk) != (&end_node))
+											&& (meeple_x==2))
+										{
+											meeple_node_open_dir = RIGHT;
+											debug_meeple_dir = RIGHT;
+											break;
+										}
+										if (((meeple_nodes[node_idx_link_meeple]->child_bot_lk) != (&end_node))
+											&& (meeple_y==2))
+										{
+											meeple_node_open_dir = BOT;
+											debug_meeple_dir = BOT;
+											break;
+										}
+										if (((meeple_nodes[node_idx_link_meeple]->child_l_lk) != (&end_node))
+											&& (meeple_x==0))
+										{
+											meeple_node_open_dir = LEFT;
+											debug_meeple_dir = LEFT;
+											break;
+										}
+									}
+									
 
+								}
+							// }
+							// else
+							// {
+							
+							// }
 							break;
 						}
 					default:
@@ -5150,6 +5210,16 @@ void game_loop()
 
 								just_f = idx_just_fstrs;
 								break;
+							}
+						case FIELD:
+							{
+								meeple_ufeature_arr = track_game_fds;
+								meeple_ufeature_arr_sz = track_game_field_sz;
+
+								meeple_ffeature_arr = NULL;
+								meeple_ffeature_arr_sz = 0;
+
+								// just_f = idx_just_fstrs; /// ????
 							}
 						default:
 							break;
@@ -5412,7 +5482,20 @@ void game_loop()
 							players[0].cur_meeple = players[0].cur_meeple +1;
 							players[0].remained_meeple = players[0].remained_meeple -1;
 							// delete the retrieved meeple
-							carcassonne_full_map_layer1_graphic_meeple[carcassonne_number_of_tiles-1][(meeple_y)*3 + meeple_x]= 12;
+							switch (meeple_feature_type)
+							{
+								case FIELD:
+									{
+										carcassonne_full_map_layer1_graphic_meeple[carcassonne_number_of_tiles-1][(meeple_y)*3 + meeple_x]= 13;
+										break;
+									} 
+								default:
+									{
+										carcassonne_full_map_layer1_graphic_meeple[carcassonne_number_of_tiles-1][(meeple_y)*3 + meeple_x]= 12;
+										break;
+									}
+
+							}
 						}
 						else
 						{
@@ -5489,6 +5572,19 @@ void game_loop()
 							for (iter=0; iter<amount_type_features_percatile[(u16)meeple_feature_type]; iter++)
 							{
 								delete_node(meeple_nodes[iter]);
+							}
+							break;
+						}
+					case FIELD:
+						{
+							u32 iter=0;
+							for (iter=0; iter<meeple_nodes_sz; iter++)
+							{
+								if (meeple_nodes[iter]!=NULL)
+								{
+									delete_node(meeple_nodes[iter]);
+								}
+								
 							}
 							break;
 						}

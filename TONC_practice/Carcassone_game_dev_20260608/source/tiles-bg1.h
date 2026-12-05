@@ -13,9 +13,9 @@
 #ifndef TILES_BG1_H
 #define TILES_BG1_H
 
-#define tiles_bg1TilesLen 832
+#define tiles_bg1TilesLen 896
 //                                      tiles_bg1TilesLen/4
-extern const unsigned int tiles_bg1Tiles[208];
+extern const unsigned int tiles_bg1Tiles[224];
 
 #endif
 
