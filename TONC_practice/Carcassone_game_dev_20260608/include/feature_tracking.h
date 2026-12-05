@@ -7,6 +7,8 @@
 #include <stdlib.h>
 #include <tonc.h>
 #include "carcas_infos.h"
+#include "render.h"
+
 
 typedef enum {
     MIN,
@@ -81,7 +83,14 @@ bool valid_adj_for_field_node (unsigned short adj_tile_vram_id);
 bool node_exist (GAME_FEATURE_NODE_ptr feature_root, GAME_FEATURE_NODE_ptr new_node);
     // return true, if node already exists in the feature; otherwise,
     // return false
-
+void create_field_nodes (unsigned short *cur_car_tile_map_asm_id, COORD_2D curr_tile_coord_wo_wrap,
+                        GAME_FEATURE_NODE_ptr *new_nodes, u32 number_new_nodes);
+    // inputs 
+    //  1. the current carcassonne tile: `cur_car_tile_map_asm_id`
+    //  2. and its current position: `curr_tile_coord_wo_wrap`
+    //  3. the array to store the returned results: `new_nodes`, and its size `number_new_nodes`
+    // return 
+    //  1. the field nodes in stored in `new_nodes`
 bool node_exist_by_node_addr (GAME_FEATURE_NODE_ptr feature_root, GAME_FEATURE_NODE_ptr node_addr);
     // return true, if node addr already exists in the feature; otherwise,
     // return false
