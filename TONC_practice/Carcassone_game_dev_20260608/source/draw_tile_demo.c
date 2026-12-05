@@ -6,6 +6,7 @@
 
 #include <stdlib.h> // abs()
 #include <math.h> // ceil(), floor()
+#include "render.h"
 
 #include <tonc.h>
 #include "tiles-2meebles.h"
@@ -19,16 +20,16 @@
 OBJ_ATTR obj_buffer[128];
 OBJ_AFFINE *obj_aff_buffer= (OBJ_AFFINE*)obj_buffer;
 
-#define INIT_OBJ_X 104// [pixel]
-#define INIT_OBJ_Y 56
+// #define INIT_OBJ_X 104// [pixel]
+// #define INIT_OBJ_Y 56
 
 // ===========
 // BG 2, afiine - main conceptual, dynamic carcassonne game map
 // ===========
 BG_AFFINE bgaff; // .8f = the last eight bit representing the fractional, 1 fraction = 1/256 [pixel]
 
-#define INIT_BG_X_OFF  0x0088// = 136 [pixel]
-#define INIT_BG_Y_OFF  0x00B0// = 176 [pixel]
+// #define INIT_BG_X_OFF  0x0088// = 136 [pixel]
+// #define INIT_BG_Y_OFF  0x00B0// = 176 [pixel]
 
 #define CBB_0  0
 // 1 CBB = 8 SBBs
@@ -40,10 +41,10 @@ BG_AFFINE bgaff; // .8f = the last eight bit representing the fractional, 1 frac
 // typedef u16 SCR_ENTRY, SE;			//!< Type for screen entries
 SCR_ENTRY *bg2_map= se_mem[SBB_0];
 // aff bg 64 x 64 tile = 2 SBBs 
-int map_width_unit_tile = 64; // [TILE]
-int map_height_unit_tile = 64; // [TILE]
+// int map_width_unit_tile = 64; // [TILE]
+// int map_height_unit_tile = 64; // [TILE]
 // because of 2 manual tile added manually (background tile, transparent tile)
-#define CAR_TILE_OFFSET_IN_VRAM 2
+// #define CAR_TILE_OFFSET_IN_VRAM 2
 
 // ===========
 // BG 0 - TEXT 
@@ -66,8 +67,8 @@ BG_POINT bg1_pt = {INIT_BG_X_OFF,INIT_BG_Y_OFF};
 // ===========
 // GBA SCREEN
 // ===========
-#define SCR_WIDTH_uPx 240 // [pixel]
-#define SCR_HEIGHT_uPx 160  
+// #define SCR_WIDTH_uPx 240 // [pixel]
+// #define SCR_HEIGHT_uPx 160  
 
 // ==========
 // FUNCS
@@ -79,130 +80,130 @@ BG_POINT bg1_pt = {INIT_BG_X_OFF,INIT_BG_Y_OFF};
 // === 
 // 1. RENDERING 
 // ===
-u32 map_to_reg_se_index(u32 tx, u32 ty, u32 pitch)
-{
-	u32 sbb= ((tx>>5)+(ty>>5)*(pitch>>5));
+// u32 map_to_reg_se_index(u32 tx, u32 ty, u32 pitch)
+// {
+// 	u32 sbb= ((tx>>5)+(ty>>5)*(pitch>>5));
 
-	return sbb*1024 + ((tx&31)+(ty&31)*32);
-}
-// [ctile] = 3x3 [tile]
-// [tile] = 8x8 [pixel]
-//					 = sae_curr_x		= sae_curr_y
-void map_tile_to_ctile (int tile_x, int tile_y, s32* ctile_x, s32* ctile_y)
-{
-	// receive unit tile, return unit ctile
+// 	return sbb*1024 + ((tx&31)+(ty&31)*32);
+// }
+// // [ctile] = 3x3 [tile]
+// // [tile] = 8x8 [pixel]
+// //					 = sae_curr_x		= sae_curr_y
+// void map_tile_to_ctile (int tile_x, int tile_y, s32* ctile_x, s32* ctile_y)
+// {
+// 	// receive unit tile, return unit ctile
 
-	s32 REFERENCE_CTILE = REF_CAR_TILE; // [ctile], ctile_dx = 20, ctile_dy=20, bcz index starts from 0
-	s32 INIT_TILE_DX = (INIT_OBJ_X + (INIT_BG_X_OFF)) >> 3; // [tile]
-	s32 INIT_TILE_DY = (INIT_OBJ_Y + (INIT_BG_Y_OFF)) >> 3; //
+// 	s32 REFERENCE_CTILE = REF_CAR_TILE; // [ctile], ctile_dx = 20, ctile_dy=20, bcz index starts from 0
+// 	s32 INIT_TILE_DX = (INIT_OBJ_X + (INIT_BG_X_OFF)) >> 3; // [tile]
+// 	s32 INIT_TILE_DY = (INIT_OBJ_Y + (INIT_BG_Y_OFF)) >> 3; //
 
-	s32 move_ctile_dx = ((tile_x - INIT_TILE_DX)/3);
-	s32 move_ctile_dy = ((tile_y - INIT_TILE_DY)/3);
-	s32 reminder_x=(abs(tile_x-INIT_TILE_DX))%3;
-	s32 reminder_y=(abs(tile_y-INIT_TILE_DY))%3;
-	if (tile_x >= 0)
-	{
-		*ctile_x = move_ctile_dx + REFERENCE_CTILE; // [ctile]	
-	} 
-	else
-	{
-		if (reminder_x == 0)
-		{
-			*ctile_x = move_ctile_dx + REFERENCE_CTILE;
-		}
-		else
-		{
-			*ctile_x = move_ctile_dx -1 + REFERENCE_CTILE;
-		}
-	}
+// 	s32 move_ctile_dx = ((tile_x - INIT_TILE_DX)/3);
+// 	s32 move_ctile_dy = ((tile_y - INIT_TILE_DY)/3);
+// 	s32 reminder_x=(abs(tile_x-INIT_TILE_DX))%3;
+// 	s32 reminder_y=(abs(tile_y-INIT_TILE_DY))%3;
+// 	if (tile_x >= 0)
+// 	{
+// 		*ctile_x = move_ctile_dx + REFERENCE_CTILE; // [ctile]	
+// 	} 
+// 	else
+// 	{
+// 		if (reminder_x == 0)
+// 		{
+// 			*ctile_x = move_ctile_dx + REFERENCE_CTILE;
+// 		}
+// 		else
+// 		{
+// 			*ctile_x = move_ctile_dx -1 + REFERENCE_CTILE;
+// 		}
+// 	}
 
-	if(tile_y >= 0)
-	{
-		*ctile_y = move_ctile_dy + REFERENCE_CTILE;  
-	}
-	else
-	{
-		if (reminder_y == 0)
-		{
-			*ctile_y = move_ctile_dy + REFERENCE_CTILE;
-		}
-		else
-		{
-			*ctile_y = move_ctile_dy -1 + REFERENCE_CTILE;
-		}
-	}
-}
-
-
-void wrapping_tile_coord (COORD_2D* tile_coord)
-{
-	s32 tile_x_max = map_width_unit_tile -1, tile_y_max = map_height_unit_tile -1;
-	s32 reminder_x = abs(tile_coord->x)%map_width_unit_tile,
-		reminder_y = abs(tile_coord->y)%map_height_unit_tile;
-	s32 quotient_x = abs(tile_coord->x)/map_width_unit_tile,
-		quotient_y = abs(tile_coord->y)/map_height_unit_tile;
-
-	if (tile_coord->x > tile_x_max) 
-	{
-		tile_coord->x = tile_coord->x - quotient_x*map_width_unit_tile;
-	}
-	if (tile_coord->x < 0)
-	{
-		if (reminder_x == 0)
-		{
-			tile_coord->x = quotient_x*map_width_unit_tile + tile_coord->x;
-		}
-		else
-		{
-			tile_coord->x = (quotient_x+1)*map_width_unit_tile + tile_coord->x;
-		}
-	}
+// 	if(tile_y >= 0)
+// 	{
+// 		*ctile_y = move_ctile_dy + REFERENCE_CTILE;  
+// 	}
+// 	else
+// 	{
+// 		if (reminder_y == 0)
+// 		{
+// 			*ctile_y = move_ctile_dy + REFERENCE_CTILE;
+// 		}
+// 		else
+// 		{
+// 			*ctile_y = move_ctile_dy -1 + REFERENCE_CTILE;
+// 		}
+// 	}
+// }
 
 
-	if (tile_coord->y > tile_y_max) 
-	{
-		tile_coord->y = tile_coord->y - quotient_y*map_height_unit_tile;
-	}
-	if (tile_coord->y < 0)
-	{
-		if (reminder_y == 0)
-		{
-			tile_coord->y = quotient_y*map_height_unit_tile + tile_coord->y;
-		}
-		else
-		{
-			tile_coord->y = (quotient_y+1)*map_height_unit_tile + tile_coord->y;
-		}
-	}  
-}
+// void wrapping_tile_coord (COORD_2D* tile_coord)
+// {
+// 	s32 tile_x_max = map_width_unit_tile -1, tile_y_max = map_height_unit_tile -1;
+// 	s32 reminder_x = abs(tile_coord->x)%map_width_unit_tile,
+// 		reminder_y = abs(tile_coord->y)%map_height_unit_tile;
+// 	s32 quotient_x = abs(tile_coord->x)/map_width_unit_tile,
+// 		quotient_y = abs(tile_coord->y)/map_height_unit_tile;
 
-void map_ctile_to_tile (s32 ctile_x, s32 ctile_y, s32* tile_x, s32* tile_y, bool return_wrap_tile)
-{
-	// receive unit ctile, return unit tile. Return the tile within the bg size !
+// 	if (tile_coord->x > tile_x_max) 
+// 	{
+// 		tile_coord->x = tile_coord->x - quotient_x*map_width_unit_tile;
+// 	}
+// 	if (tile_coord->x < 0)
+// 	{
+// 		if (reminder_x == 0)
+// 		{
+// 			tile_coord->x = quotient_x*map_width_unit_tile + tile_coord->x;
+// 		}
+// 		else
+// 		{
+// 			tile_coord->x = (quotient_x+1)*map_width_unit_tile + tile_coord->x;
+// 		}
+// 	}
 
-	// must be within the bg size
-	s32 REFERENCE_CTILE = REF_CAR_TILE; // [ctile], ctile_dx = 20, ctile_dy=20, bcz index starts from 0
-	s32 INIT_TILE_DX = (INIT_OBJ_X + (INIT_BG_X_OFF)) >> 3; // [tile]
-	s32 INIT_TILE_DY = (INIT_OBJ_Y + (INIT_BG_Y_OFF)) >> 3; // 
-	s32 tile_x_max = map_width_unit_tile -1, tile_y_max = map_height_unit_tile -1;
 
-	*tile_x = (ctile_x - REFERENCE_CTILE) * 3 + INIT_TILE_DX;
-	*tile_y = (ctile_y - REFERENCE_CTILE)*3 + INIT_TILE_DY;
-	if (return_wrap_tile == true)
-	{
-		COORD_2D wrap_tcoord;
-		wrap_tcoord.x = *tile_x;
-		wrap_tcoord.y = *tile_y;
-		wrapping_tile_coord(&wrap_tcoord);
-		*tile_x = wrap_tcoord.x;
-		*tile_y = wrap_tcoord.y;
-	}
-	else
-	{
-		// nothing
-	}
+// 	if (tile_coord->y > tile_y_max) 
+// 	{
+// 		tile_coord->y = tile_coord->y - quotient_y*map_height_unit_tile;
+// 	}
+// 	if (tile_coord->y < 0)
+// 	{
+// 		if (reminder_y == 0)
+// 		{
+// 			tile_coord->y = quotient_y*map_height_unit_tile + tile_coord->y;
+// 		}
+// 		else
+// 		{
+// 			tile_coord->y = (quotient_y+1)*map_height_unit_tile + tile_coord->y;
+// 		}
+// 	}  
+// }
 
-}
+// void map_ctile_to_tile (s32 ctile_x, s32 ctile_y, s32* tile_x, s32* tile_y, bool return_wrap_tile)
+// {
+// 	// receive unit ctile, return unit tile. Return the tile within the bg size !
+
+// 	// must be within the bg size
+// 	s32 REFERENCE_CTILE = REF_CAR_TILE; // [ctile], ctile_dx = 20, ctile_dy=20, bcz index starts from 0
+// 	s32 INIT_TILE_DX = (INIT_OBJ_X + (INIT_BG_X_OFF)) >> 3; // [tile]
+// 	s32 INIT_TILE_DY = (INIT_OBJ_Y + (INIT_BG_Y_OFF)) >> 3; // 
+// 	s32 tile_x_max = map_width_unit_tile -1, tile_y_max = map_height_unit_tile -1;
+
+// 	*tile_x = (ctile_x - REFERENCE_CTILE) * 3 + INIT_TILE_DX;
+// 	*tile_y = (ctile_y - REFERENCE_CTILE)*3 + INIT_TILE_DY;
+// 	if (return_wrap_tile == true)
+// 	{
+// 		COORD_2D wrap_tcoord;
+// 		wrap_tcoord.x = *tile_x;
+// 		wrap_tcoord.y = *tile_y;
+// 		wrapping_tile_coord(&wrap_tcoord);
+// 		*tile_x = wrap_tcoord.x;
+// 		*tile_y = wrap_tcoord.y;
+// 	}
+// 	else
+// 	{
+// 		// nothing
+// 	}
+
+// }
 
 void render_bg_v2 (s32 tile_prev_x, s32 tile_prev_y, s32 tile_cur_x, s32 tile_cur_y, 
 					CAR_MAP_INFO* car_fmap, SCR_ENTRY *bg_gba,
@@ -595,190 +596,190 @@ void render_cur_screen (s32 tile_prev_x, s32 tile_prev_y, s32 tile_cur_x, s32 ti
 
 }
 
-void render_bg_v2_ (s32 tile_prev_x, s32 tile_prev_y, s32 tile_cur_x, s32 tile_cur_y, CAR_MAP_INFO* car_fmap, SCR_ENTRY *bg_gba, 
-	bool* mv_tflg, bool* update_tfg, COORD_2D* tst_start_ctile,COORD_2D* tst_end_ctile, COORD_2D* tst_render_tid)
-{
-	// move 1 ctile step in any direction x/y -> trigger render 1 col/ 1 row
-	s32 SAFE_ZONE_R = (SCR_WIDTH_uPx -INIT_OBJ_X) /24 + 1, // [ctile], 1 ctile = 3x3 tile
-		SAFE_ZONE_L = INIT_OBJ_X /24 +1, 
-		SAFE_ZONE_T = INIT_OBJ_Y /24 +1,
-		SAFE_ZONE_B = (SCR_HEIGHT_uPx - INIT_OBJ_Y) /24 +1;
+// void _render_bg_v2 (s32 tile_prev_x, s32 tile_prev_y, s32 tile_cur_x, s32 tile_cur_y, CAR_MAP_INFO* car_fmap, SCR_ENTRY *bg_gba, 
+// 	bool* mv_tflg, bool* update_tfg, COORD_2D* tst_start_ctile,COORD_2D* tst_end_ctile, COORD_2D* tst_render_tid)
+// {
+// 	// move 1 ctile step in any direction x/y -> trigger render 1 col/ 1 row
+// 	s32 SAFE_ZONE_R = (SCR_WIDTH_uPx -INIT_OBJ_X) /24 + 1, // [ctile], 1 ctile = 3x3 tile
+// 		SAFE_ZONE_L = INIT_OBJ_X /24 +1, 
+// 		SAFE_ZONE_T = INIT_OBJ_Y /24 +1,
+// 		SAFE_ZONE_B = (SCR_HEIGHT_uPx - INIT_OBJ_Y) /24 +1;
 
-	//			  false: not moved, true: moved
-	bool mv_flg = false;
+// 	//			  false: not moved, true: moved
+// 	bool mv_flg = false;
 	
-	if (tile_cur_x != tile_prev_x | tile_cur_y != tile_prev_y)
-	{
-		mv_flg = true;
-	}
-	else
-	{
-		mv_flg = false;
-	}
+// 	if (tile_cur_x != tile_prev_x | tile_cur_y != tile_prev_y)
+// 	{
+// 		mv_flg = true;
+// 	}
+// 	else
+// 	{
+// 		mv_flg = false;
+// 	}
 
 	
-	*mv_tflg = mv_flg;
-	// -> find ctile coordinate for starting rendering
-	// s32 ctile_x_str, ctile_x_end, ctile_y_str, ctile_y_end; // [ctile]
-	COORD_2D reference_ctile, ctile_str, ctile_end;
-	map_tile_to_ctile(tile_cur_x, tile_cur_y, &reference_ctile.x, &reference_ctile.y); // [ctile]
-	ctile_str.x = reference_ctile.x - (SAFE_ZONE_L+1);
-	ctile_str.y = reference_ctile.y - (SAFE_ZONE_T+1);
-	ctile_end.x = ctile_str.x + (SAFE_ZONE_L + SAFE_ZONE_R +1);
-	ctile_end.y = ctile_str.y + (SAFE_ZONE_T + SAFE_ZONE_B+1);
-	// == DEBUG
-		tst_start_ctile->x = ctile_str.x;
-		tst_start_ctile->y = ctile_str.y;
-		tst_end_ctile->x = ctile_end.x;
-		tst_end_ctile->y = ctile_end.y;
+// 	*mv_tflg = mv_flg;
+// 	// -> find ctile coordinate for starting rendering
+// 	// s32 ctile_x_str, ctile_x_end, ctile_y_str, ctile_y_end; // [ctile]
+// 	COORD_2D reference_ctile, ctile_str, ctile_end;
+// 	map_tile_to_ctile(tile_cur_x, tile_cur_y, &reference_ctile.x, &reference_ctile.y); // [ctile]
+// 	ctile_str.x = reference_ctile.x - (SAFE_ZONE_L+1);
+// 	ctile_str.y = reference_ctile.y - (SAFE_ZONE_T+1);
+// 	ctile_end.x = ctile_str.x + (SAFE_ZONE_L + SAFE_ZONE_R +1);
+// 	ctile_end.y = ctile_str.y + (SAFE_ZONE_T + SAFE_ZONE_B+1);
+// 	// == DEBUG
+// 		tst_start_ctile->x = ctile_str.x;
+// 		tst_start_ctile->y = ctile_str.y;
+// 		tst_end_ctile->x = ctile_end.x;
+// 		tst_end_ctile->y = ctile_end.y;
 	
-		// 	COORD_2D tile_curr_coord;
-		// 	// tile_curr_coord.x = tile_cur_x; //ERROR !!! HOW THE RENDER TILE = THE CURRENT TID!!!!
-		// 	// tile_curr_coord.y = tile_cur_y;
-		// 	map_ctile_to_tile(ctile_str.x, ctile_str.y, &tile_curr_coord.x, &tile_curr_coord.y, false);
-		// 	// wrapping_tile_coord(&tile_curr_coord);
-		// 	COORD_2D tile_render_coord;
-		// 			tile_render_coord.x = tile_curr_coord.x + 0;
-		// 			tile_render_coord.y = tile_curr_coord.y + 0;
-		// 			wrapping_tile_coord(&tile_render_coord);
-		// 			int se_idx = 0, sea_idx = 0;
-		// 			sea_idx = tile_render_coord.y*map_width_unit_tile + tile_render_coord.x; 
-		// tst_render_tid->x = tile_render_coord.x;
-		// tst_render_tid->y = tile_render_coord.y;
-	// == DEBUG
-	if (mv_flg == true) 
-	{
-		*update_tfg = mv_flg;
-		// rendering the whole surrounding of 
-		// the (screen+buffer zone (to fix the misalign screen size and conceptual map grid))
-		s32 iter_x_ctile, iter_y_ctile;
-		for (iter_y_ctile = ctile_str.y; iter_y_ctile < ctile_end.y + 1; iter_y_ctile += 1)
-		{
-			for (iter_x_ctile= ctile_str.x; iter_x_ctile < ctile_end.x +1; iter_x_ctile +=1)
-			{
-				int car_map_id;
-				CAS_TILE_MAP* car_map_ptr = NULL;
-				int car_off_vram = 0;
-				int car_map_curr_coord = iter_y_ctile * CAR_MAP_WIDTH_x + iter_x_ctile;
-				// must not use 1d idx to assess the 2d border -> it is wrong
-				if (iter_y_ctile >= 0 && iter_y_ctile < CAR_MAP_HEIGHT_y 
-					&& iter_x_ctile >= 0 && iter_x_ctile < CAR_MAP_WIDTH_x)
-				{
-					// the ctile is within the conceptual map
-					// extract the CAR MAP TID
-					car_map_id = CAR_BG_ID;
-					int iter =0;
-					for(iter=0; iter < CAR_TILES_MAX; iter +=1)
-					{
-						if(car_map_curr_coord == car_fmap[iter].car_map_coord)
-						{
-							// existent a car map tile in the conceptual map
-							car_map_id = car_fmap[iter].car_tid;
-						}
-					}
+// 		// 	COORD_2D tile_curr_coord;
+// 		// 	// tile_curr_coord.x = tile_cur_x; //ERROR !!! HOW THE RENDER TILE = THE CURRENT TID!!!!
+// 		// 	// tile_curr_coord.y = tile_cur_y;
+// 		// 	map_ctile_to_tile(ctile_str.x, ctile_str.y, &tile_curr_coord.x, &tile_curr_coord.y, false);
+// 		// 	// wrapping_tile_coord(&tile_curr_coord);
+// 		// 	COORD_2D tile_render_coord;
+// 		// 			tile_render_coord.x = tile_curr_coord.x + 0;
+// 		// 			tile_render_coord.y = tile_curr_coord.y + 0;
+// 		// 			wrapping_tile_coord(&tile_render_coord);
+// 		// 			int se_idx = 0, sea_idx = 0;
+// 		// 			sea_idx = tile_render_coord.y*map_width_unit_tile + tile_render_coord.x; 
+// 		// tst_render_tid->x = tile_render_coord.x;
+// 		// tst_render_tid->y = tile_render_coord.y;
+// 	// == DEBUG
+// 	if (mv_flg == true) 
+// 	{
+// 		*update_tfg = mv_flg;
+// 		// rendering the whole surrounding of 
+// 		// the (screen+buffer zone (to fix the misalign screen size and conceptual map grid))
+// 		s32 iter_x_ctile, iter_y_ctile;
+// 		for (iter_y_ctile = ctile_str.y; iter_y_ctile < ctile_end.y + 1; iter_y_ctile += 1)
+// 		{
+// 			for (iter_x_ctile= ctile_str.x; iter_x_ctile < ctile_end.x +1; iter_x_ctile +=1)
+// 			{
+// 				int car_map_id;
+// 				CAS_TILE_MAP* car_map_ptr = NULL;
+// 				int car_off_vram = 0;
+// 				int car_map_curr_coord = iter_y_ctile * CAR_MAP_WIDTH_x + iter_x_ctile;
+// 				// must not use 1d idx to assess the 2d border -> it is wrong
+// 				if (iter_y_ctile >= 0 && iter_y_ctile < CAR_MAP_HEIGHT_y 
+// 					&& iter_x_ctile >= 0 && iter_x_ctile < CAR_MAP_WIDTH_x)
+// 				{
+// 					// the ctile is within the conceptual map
+// 					// extract the CAR MAP TID
+// 					car_map_id = CAR_BG_ID;
+// 					int iter =0;
+// 					for(iter=0; iter < CAR_TILES_MAX; iter +=1)
+// 					{
+// 						if(car_map_curr_coord == car_fmap[iter].car_map_coord)
+// 						{
+// 							// existent a car map tile in the conceptual map
+// 							car_map_id = car_fmap[iter].car_tid;
+// 						}
+// 					}
 					
-					if (car_map_id == CAR_BG_ID)
-					{
-						car_map_ptr = bg_tile_map_id;
-						car_map_id = 1;
-						car_off_vram = 0;
-					}
-					else
-					{
-						car_map_ptr = cas_tile_map_id;
-						car_off_vram = CAR_TILE_OFFSET_IN_VRAM;
-					}
-				}
-				else
-				{
-					// outside of the CAR MAP, it should be transparent background
-					car_map_ptr = bg_tile_map_id;
-					car_map_id = 0;
-					car_off_vram = 0;
-				}
+// 					if (car_map_id == CAR_BG_ID)
+// 					{
+// 						car_map_ptr = bg_tile_map_id;
+// 						car_map_id = 1;
+// 						car_off_vram = 0;
+// 					}
+// 					else
+// 					{
+// 						car_map_ptr = cas_tile_map_id;
+// 						car_off_vram = CAR_TILE_OFFSET_IN_VRAM;
+// 					}
+// 				}
+// 				else
+// 				{
+// 					// outside of the CAR MAP, it should be transparent background
+// 					car_map_ptr = bg_tile_map_id;
+// 					car_map_id = 0;
+// 					car_off_vram = 0;
+// 				}
 
-				if (iter_y_ctile == ctile_str.y | iter_y_ctile == ctile_end.y)
-				{
-					// start render the whole row
-					int se_idx = 0, sea_idx = 0;
-					COORD_2D tile_curr_coord;
-					map_ctile_to_tile(iter_x_ctile, iter_y_ctile, &tile_curr_coord.x, &tile_curr_coord.y, false);
-					COORD_2D tile_render_coord;
+// 				if (iter_y_ctile == ctile_str.y | iter_y_ctile == ctile_end.y)
+// 				{
+// 					// start render the whole row
+// 					int se_idx = 0, sea_idx = 0;
+// 					COORD_2D tile_curr_coord;
+// 					map_ctile_to_tile(iter_x_ctile, iter_y_ctile, &tile_curr_coord.x, &tile_curr_coord.y, false);
+// 					COORD_2D tile_render_coord;
 				
-					// put down the starter tile
-					int cas_r, cas_col;
-					for (cas_r = 0; cas_r < 3; cas_r++)
-					{
-						for (cas_col=0; cas_col<3; cas_col++)
-						{
-							tile_render_coord.x = tile_curr_coord.x + cas_col;
-							tile_render_coord.y = tile_curr_coord.y + cas_r;
-							wrapping_tile_coord(&tile_render_coord);
-							sea_idx = tile_render_coord.y*map_width_unit_tile + tile_render_coord.x; 
+// 					// put down the starter tile
+// 					int cas_r, cas_col;
+// 					for (cas_r = 0; cas_r < 3; cas_r++)
+// 					{
+// 						for (cas_col=0; cas_col<3; cas_col++)
+// 						{
+// 							tile_render_coord.x = tile_curr_coord.x + cas_col;
+// 							tile_render_coord.y = tile_curr_coord.y + cas_r;
+// 							wrapping_tile_coord(&tile_render_coord);
+// 							sea_idx = tile_render_coord.y*map_width_unit_tile + tile_render_coord.x; 
 
-							se_idx = sea_idx >> 1;
-							if (sea_idx % 2 == 0)
-							{
-								// write to lower 8-bit of pse, preseve the higher 8-bit of pse
-								//														0 = CARCASONNE CAT 0 = STARTER TILE
-								bg_gba[se_idx] = (bg_gba[se_idx] & 0xFF00) | ((car_map_ptr[car_map_id][cas_r*3 + cas_col]+car_off_vram) & 0x00FF);
-							}
-							else
-							{
-								// write higer 8-bit of pse, preserve the lower 8 bit of pse
-								bg_gba[se_idx] = (bg_gba[se_idx] & 0x00FF) | (((car_map_ptr[car_map_id][cas_r*3 + cas_col]+car_off_vram)<<8)  & 0xFF00);
-							}
-						}
-					}
-				}
+// 							se_idx = sea_idx >> 1;
+// 							if (sea_idx % 2 == 0)
+// 							{
+// 								// write to lower 8-bit of pse, preseve the higher 8-bit of pse
+// 								//														0 = CARCASONNE CAT 0 = STARTER TILE
+// 								bg_gba[se_idx] = (bg_gba[se_idx] & 0xFF00) | ((car_map_ptr[car_map_id][cas_r*3 + cas_col]+car_off_vram) & 0x00FF);
+// 							}
+// 							else
+// 							{
+// 								// write higer 8-bit of pse, preserve the lower 8 bit of pse
+// 								bg_gba[se_idx] = (bg_gba[se_idx] & 0x00FF) | (((car_map_ptr[car_map_id][cas_r*3 + cas_col]+car_off_vram)<<8)  & 0xFF00);
+// 							}
+// 						}
+// 					}
+// 				}
 
 			
-				if (iter_x_ctile == ctile_str.x | iter_x_ctile == ctile_end.x)
-				{
-					// render the whole column
-					// start render
-					int se_idx = 0, sea_idx = 0;
-					COORD_2D tile_curr_coord;
-					map_ctile_to_tile(iter_x_ctile, iter_y_ctile, &tile_curr_coord.x, &tile_curr_coord.y, false);
-					COORD_2D tile_render_coord;
+// 				if (iter_x_ctile == ctile_str.x | iter_x_ctile == ctile_end.x)
+// 				{
+// 					// render the whole column
+// 					// start render
+// 					int se_idx = 0, sea_idx = 0;
+// 					COORD_2D tile_curr_coord;
+// 					map_ctile_to_tile(iter_x_ctile, iter_y_ctile, &tile_curr_coord.x, &tile_curr_coord.y, false);
+// 					COORD_2D tile_render_coord;
 				
-					// put down the starter tile
-					int cas_r, cas_col;
-					for (cas_r = 0; cas_r < 3; cas_r++)
-					{
-						for (cas_col=0; cas_col<3; cas_col++)
-						{
-							tile_render_coord.x = tile_curr_coord.x + cas_col;
-							tile_render_coord.y = tile_curr_coord.y + cas_r;
-							wrapping_tile_coord(&tile_render_coord);
-							sea_idx = tile_render_coord.y*map_width_unit_tile + tile_render_coord.x; 
+// 					// put down the starter tile
+// 					int cas_r, cas_col;
+// 					for (cas_r = 0; cas_r < 3; cas_r++)
+// 					{
+// 						for (cas_col=0; cas_col<3; cas_col++)
+// 						{
+// 							tile_render_coord.x = tile_curr_coord.x + cas_col;
+// 							tile_render_coord.y = tile_curr_coord.y + cas_r;
+// 							wrapping_tile_coord(&tile_render_coord);
+// 							sea_idx = tile_render_coord.y*map_width_unit_tile + tile_render_coord.x; 
 
-							se_idx = sea_idx >> 1;
-							if (sea_idx % 2 == 0)
-							{
-								// write to lower 8-bit of pse, preseve the higher 8-bit of pse
-								//														0 = CARCASONNE CAT 0 = STARTER TILE
-								bg_gba[se_idx] = (bg_gba[se_idx] & 0xFF00) | ((car_map_ptr[car_map_id][cas_r*3 + cas_col]+car_off_vram) & 0x00FF);
-							}
-							else
-							{
-								// write higer 8-bit of pse, preserve the lower 8 bit of pse
-								bg_gba[se_idx] = (bg_gba[se_idx] & 0x00FF) | (((car_map_ptr[car_map_id][cas_r*3 + cas_col]+car_off_vram)<<8)  & 0xFF00);
-							}
-						}
-					}
-				}
-			}
+// 							se_idx = sea_idx >> 1;
+// 							if (sea_idx % 2 == 0)
+// 							{
+// 								// write to lower 8-bit of pse, preseve the higher 8-bit of pse
+// 								//														0 = CARCASONNE CAT 0 = STARTER TILE
+// 								bg_gba[se_idx] = (bg_gba[se_idx] & 0xFF00) | ((car_map_ptr[car_map_id][cas_r*3 + cas_col]+car_off_vram) & 0x00FF);
+// 							}
+// 							else
+// 							{
+// 								// write higer 8-bit of pse, preserve the lower 8 bit of pse
+// 								bg_gba[se_idx] = (bg_gba[se_idx] & 0x00FF) | (((car_map_ptr[car_map_id][cas_r*3 + cas_col]+car_off_vram)<<8)  & 0xFF00);
+// 							}
+// 						}
+// 					}
+// 				}
+// 			}
 
-		} 
+// 		} 
 
-	}
-	else
-	{
-		// no render
-	}
+// 	}
+// 	else
+// 	{
+// 		// no render
+// 	}
 
-}
+// }
 
 void init_map_info(CAR_MAP_INFO* full_map)
 {
