@@ -870,7 +870,7 @@ void game_loop()
 			[3]= -1
 		};
 	// DEBUG
-	u32 player_uf_points = 0, player_field_points = 0;
+	u32 player_uf_points = 0, player_field_points = 0, player_uch = 0;
 	DIRECTION debug_meeple_dir = NA_DIR;
 	u16 debug_num_fds = 0, debug_node_idx_link_meeple = 0;
 	bool debug_meeple_fin = false, debug_meeple_ufin = false, debug_meeple_field= false;
@@ -1781,6 +1781,11 @@ void game_loop()
 												just_f = idx_just_fstrs;
 												break;
 											}
+										case CHURCH:
+											{
+												features_arr_sz = 0;
+												break;
+											}
 										default:
 											break;
 									}
@@ -1815,7 +1820,39 @@ void game_loop()
 											}
 										}
 									}
+									else
+									{
+										u16 ref_tile_idx = players[0].player_meeples[iter_meeple].carcasonne_tile_pos;
+										COORD_2D ref_tile_pos = convert_1D_to_2D_coord(carcassonne_full_map[ref_tile_idx].car_map_coord, CAR_MAP_WIDTH_x);
+										if (players[0].player_meeples[iter_meeple].owned_feature_type == CHURCH)
+										{
+											// check the fulfilling of 8 surrounding carcassonne tiles.
+											u16 num_tile_adj = 0, iter = 0;
+											for (iter =0; iter< carcassonne_number_of_tiles; iter++)
+											{
+												COORD_2D car_2d_pos = convert_1D_to_2D_coord(carcassonne_full_map[iter].car_map_coord, CAR_MAP_WIDTH_x);
+												if (((car_2d_pos.y == (ref_tile_pos.y-1)) && (car_2d_pos.x == (ref_tile_pos.x-1)))
+													|| ((car_2d_pos.y == (ref_tile_pos.y-1)) && (car_2d_pos.x == (ref_tile_pos.x)))
+													|| ((car_2d_pos.y == (ref_tile_pos.y-1)) && (car_2d_pos.x == (ref_tile_pos.x+1)))
+													|| ((car_2d_pos.y == (ref_tile_pos.y)) && (car_2d_pos.x == (ref_tile_pos.x-1)))
+													|| ((car_2d_pos.y == (ref_tile_pos.y)) && (car_2d_pos.x == (ref_tile_pos.x+1)))
+													|| ((car_2d_pos.y == (ref_tile_pos.y+1)) && (car_2d_pos.x == (ref_tile_pos.x-1)))
+													|| ((car_2d_pos.y == (ref_tile_pos.y+1)) && (car_2d_pos.x == (ref_tile_pos.x)))
+													|| ((car_2d_pos.y == (ref_tile_pos.y+1)) && (car_2d_pos.x == (ref_tile_pos.x+1))))
+												{
+													num_tile_adj = num_tile_adj +1;
+												}
 
+											}
+
+											if (num_tile_adj==8)
+											{
+												retrieve_meeple = true;
+												not_count = true;
+											}
+
+										}
+									}
 									// let the player retrieve the meeple
 									// & marked the just-finished cities, 
 									// so that no other meeple can occupied this already owned,
@@ -1826,20 +1863,38 @@ void game_loop()
 										if (not_count)
 										{
 											u32 total_points = 0;
-											// u32 traverse_and_count(GAME_FEATURE_NODE_ptr feature_root, DIRECTION parent_dir, GAME_FEATURES feature)
-											DIRECTION pdir = NA_DIR;
-											GAME_FEATURE_NODE encountered_strjucs_arr[6]=
+											switch(players[0].player_meeples[iter_meeple].owned_feature_type)
 											{
-												{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
-												{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
-												{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
-												{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
-												{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
-												{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL}
-											};
-											total_points = total_points + traverse_and_count(features_arr[just_f[idx_fcity-1]].root, pdir, 
-																				players[0].player_meeples[iter_meeple].owned_feature_type,
-																				encountered_strjucs_arr, 6);
+												case STREET:
+												case CITY:
+												{
+													// u32 traverse_and_count(GAME_FEATURE_NODE_ptr feature_root, DIRECTION parent_dir, GAME_FEATURES feature)
+													DIRECTION pdir = NA_DIR;
+													GAME_FEATURE_NODE encountered_strjucs_arr[6]=
+													{
+														{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+														{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+														{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+														{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+														{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+														{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL}
+													};
+													total_points = total_points + traverse_and_count(features_arr[just_f[idx_fcity-1]].root, pdir, 
+																						players[0].player_meeples[iter_meeple].owned_feature_type,
+																						encountered_strjucs_arr, 6);
+													break;
+												}
+												case CHURCH:
+												{
+													total_points = total_points + 9;
+													break;
+												}
+												default:
+												{
+													break;
+												}
+											}
+											
 											switch(players[0].player_meeples[iter_meeple].owned_feature_type)
 											{
 												case CITY:
@@ -1847,6 +1902,7 @@ void game_loop()
 														total_points = total_points*2;
 														break;
 													}
+												case CHURCH:
 												case STREET:
 												default:
 													break;
@@ -2314,6 +2370,7 @@ void game_loop()
 							// }
 							break;
 						}
+					case CHURCH:
 					default:
 						{
 							// at the moment, not allow to put the meeple down,
@@ -2546,6 +2603,40 @@ void game_loop()
 						}
 					}
 				}
+				if (meeple_feature_type == CHURCH)
+				{	
+					MEEPLE_PUT_DOWN_VALID = true;
+					// TODO implement the feature
+					u16 ref_tile_idx = carcassonne_number_of_tiles-1;
+					COORD_2D ref_tile_pos = convert_1D_to_2D_coord(carcassonne_full_map[ref_tile_idx].car_map_coord, CAR_MAP_WIDTH_x);
+						// check the fulfilling of 8 surrounding carcassonne tiles.
+					u16 num_tile_adj = 0, iter = 0;
+					for (iter =0; iter< carcassonne_number_of_tiles; iter++)
+					{
+						COORD_2D car_2d_pos = convert_1D_to_2D_coord(carcassonne_full_map[iter].car_map_coord, CAR_MAP_WIDTH_x);
+						if (((car_2d_pos.y == (ref_tile_pos.y-1)) && (car_2d_pos.x == (ref_tile_pos.x-1)))
+							|| ((car_2d_pos.y == (ref_tile_pos.y-1)) && (car_2d_pos.x == (ref_tile_pos.x)))
+							|| ((car_2d_pos.y == (ref_tile_pos.y-1)) && (car_2d_pos.x == (ref_tile_pos.x+1)))
+							|| ((car_2d_pos.y == (ref_tile_pos.y)) && (car_2d_pos.x == (ref_tile_pos.x-1)))
+							|| ((car_2d_pos.y == (ref_tile_pos.y)) && (car_2d_pos.x == (ref_tile_pos.x+1)))
+							|| ((car_2d_pos.y == (ref_tile_pos.y+1)) && (car_2d_pos.x == (ref_tile_pos.x-1)))
+							|| ((car_2d_pos.y == (ref_tile_pos.y+1)) && (car_2d_pos.x == (ref_tile_pos.x)))
+							|| ((car_2d_pos.y == (ref_tile_pos.y+1)) && (car_2d_pos.x == (ref_tile_pos.x+1))))
+						{
+							num_tile_adj = num_tile_adj +1;
+						}
+
+					}
+					if (num_tile_adj==8)
+					{
+						from_finished_feature = true;
+					}
+					else
+					{
+						from_finished_feature = false;
+					}
+
+				}
 				if (MEEPLE_PUT_DOWN_VALID)
 				{
 					// reset the just-finished feature array
@@ -2608,19 +2699,36 @@ void game_loop()
 							// or change the player meeple status
 							// earn points
 							u32 total_points = 0;
-							// u32 traverse_and_count(GAME_FEATURE_NODE_ptr feature_root, DIRECTION parent_dir, GAME_FEATURES feature)
-							DIRECTION pdir = NA_DIR;
-							GAME_FEATURE_NODE encountered_strjucs_arr[6]=
+							switch(meeple_feature_type)
 							{
-								{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
-								{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
-								{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
-								{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
-								{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
-								{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL}
-							};
-							total_points = total_points + traverse_and_count(meeple_owned_feature.root, pdir, meeple_feature_type,
-																encountered_strjucs_arr, 6);
+								case STREET:
+								case CITY:
+								{
+									// u32 traverse_and_count(GAME_FEATURE_NODE_ptr feature_root, DIRECTION parent_dir, GAME_FEATURES feature)
+									DIRECTION pdir = NA_DIR;
+									GAME_FEATURE_NODE encountered_strjucs_arr[6]=
+									{
+										{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+										{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+										{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+										{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+										{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL},
+										{0, NA_FEATURE, -1, -1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL}
+									};
+									total_points = total_points + traverse_and_count(meeple_owned_feature.root, pdir, meeple_feature_type,
+																		encountered_strjucs_arr, 6);
+									break;
+								}
+								case CHURCH:
+								{
+									total_points = total_points +9;
+									break;
+								}
+								default:
+								{
+									break;
+								}
+							}
 							switch(meeple_feature_type)
 							{
 								case CITY:
@@ -2628,6 +2736,7 @@ void game_loop()
 										total_points = 2*total_points;
 										break;
 									}
+								case CHURCH:
 								case STREET:
 								default:
 									break;
@@ -2917,6 +3026,37 @@ void game_loop()
 				}	
 			}
 
+			// CHURCH
+			{
+				u32 meeple_iter=0;
+				for (meeple_iter=0; meeple_iter < 7; meeple_iter++)
+				{
+					if (players[0].player_meeples[meeple_iter].owned_feature_type == CHURCH)
+					{
+						u16 ref_tile_idx = players[0].player_meeples[meeple_iter].carcasonne_tile_pos;
+						COORD_2D ref_tile_pos = convert_1D_to_2D_coord(carcassonne_full_map[ref_tile_idx].car_map_coord, CAR_MAP_WIDTH_x);
+						// check the fulfilling of 8 surrounding carcassonne tiles.
+						u16 iter = 0;
+						for (iter =0; iter< carcassonne_number_of_tiles; iter++)
+						{
+							COORD_2D car_2d_pos = convert_1D_to_2D_coord(carcassonne_full_map[iter].car_map_coord, CAR_MAP_WIDTH_x);
+							if (((car_2d_pos.y == (ref_tile_pos.y-1)) && (car_2d_pos.x == (ref_tile_pos.x-1)))
+								|| ((car_2d_pos.y == (ref_tile_pos.y-1)) && (car_2d_pos.x == (ref_tile_pos.x)))
+								|| ((car_2d_pos.y == (ref_tile_pos.y-1)) && (car_2d_pos.x == (ref_tile_pos.x+1)))
+								|| ((car_2d_pos.y == (ref_tile_pos.y)) && (car_2d_pos.x == (ref_tile_pos.x-1)))
+								|| ((car_2d_pos.y == (ref_tile_pos.y)) && (car_2d_pos.x == (ref_tile_pos.x+1)))
+								|| ((car_2d_pos.y == (ref_tile_pos.y+1)) && (car_2d_pos.x == (ref_tile_pos.x-1)))
+								|| ((car_2d_pos.y == (ref_tile_pos.y+1)) && (car_2d_pos.x == (ref_tile_pos.x)))
+								|| ((car_2d_pos.y == (ref_tile_pos.y+1)) && (car_2d_pos.x == (ref_tile_pos.x+1))))
+							{
+								player_uch = player_uch +1;
+							}
+
+						}
+					}
+				}
+			}	
+			
 
 			current_game_state = END;
 		}
@@ -3160,7 +3300,7 @@ void game_loop()
 
 		
 		
-		tte_printf("#{es;P}tid-ct_x/y-left-oc/fc-ost/fst-of/ff:\n%d-%d/%d-%d/%d-%d/%d-%d/%d-%d/%d\npoints-field:%d-fc:%d-fstr:%d-ufc:%d-ufstrs:%d\nmeeples/pts/uf/fds:%d/%d/%d/%d",
+		tte_printf("#{es;P}tid-ct_x/y-left-oc/fc-ost/fst-of/ff:\n%d-%d/%d-%d/%d-%d/%d-%d/%d-%d/%d\npts-fd:%d-fc:%d-fstr:%d-ufc:%d-ufstr:%d\nmeeples/pts/uf/fds/uch:%d/%d/%d/%d/%d",
 			rand_cat_id, ctile_idx, ctile_idy,
 			carcassonne_number_of_tiles, CAR_TILES_MAX, 
 			num_game_cities, num_game_fcities,
@@ -3168,7 +3308,7 @@ void game_loop()
 			num_game_fds, num_game_ffds,
 			field_points, fcity_points, fstr_points,
 			ufcity_points, ufstr_points,
-			players[0].remained_meeple, players[0].points, player_uf_points, player_field_points
+			players[0].remained_meeple, players[0].points, player_uf_points, player_field_points, player_uch
 			);
 
 		// tte_printf("#{es;P}tid-ct_x/y-left-mf/mps:\n%d-%ld/%ld-%d/%d-%d/%d.%d\nmeeples/pts:%d/%d-mdir/f/uf:%d/%d/%d-in/ir/im:%d/%d/%d\n",

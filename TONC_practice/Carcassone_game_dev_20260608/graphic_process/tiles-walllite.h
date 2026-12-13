@@ -17,8 +17,8 @@
 #ifndef GRIT_TILES_WALLLITE_H
 #define GRIT_TILES_WALLLITE_H
 
-#define tiles_wallliteTilesLen 1728
-extern const unsigned int tiles_wallliteTiles[432];
+#define tiles_wallliteTilesLen 1856
+extern const unsigned int tiles_wallliteTiles[464];
 
 #define tiles_walllitePalLen 512
 extern const unsigned short tiles_walllitePal[256];
