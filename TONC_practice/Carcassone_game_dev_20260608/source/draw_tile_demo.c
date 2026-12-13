@@ -21,7 +21,7 @@
 // DEBUG
 // ===========
 #ifndef DEBUG
-#define DEBUG 0
+#define DEBUG 1
 #endif
 
 // ===========
@@ -842,7 +842,6 @@ void game_loop()
 		// carcassonne_map_field_for_points used to count field points
 	CAS_TILE_MAP carcassonne_map_field_for_points[CAR_TILES_MAX];
 	init_graphic_arrays(carcassonne_map_field_for_points, CAR_TILES_MAX);
-	// TODO
 	CAS_TILE_MAP carcassonne_full_map_layer1_graphic_meeple[CAR_TILES_MAX];
 	init_graphic_arrays(carcassonne_full_map_layer1_graphic_meeple, CAR_TILES_MAX);
 	int cur_drawn_field_idx = 0;
@@ -850,7 +849,6 @@ void game_loop()
 	u32 field_points =0, prev_field_points =0;
 	u32 fcity_points=0, fstr_points=0;
 	u32 ufcity_points=0, ufstr_points=0;
-	// TODO
 	// player
 	PLAYER players[1];
 	init_players(players, 1);
@@ -1114,7 +1112,6 @@ void game_loop()
 		// RENDERING AT THE BEGINNING OF EACH FRAME ===
 		// render_bg_v2(sae_prev.x, sae_prev.y, sae_curr_x, sae_curr_y, carcassonne_full_map, pse, 
 		// 	&tst_mvflag, &tst_updflg, &tst_start_ct, &tst_end_ct, &tst_rd_tid);
-		// TODO CURRENT
 		if (current_game_state == MEEPLE_EXPLORE || current_game_state == END)
 		{
 			render_bg_v2(sae_prev.x, sae_prev.y, sae_curr_x, sae_curr_y, 
@@ -1171,8 +1168,8 @@ void game_loop()
 			map_tile_to_ctile(sae_curr_x, sae_curr_y, &car_coord.x, &car_coord.y);
 			carcassonne_full_map[carcassonne_number_of_tiles-1].car_tid = 0;
 			carcassonne_full_map[carcassonne_number_of_tiles-1].car_map_coord = car_coord.y*CAR_MAP_WIDTH_x + car_coord.x;
-			// current_game_state = GET_TILE;
-			current_game_state = MEEPLE_START;
+			current_game_state = GET_TILE;
+			// current_game_state = MEEPLE_START;
 
 			prev_ctile_coord.x = car_coord.x;
 			prev_ctile_coord.y = car_coord.y;
@@ -1751,7 +1748,6 @@ void game_loop()
 								
 								// MEEPLE
 								// === RETRIEVE?
-							// TODO
 								// when the feature is merged, the meeples which owns the cities related
 								// to the merged feature, must be updated
 							// Check among all meeple, whether any of them have a finished feature related to the just-put-down tile. 
@@ -1927,16 +1923,6 @@ void game_loop()
 								}
 
 							}
-
-							// // player earn points for how many different feature finished
-							// s32 iter_idx =0;
-							// for (iter_idx=0; iter_idx< 4; iter_idx++)
-							// {
-							// 	if (just_f[iter_idx]!=-1)
-							// 	{
-									
-							// 	}
-							// }
 						}
 
 					};
@@ -1996,7 +1982,7 @@ void game_loop()
 
 			};
 		
-		if (current_game_state == MEEPLE_START && carcassonne_number_of_tiles < CAR_TILES_MAX)
+		if (current_game_state == MEEPLE_START && carcassonne_number_of_tiles <= CAR_TILES_MAX)
 		{
 			asx_prev = asx;
 			bg1_pt_prev = bg1_pt;
@@ -2004,7 +1990,7 @@ void game_loop()
 			
 		}
 
-		if (current_game_state == MEEPLE_EXPLORE && carcassonne_number_of_tiles < CAR_TILES_MAX)
+		if (current_game_state == MEEPLE_EXPLORE && carcassonne_number_of_tiles <= CAR_TILES_MAX)
 		{
 
 			for (cas_r = 0; cas_r < 3; cas_r++)
@@ -2060,7 +2046,6 @@ void game_loop()
 						carcassonne_full_map_layer1, carcassonne_full_map_layer1_graphic);
 				}
 				
-				// TODO
 				// render_cur_screen(sae_prev.x, sae_prev.y, sae_curr_x, sae_curr_y,
 				// carcassonne_full_map_layer1, pse_1, carcassonne_full_map_layer1_graphic,
 				// &tst_mvflag, &tst_updflg, &tst_start_ct, &tst_end_ct, &tst_rd_tid);	
@@ -2083,7 +2068,6 @@ void game_loop()
 				
 			}
 
-			// TODO 
 			if (key_hit(KEY_L))
 			{
 				// copy the bg1_graphic_meeple into the bg1_graphic,
@@ -2100,7 +2084,6 @@ void game_loop()
 				// change game state
 				current_game_state = MEEPLE_DECISION;
 
-				// TODO
 				// set the BGs position back to current putdown tile
 				bg_rotscale_ex(&bgaff, &asx_prev);
 				REG_BG_AFFINE[2]= bgaff;
@@ -2132,7 +2115,6 @@ void game_loop()
 				prev_drawn_field = 0;
 				field_points = 0;
 
-				// TODO
 				// reset the just-finished feature array
 				idx_just_fcity[0] = -1;
 				idx_just_fcity[1] = -1;
@@ -2146,7 +2128,7 @@ void game_loop()
 			}
 		}
 
-		if (current_game_state == MEEPLE_DECISION && carcassonne_number_of_tiles < CAR_TILES_MAX)
+		if (current_game_state == MEEPLE_DECISION && carcassonne_number_of_tiles <= CAR_TILES_MAX)
 		{
 
 			// load the cas graphics into the buffer of the cursor: the ARROW
@@ -2182,7 +2164,6 @@ void game_loop()
 				GAME_FEATURE_NODE_START meeple_owned_feature;
 				meeple_owned_feature.root=NULL;
 				bool from_finished_feature = false;
-				// TODO
 				u32 meeple_x=0, meeple_y=0;
 				meeple_x = (x-obj_x_min)/8;
 				meeple_y = (y-obj_y_min)/8;
@@ -2224,7 +2205,6 @@ void game_loop()
 								// In other word, in this case,
 								// the position of the meeple should match with the opening 
 								// direction of the node.
-								// TODO CURRENT
 								for (node_idx_link_meeple=0; node_idx_link_meeple<amount_type_features_percatile[(u16)meeple_feature_type]; node_idx_link_meeple++)
 								{
 									if (((meeple_nodes[node_idx_link_meeple]->child_top_lk) != (&end_node))
@@ -2282,7 +2262,6 @@ void game_loop()
 							// on the current carcasonne tile.
 							// if (amount_type_features_percatile[(u16)meeple_feature_type] >= 1)
 							{
-								// TODO CURRENT
 								for (node_idx_link_meeple=0; node_idx_link_meeple<meeple_nodes_sz; node_idx_link_meeple++)
 								{
 									if (meeple_nodes[node_idx_link_meeple]!=NULL)
@@ -2392,7 +2371,6 @@ void game_loop()
 				else
 				{
 					debug_invalid_node = false;
-					// TODO
 					// to check whether the feature node belong to the feature structure
 					// 3. sweep through all the used meeple to see
 					// whether the feature structure is already owned.
@@ -2570,7 +2548,6 @@ void game_loop()
 						// ===
 						// the meeple wants to claim an unfinished feature
 						// ===
-						// TODO CURRENT
 						debug_meeple_ufin = true;
 						debug_meeple_fin = false;
 						// sweep through all the used meeple to see whether this feature already owned
@@ -2606,7 +2583,6 @@ void game_loop()
 				if (meeple_feature_type == CHURCH)
 				{	
 					MEEPLE_PUT_DOWN_VALID = true;
-					// TODO implement the feature
 					u16 ref_tile_idx = carcassonne_number_of_tiles-1;
 					COORD_2D ref_tile_pos = convert_1D_to_2D_coord(carcassonne_full_map[ref_tile_idx].car_map_coord, CAR_MAP_WIDTH_x);
 						// check the fulfilling of 8 surrounding carcassonne tiles.
@@ -2885,7 +2861,6 @@ void game_loop()
 				// change game state
 				current_game_state = MEEPLE_EXPLORE;
 
-				// TODO
 				// set the BGs to the just-put-down tile
 				asx = asx_prev;
 				bg1_pt= bg1_pt_prev;
@@ -2899,9 +2874,11 @@ void game_loop()
 		}
 		
 		if ((carcassonne_number_of_tiles == CAR_TILES_MAX) 
-			&& (current_game_state != END))
+			&& (current_game_state == GET_TILE))
 		{
-			// TODO CURRENT
+			// should allow to put down the meeple on the last tile
+			// TODO
+
 			// count the ufinished cities for players
 			// CITY
 			u32 iter_feature=0;
@@ -3053,6 +3030,8 @@ void game_loop()
 							}
 
 						}
+						// include the church tile itself into the points
+						player_uch = player_uch +1;
 					}
 				}
 			}	
@@ -3124,7 +3103,6 @@ void game_loop()
 				}
 			}
 
-			// TODO CURRENT
 			if (key_hit(KEY_R))
 			{
 				// reset the graphic, so that only 1 field is drawn at a time
@@ -3138,7 +3116,6 @@ void game_loop()
 						carcassonne_full_map_layer1, carcassonne_full_map_layer1_graphic);
 				}
 				
-				// TODO
 				// render_cur_screen(sae_prev.x, sae_prev.y, sae_curr_x, sae_curr_y,
 				// carcassonne_full_map_layer1, pse_1, carcassonne_full_map_layer1_graphic,
 				// &tst_mvflag, &tst_updflg, &tst_start_ct, &tst_end_ct, &tst_rd_tid);	
@@ -3161,7 +3138,6 @@ void game_loop()
 				
 			}
 
-			// TODO 
 			if (key_hit(KEY_L))
 			{
 				// copy the bg1_graphic_meeple into the bg1_graphic,
@@ -3274,7 +3250,6 @@ void game_loop()
 			) 
 		{
 
-		// TODO
 		// cpt =city per tile
 		// oc = open game city
 		// fc = finised game city
