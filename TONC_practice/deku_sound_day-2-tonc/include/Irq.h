@@ -1,7 +1,8 @@
 #ifndef IRQ_H
 #define IRQ_H
 
-#include "Gba.h"
+// #include "Gba.h"
+#include <tonc.h>
 
 typedef enum _IRQTABLE {
   IRQTABLE_VBL,
@@ -25,6 +26,7 @@ typedef enum _IRQTABLE {
 
 extern u32 IntrTable[IRQTABLE_NUM];
 
-extern void IrqNull() IN_IWRAM;
+// extern void IrqNull() IN_IWRAM;
+extern void IrqNull();
 
 #endif

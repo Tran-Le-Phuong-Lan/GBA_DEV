@@ -1,7 +1,8 @@
 #ifndef SOUND_H
 #define SOUND_H
 
-#include "Gba.h"
+// #include "Gba.h"
+#include <tonc.h>
 
 #define SND_MAX_CHANNELS 4
 
@@ -30,7 +31,7 @@ typedef struct _SOUND_CHANNEL {
   u32 length;
   u32 loopLength;
 
-} SOUND_CHANNEL;
+} ALIGN4 SOUND_CHANNEL;
 
 typedef struct _SOUND_VARS {
   s8 *mixBufferBase;
@@ -38,13 +39,15 @@ typedef struct _SOUND_VARS {
   u32 mixBufferSize;
   u8 activeBuffer;
 
-} SOUND_VARS;
+} ALIGN4 SOUND_VARS;
 
 extern SOUND_CHANNEL sndChannel[SND_MAX_CHANNELS];
 extern SOUND_VARS sndVars;
 
 extern void SndInit(SND_FREQ freq);
-extern void SndVSync() IN_IWRAM; // in Irq.c
+// extern void SndVSync() IN_IWRAM; // in Irq.c
+// TODO
+extern void SndVSync(); // in Irq.c
 extern void SndMix();
 
 #endif

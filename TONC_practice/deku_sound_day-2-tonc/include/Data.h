@@ -1,7 +1,8 @@
 #ifndef DATA_H
 #define DATA_H
 
-#include "Gba.h"
+// #include "Gba.h"
+#include <tonc.h>
 
 // in Data.c
 extern const u16 dPalSys[16];

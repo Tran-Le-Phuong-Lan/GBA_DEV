@@ -2,139 +2,197 @@
   {
     "arguments": [
       "/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc",
-      "-c",
-      "-mthumb-interwork",
-      "-ffreestanding",
-      "-o",
-      "Crt0.o",
-      "Crt0.s"
-    ],
-    "directory": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc",
-    "file": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/Crt0.s",
-    "output": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/Crt0.o"
-  },
-  {
-    "arguments": [
-      "/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc",
-      "-c",
-      "-mthumb-interwork",
-      "-ffreestanding",
-      "-o",
-      "Math.o",
-      "Math.s"
-    ],
-    "directory": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc",
-    "file": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/Math.s",
-    "output": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/Math.o"
-  },
-  {
-    "arguments": [
-      "/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc",
-      "-c",
-      "-mthumb-interwork",
-      "-ffreestanding",
-      "-o",
-      "SndData.o",
-      "SndData.s"
-    ],
-    "directory": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc",
-    "file": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/SndData.s",
-    "output": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/SndData.o"
-  },
-  {
-    "arguments": [
-      "/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc",
-      "-c",
+      "-g",
+      "-Wall",
       "-O2",
+      "-mcpu=arm7tdmi",
+      "-mtune=arm7tdmi",
       "-mthumb",
       "-mthumb-interwork",
-      "-ffreestanding",
-      "-o",
-      "Main.o",
-      "Main.c"
-    ],
-    "directory": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc",
-    "file": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/Main.c",
-    "output": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/Main.o"
-  },
-  {
-    "arguments": [
-      "/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc",
+      "-iquote",
+      "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/include",
+      "-I/opt/devkitpro/libgba/include",
+      "-I/opt/devkitpro/libtonc/include",
+      "-I/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/build",
       "-c",
-      "-O2",
-      "-mthumb",
-      "-mthumb-interwork",
-      "-ffreestanding",
-      "-o",
-      "Misc.o",
-      "Misc.c"
-    ],
-    "directory": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc",
-    "file": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/Misc.c",
-    "output": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/Misc.o"
-  },
-  {
-    "arguments": [
-      "/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc",
-      "-c",
-      "-O2",
-      "-mthumb",
-      "-mthumb-interwork",
-      "-ffreestanding",
-      "-o",
-      "Sound.o",
-      "Sound.c"
-    ],
-    "directory": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc",
-    "file": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/Sound.c",
-    "output": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/Sound.o"
-  },
-  {
-    "arguments": [
-      "/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc",
-      "-c",
-      "-O2",
-      "-mthumb",
-      "-mthumb-interwork",
-      "-ffreestanding",
-      "-o",
-      "Font.o",
-      "Font.c"
-    ],
-    "directory": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc",
-    "file": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/Font.c",
-    "output": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/Font.o"
-  },
-  {
-    "arguments": [
-      "/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc",
-      "-c",
-      "-O2",
-      "-mthumb",
-      "-mthumb-interwork",
-      "-ffreestanding",
       "-o",
       "Data.o",
-      "Data.c"
+      "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/source/Data.c"
     ],
-    "directory": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc",
-    "file": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/Data.c",
-    "output": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/Data.o"
+    "directory": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/build",
+    "file": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/source/Data.c",
+    "output": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/build/Data.o"
   },
   {
     "arguments": [
       "/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc",
-      "-c",
+      "-g",
+      "-Wall",
       "-O2",
-      "-marm",
+      "-mcpu=arm7tdmi",
+      "-mtune=arm7tdmi",
+      "-mthumb",
       "-mthumb-interwork",
-      "-ffreestanding",
+      "-iquote",
+      "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/include",
+      "-I/opt/devkitpro/libgba/include",
+      "-I/opt/devkitpro/libtonc/include",
+      "-I/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/build",
+      "-c",
+      "-o",
+      "Font.o",
+      "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/source/Font.c"
+    ],
+    "directory": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/build",
+    "file": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/source/Font.c",
+    "output": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/build/Font.o"
+  },
+  {
+    "arguments": [
+      "/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc",
+      "-g",
+      "-Wall",
+      "-O2",
+      "-mcpu=arm7tdmi",
+      "-mtune=arm7tdmi",
+      "-mthumb",
+      "-mthumb-interwork",
+      "-iquote",
+      "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/include",
+      "-I/opt/devkitpro/libgba/include",
+      "-I/opt/devkitpro/libtonc/include",
+      "-I/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/build",
+      "-c",
       "-o",
       "Irq.o",
-      "Irq.c"
+      "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/source/Irq.c"
     ],
-    "directory": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc",
-    "file": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/Irq.c",
-    "output": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/Irq.o"
+    "directory": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/build",
+    "file": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/source/Irq.c",
+    "output": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/build/Irq.o"
+  },
+  {
+    "arguments": [
+      "/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc",
+      "-g",
+      "-Wall",
+      "-O2",
+      "-mcpu=arm7tdmi",
+      "-mtune=arm7tdmi",
+      "-mthumb",
+      "-mthumb-interwork",
+      "-iquote",
+      "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/include",
+      "-I/opt/devkitpro/libgba/include",
+      "-I/opt/devkitpro/libtonc/include",
+      "-I/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/build",
+      "-c",
+      "-o",
+      "Keys.o",
+      "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/source/Keys.c"
+    ],
+    "directory": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/build",
+    "file": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/source/Keys.c",
+    "output": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/build/Keys.o"
+  },
+  {
+    "arguments": [
+      "/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc",
+      "-g",
+      "-Wall",
+      "-O2",
+      "-mcpu=arm7tdmi",
+      "-mtune=arm7tdmi",
+      "-mthumb",
+      "-mthumb-interwork",
+      "-iquote",
+      "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/include",
+      "-I/opt/devkitpro/libgba/include",
+      "-I/opt/devkitpro/libtonc/include",
+      "-I/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/build",
+      "-c",
+      "-o",
+      "Main.o",
+      "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/source/Main.c"
+    ],
+    "directory": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/build",
+    "file": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/source/Main.c",
+    "output": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/build/Main.o"
+  },
+  {
+    "arguments": [
+      "/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc",
+      "-g",
+      "-Wall",
+      "-O2",
+      "-mcpu=arm7tdmi",
+      "-mtune=arm7tdmi",
+      "-mthumb",
+      "-mthumb-interwork",
+      "-iquote",
+      "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/include",
+      "-I/opt/devkitpro/libgba/include",
+      "-I/opt/devkitpro/libtonc/include",
+      "-I/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/build",
+      "-c",
+      "-o",
+      "Misc.o",
+      "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/source/Misc.c"
+    ],
+    "directory": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/build",
+    "file": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/source/Misc.c",
+    "output": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/build/Misc.o"
+  },
+  {
+    "arguments": [
+      "/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc",
+      "-g",
+      "-Wall",
+      "-O2",
+      "-mcpu=arm7tdmi",
+      "-mtune=arm7tdmi",
+      "-mthumb",
+      "-mthumb-interwork",
+      "-iquote",
+      "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/include",
+      "-I/opt/devkitpro/libgba/include",
+      "-I/opt/devkitpro/libtonc/include",
+      "-I/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/build",
+      "-c",
+      "-o",
+      "Sound.o",
+      "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/source/Sound.c"
+    ],
+    "directory": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/build",
+    "file": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/source/Sound.c",
+    "output": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/build/Sound.o"
+  },
+  {
+    "arguments": [
+      "/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc",
+      "-x",
+      "assembler-with-cpp",
+      "-c",
+      "-o",
+      "Math.o",
+      "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/source/Math.s"
+    ],
+    "directory": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/build",
+    "file": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/source/Math.s",
+    "output": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/build/Math.o"
+  },
+  {
+    "arguments": [
+      "/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc",
+      "-x",
+      "assembler-with-cpp",
+      "-c",
+      "-o",
+      "SndData.o",
+      "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/source/SndData.s"
+    ],
+    "directory": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/build",
+    "file": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/source/SndData.s",
+    "output": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/build/SndData.o"
   }
 ]

@@ -1,7 +1,7 @@
 #ifndef KEYS_H
 #define KEYS_H
 
-#include "main.h"
+#include <tonc.h>
 
 #define KEY(x) (!(keyNew & (x)))
 #define KEYPRESS(x) (!(keyNew & (x)) && (keyOld & (x)))

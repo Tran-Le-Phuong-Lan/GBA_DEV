@@ -1,4 +1,5 @@
-#include "Gba.h"
+// #include "Gba.h"
+#include "Data.h"
 
 const u16 dPalSys[16] = {
 	0x7C1F,0x0000,0x0000,0x0000,0x0000,0x0000,0x0000,0x0000,

@@ -1,5 +1,5 @@
 #include "Misc.h"
-#include "Gba.h"
+// #include "Gba.h"
 
 // this is for htoa to have a place to store a string
 u8 tempStr[32];
