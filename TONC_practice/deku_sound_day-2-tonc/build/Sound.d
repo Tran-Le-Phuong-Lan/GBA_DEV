@@ -16,7 +16,6 @@ Sound.o: \
  /opt/devkitpro/libtonc/include/tonc_video.h \
  /opt/devkitpro/libtonc/include/tonc_nocash.h \
  /opt/devkitpro/libtonc/include/tonc_text.h \
- /opt/devkitpro/libtonc/include/tonc_types.h \
  /home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/include/Sound.h
 /home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/include/Misc.h:
 /opt/devkitpro/libtonc/include/tonc.h:
@@ -34,5 +33,4 @@ Sound.o: \
 /opt/devkitpro/libtonc/include/tonc_video.h:
 /opt/devkitpro/libtonc/include/tonc_nocash.h:
 /opt/devkitpro/libtonc/include/tonc_text.h:
-/opt/devkitpro/libtonc/include/tonc_types.h:
 /home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/include/Sound.h:

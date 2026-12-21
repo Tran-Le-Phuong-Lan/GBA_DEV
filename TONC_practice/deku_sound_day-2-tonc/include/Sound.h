@@ -1,7 +1,5 @@
 #ifndef SOUND_H
 #define SOUND_H
-
-// #include "Gba.h"
 #include <tonc.h>
 
 #define SND_MAX_CHANNELS 4
@@ -45,8 +43,6 @@ extern SOUND_CHANNEL sndChannel[SND_MAX_CHANNELS];
 extern SOUND_VARS sndVars;
 
 extern void SndInit(SND_FREQ freq);
-// extern void SndVSync() IN_IWRAM; // in Irq.c
-// TODO
 extern void SndVSync(); // in Irq.c
 extern void SndMix();
 

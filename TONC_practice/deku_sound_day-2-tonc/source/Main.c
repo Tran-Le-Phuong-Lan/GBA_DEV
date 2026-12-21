@@ -1,9 +1,10 @@
 #include "Data.h"
-#include "Gba.h"
 #include "Misc.h"
 #include "Sound.h"
 #include"Keys.h"
 #include <tonc.h>
+
+IWRAM_CODE void isr_master();
 
 const fnptr master_isrs[1]=
 {
@@ -13,8 +14,8 @@ const fnptr master_isrs[1]=
 // ===========
 // BG 0 - TEXT 
 // ===========
-#define CBB_0_TEXT 2  // tiles for text	
-#define SBB_0_TEXT 28 // map for text
+#define CBB_0_TEXT 0  // tiles for text	
+#define SBB_0_TEXT 31 // map for text
 
 // input vars, to detect wether a button was
 // pressed just now, or being held down since last frame
@@ -22,15 +23,6 @@ const fnptr master_isrs[1]=
 
 int main() {
   s32 i;
-
-  // // initialize interrupts
-  // for (i = 0; i < IRQTABLE_NUM; i++) {
-  //   IntrTable[i] = (u32)IrqNull;
-  // }
-  // // set VBlank interrupt
-  // IntrTable[IRQTABLE_VBL] = (u32)SndVSync;
-  // REG_DISPSTAT = DSTAT_VBL_IRQ;
-  // REG_IE = IRQ_VBL;
 
   // Init interrupts and VBlank irq.
   irq_init(master_isrs[0]);
@@ -43,19 +35,20 @@ int main() {
   REG_IME = 1;
 
   // initialize BG for printing text
-  // REG_BG0CNT = BG_CHAR(0) | BG_SCREEN(31);
-  // LoadBgPal16(15, dPalSys);
-  // FontLoad(0, 0);
-  // init text
-	// Init BG 0 for text on screen entries, using CBB 
-  // REG_DISPCNT = DCNT_MODE0 | DCNT_BG0_ENABLE;
-  // REG_DISPCNT= DCNT_MODE0 | DCNT_BG0;
   REG_DISPCNT= DCNT_MODE0 | DCNT_BG0;
 
   // Init BG 0 for text on screen entries.
   tte_init_se_default(0, BG_CBB(0)|BG_SBB(31));
   // Enable TTE's console functionality
   tte_init_con();
+
+  // print the instructions
+  tte_printf("#{P:0,0}");        // Goto (72, 64).
+  tte_printf("Sound example");   // Print "Hello world!"
+  tte_printf("#{P:0,8}");        
+  tte_printf("L/R: play sounds"); 
+  tte_printf("#{P:0,16}");        
+  tte_printf("B: stop all sounds");
 
   while (1) {
     // VSync();
@@ -64,20 +57,6 @@ int main() {
     keyOld = keyNew;
     keyNew = REG_P1;
 
-    // clear the screen
-    // i = 0;
-    // Dma3(BGS(31), &i, 2048 / 4, (DMA_SRC_FIXED|DMA_32|DMA_ENABLE));
-
-    // print the instructions
-    // FontPrint(0, 0, BGS(31), "Sound example");
-    tte_printf("#{P:0,0}");        // Goto (72, 64).
-    tte_printf("Sound example");   // Print "Hello world!"
-    // FontPrint(0, 1, BGS(31), "L/R: play sounds");
-    tte_printf("#{P:0,8}");        
-    tte_printf("L/R: play sounds"); 
-    // FontPrint(0, 2, BGS(31), "B: stop all sounds");
-    tte_printf("#{P:0,16}");        
-    tte_printf("B: stop all sounds");      
 
     if (KEYPRESS(KEY_L)) {
       // make sure the channel is disabled first
@@ -109,6 +88,7 @@ int main() {
       // it will be processed next time SndMix() is called
       sndChannel[0].data = (s8 *)dSndPiano;
     }
+
 
     if (KEYPRESS(KEY_R)) {
       // make sure the channel is disabled first
@@ -143,81 +123,56 @@ int main() {
       }
     }
 
-    // Print out some info on the screen
-    // FontPrint(0, 4, BGS(31), "C0.data:");
-    // FontPrint(8, 4, BGS(31), htoa((s32)sndChannel[0].data));
-    tte_printf("#{P:0,32}");
-    tte_printf("C0.data:");
-    tte_printf("#{P:64,32}");
-    tte_printf(htoa((s32)sndChannel[0].data));
+    // // Print out some info on the screen
+    // tte_printf("#{P:0,32}");
+    // tte_printf("C0.data:");
+    // tte_printf("#{P:64,32}");
+    // tte_printf(htoa((s32)sndChannel[0].data));
+    // tte_printf("#{P:0,40}");
+    // tte_printf("C0.pos:");
+    // tte_printf("#{P:64,40}");
+    // tte_printf(htoa((s32)sndChannel[0].pos));
+    // tte_printf("#{P:0,48}");
+    // tte_printf("C0.inc:");
+    // tte_printf("#{P:64,48}");
+    // tte_printf(htoa((s32)sndChannel[0].inc));
+    // tte_printf("#{P:0,58}");
+    // tte_printf("C0.vol:");
+    // tte_printf("#{P:64,56}");
+    // tte_printf(htoa((s32)sndChannel[0].vol));
+    // tte_printf("#{P:0,64}");
+    // tte_printf("C0.len:");
+    // tte_printf("#{P:64,64}");
+    // tte_printf(htoa((s32)sndChannel[0].length));
+    // tte_printf("#{P:0,72}");
+    // tte_printf("C0.len:");
+    // tte_printf("#{P:64,72}");
+    // tte_printf(htoa((s32)sndChannel[0].loopLength));
 
-    // FontPrint(0, 5, BGS(31), "C0.pos:");
-    // FontPrint(8, 5, BGS(31), htoa((s32)sndChannel[0].pos));
-    tte_printf("#{P:0,40}");
-    tte_printf("C0.pos:");
-    tte_printf("#{P:64,40}");
-    tte_printf(htoa((s32)sndChannel[0].pos));
-    // FontPrint(0, 6, BGS(31), "C0.inc:");
-    // FontPrint(8, 6, BGS(31), htoa((s32)sndChannel[0].inc));
-    tte_printf("#{P:0,48}");
-    tte_printf("C0.inc:");
-    tte_printf("#{P:64,48}");
-    tte_printf(htoa((s32)sndChannel[0].inc));
-    // FontPrint(0, 7, BGS(31), "C0.vol:");
-    // FontPrint(8, 7, BGS(31), htoa((s32)sndChannel[0].vol));
-    tte_printf("#{P:0,58}");
-    tte_printf("C0.vol:");
-    tte_printf("#{P:64,56}");
-    tte_printf(htoa((s32)sndChannel[0].vol));
-    // FontPrint(0, 8, BGS(31), "C0.len:");
-    // FontPrint(8, 8, BGS(31), htoa((s32)sndChannel[0].length));
-    tte_printf("#{P:0,64}");
-    tte_printf("C0.len:");
-    tte_printf("#{P:64,64}");
-    tte_printf(htoa((s32)sndChannel[0].length));
-    // FontPrint(0, 9, BGS(31), "C0.loop:");
-    // FontPrint(8, 9, BGS(31), htoa((s32)sndChannel[0].loopLength));
-    tte_printf("#{P:0,72}");
-    tte_printf("C0.len:");
-    tte_printf("#{P:64,72}");
-    tte_printf(htoa((s32)sndChannel[0].loopLength));
-
-    // FontPrint(0, 11, BGS(31), "C1.data:");
-    // FontPrint(8, 11, BGS(31), htoa((s32)sndChannel[1].data));
-    tte_printf("#{P:0,88}");
-    tte_printf("C1.data:");
-    tte_printf("#{P:64,88}");
-    tte_printf(htoa((s32)sndChannel[1].data));
-    // FontPrint(0, 12, BGS(31), "C1.pos:");
-    // FontPrint(8, 12, BGS(31), htoa((s32)sndChannel[1].pos));
-    tte_printf("#{P:0,96}");
-    tte_printf("C1.data:");
-    tte_printf("#{P:64,96}");
-    tte_printf(htoa((s32)sndChannel[1].pos));
-    // FontPrint(0, 13, BGS(31), "C1.inc:");
-    // FontPrint(8, 13, BGS(31), htoa((s32)sndChannel[1].inc));
-    tte_printf("#{P:0,104}");
-    tte_printf("C1.inc:");
-    tte_printf("#{P:64,104}");
-    tte_printf(htoa((s32)sndChannel[1].inc));
-    // FontPrint(0, 14, BGS(31), "C1.vol:");
-    // FontPrint(8, 14, BGS(31), htoa((s32)sndChannel[1].vol));
-    tte_printf("#{P:0,112}");
-    tte_printf("C1.inc:");
-    tte_printf("#{P:64,112}");
-    tte_printf(htoa((s32)sndChannel[1].vol));
-    // FontPrint(0, 15, BGS(31), "C1.len:");
-    // FontPrint(8, 15, BGS(31), htoa((s32)sndChannel[1].length));
-    tte_printf("#{P:0,120}");
-    tte_printf("C1.inc:");
-    tte_printf("#{P:64,120}");
-    tte_printf(htoa((s32)sndChannel[1].length));
-    // FontPrint(0, 16, BGS(31), "C1.loop:");
-    // FontPrint(8, 16, BGS(31), htoa((s32)sndChannel[1].loopLength));
-    tte_printf("#{P:0,128}");
-    tte_printf("C1.loop:");
-    tte_printf("#{P:64,128}");
-    tte_printf(htoa((s32)sndChannel[1].loopLength));
+    // tte_printf("#{P:0,88}");
+    // tte_printf("C1.data:");
+    // tte_printf("#{P:64,88}");
+    // tte_printf(htoa((s32)sndChannel[1].data));
+    // tte_printf("#{P:0,96}");
+    // tte_printf("C1.data:");
+    // tte_printf("#{P:64,96}");
+    // tte_printf(htoa((s32)sndChannel[1].pos));
+    // tte_printf("#{P:0,104}");
+    // tte_printf("C1.inc:");
+    // tte_printf("#{P:64,104}");
+    // tte_printf(htoa((s32)sndChannel[1].inc));
+    // tte_printf("#{P:0,112}");
+    // tte_printf("C1.inc:");
+    // tte_printf("#{P:64,112}");
+    // tte_printf(htoa((s32)sndChannel[1].vol));
+    // tte_printf("#{P:0,120}");
+    // tte_printf("C1.inc:");
+    // tte_printf("#{P:64,120}");
+    // tte_printf(htoa((s32)sndChannel[1].length));
+    // tte_printf("#{P:0,128}");
+    // tte_printf("C1.loop:");
+    // tte_printf("#{P:64,128}");
+    // tte_printf(htoa((s32)sndChannel[1].loopLength));
 
     // Fill the next sound buffer. This can be done anywhere you like.
     // It takes a while if you have many channels running,

@@ -1,9 +1,5 @@
 #include "Irq.h"
-// #include "Gba.h"
 #include "Sound.h"
-
-// used by Crt0.S
-// u32 IntrTable[IRQTABLE_NUM];
 
 void IrqNull() {}
 
@@ -11,11 +7,8 @@ void SndVSync() {
   if (sndVars.activeBuffer == 1) // buffer 1 just got over
   {
     // Start playing buffer 0
-    // REG_DM1CNT = 0;
     REG_DMA[1].cnt = 0;
-    // REG_DM1SAD = (u32)sndVars.mixBufferBase;
     REG_DMA[1].src = (u32*)sndVars.mixBufferBase;
-    // REG_DM1CNT_H = DMA_DEST_FIXED | DMA_REPEAT | DMA_WORD | DMA_MODE_FIFO | DMA_ENABLE;
     REG_DMA[1].cnt = DMA_DST_FIXED | DMA_REPEAT | DMA_32 | DMA_AT_REFRESH | DMA_ENABLE;
 
     // Set the current buffer pointer to the start of buffer 1

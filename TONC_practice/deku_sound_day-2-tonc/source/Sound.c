@@ -1,6 +1,4 @@
-// #include "Gba.h"
 #include "Misc.h"
-#include "tonc_types.h"
 #include "Sound.h"
 
 // structure to store all the frequency settings we allow
@@ -28,23 +26,20 @@ SOUND_VARS sndVars;
 // This is the actual double buffer memory. The size is taken from
 // the highest entry in the frequency table above.
 // s8 sndMixBuffer[736 * 2] IN_EWRAM;
-s8 EWRAM_CODE sndMixBuffer[736 * 2];
+// s8 EWRAM_CODE sndMixBuffer[736 * 2];
+s8 sndMixBuffer[736 * 2];
 
 // Call this once at startup
 void SndInit(SND_FREQ freq) {
   s32 i;
 
   // enable sound
-  // REG_SGCNT0_H = SOUNDA_LOUT | SOUNDA_ROUT | SOUNDA_FIFORESET | SOUNDA_VOL_100;
   REG_SOUNDCNT_H = SDS_AL | SDS_AR | SDS_ARESET | SDS_A100;
 
-  //REG_SGCNT1 = SOUND_ENABLE;
   REG_SOUNDCNT_X = SSTAT_ENABLE;
 
   // clear the whole buffer area
   i = 0;
-    // set the REG_DMA[3]
-  // Dma3(sndMixBuffer, &i, 736 * 2 / 4, DMA_MEMSET32);
   Dma3(sndMixBuffer, &i, 736 * 2 / 4, (DMA_SRC_FIXED|DMA_32|DMA_ENABLE));
 
   // initialize main sound variables
@@ -65,14 +60,11 @@ void SndInit(SND_FREQ freq) {
 
   // start up the timer we will be using
   REG_TM0D = freqTable[freq].timer;
-  //REG_TM0CNT = TIMER_ENABLE;
   REG_TM0CNT = TM_ENABLE;
 
   // set up the DMA settings, but let the VBlank interrupt
   // actually start it up, so the timing is right
-  // REG_DM1CNT = 0;
   REG_DMA[1].cnt = 0; // shut off any previous transfer
-  // REG_DM1DAD = (u32)&REG_SGFIFOA;
   REG_DMA[1].dst = (u32*)&REG_FIFO_A;
 
 } // SndInit
@@ -90,8 +82,6 @@ void SndMix() {
 
   // zero the buffer
   i = 0;
-    // set the REG_DMA[3]
-  // Dma3(tempBuffer, &i, sndVars.mixBufferSize * sizeof(s16) / 4, DMA_MEMSET32);
   Dma3(tempBuffer, &i, sndVars.mixBufferSize * sizeof(s16) / 4, (DMA_SRC_FIXED|DMA_32|DMA_ENABLE));
 
   for (curChn = 0; curChn < SND_MAX_CHANNELS; curChn++) {
