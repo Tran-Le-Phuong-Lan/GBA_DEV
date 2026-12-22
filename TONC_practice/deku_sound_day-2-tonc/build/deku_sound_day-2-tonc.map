@@ -1,5 +1,7 @@
 Archive member included to satisfy reference by file (symbol)
 
+/opt/devkitpro/libtonc/lib/libtonc.a(tonc_input.o)
+                              Main.o (key_poll)
 /opt/devkitpro/libtonc/lib/libtonc.a(tonc_irq.o)
                               Main.o (irq_init)
 /opt/devkitpro/libtonc/lib/libtonc.a(tte_init_se.o)
@@ -45,7 +47,7 @@ Archive member included to satisfy reference by file (symbol)
 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-ctype_.o)
                               /opt/devkitpro/libtonc/lib/libtonc.a(tte_main.o) (_ctype_)
 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-memset.o)
-                              /opt/devkitpro/libtonc/lib/libtonc.a(tte_main.o) (memset)
+                              Sound_tonc.o (memset)
 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-setvbuf.o)
                               /opt/devkitpro/libtonc/lib/libtonc.a(tte_iohook.o) (setvbuf)
 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strncpy.o)
@@ -214,39 +216,14 @@ Discarded input sections
                 0x00000000       0x24 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crtbegin.o
  .data.__dso_handle
                 0x00000000        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crtbegin.o
- .text          0x00000000        0x0 Data.o
- .data          0x00000000        0x0 Data.o
- .bss           0x00000000        0x0 Data.o
- .rodata        0x00000000      0x594 Data.o
- .debug_info    0x00000000      0x1aa Data.o
- .debug_abbrev  0x00000000       0xc6 Data.o
- .debug_aranges
-                0x00000000       0x18 Data.o
- .debug_line    0x00000000      0x19e Data.o
- .debug_str     0x00000000      0x261 Data.o
- .comment       0x00000000       0x19 Data.o
- .data          0x00000000        0x0 Irq.o
- .bss           0x00000000        0x0 Irq.o
- .text          0x00000000        0x0 Keys.o
- .data          0x00000000        0x0 Keys.o
+ .data          0x00000000        0x0 Irq_tonc.o
+ .bss           0x00000000        0x0 Irq_tonc.o
  .text          0x00000000        0x0 Main.o
  .data          0x00000000        0x0 Main.o
  .bss           0x00000000        0x0 Main.o
  .rodata        0x00000000        0x4 Main.o
- .text          0x00000000       0x58 Misc.o
- .data          0x00000000        0x0 Misc.o
- .bss           0x00000000       0x20 Misc.o
- .debug_info    0x00000000      0x1df Misc.o
- .debug_abbrev  0x00000000       0xf3 Misc.o
- .debug_loclists
-                0x00000000       0xe0 Misc.o
- .debug_aranges
-                0x00000000       0x20 Misc.o
- .debug_line    0x00000000      0x205 Misc.o
- .debug_str     0x00000000      0x284 Misc.o
- .comment       0x00000000       0x19 Misc.o
- .debug_frame   0x00000000       0x30 Misc.o
- .data          0x00000000        0x0 Sound.o
+ .data          0x00000000        0x0 Misc_tonc.o
+ .data          0x00000000        0x0 Sound_tonc.o
  .text          0x00000000        0x0 SndData.o
  .data          0x00000000        0x0 SndData.o
  .bss           0x00000000        0x0 SndData.o
@@ -762,502 +739,511 @@ Linker script and memory map
  *(.plt)
                 0x0800021c                        . = ALIGN (0x4)
 
-.text           0x08000220     0x8bf0
+.text           0x08000220     0x8f40
  *(EXCLUDE_FILE(*.iwram*) .text*)
  .text.__do_global_dtors_aux
                 0x08000220       0x2c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crtbegin.o
  .text.frame_dummy
                 0x0800024c       0x24 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crtbegin.o
- .text          0x08000270       0x34 Irq.o
+ .text          0x08000270       0x40 Irq_tonc.o
                 0x08000270                IrqNull
                 0x08000274                SndVSync
- .text.startup  0x080002a4      0x148 Main.o
-                0x080002a4                main
- .text          0x080003ec      0x1b4 Sound.o
-                0x080003ec                SndInit
-                0x08000490                SndMix
- .text          0x080005a0      0x34c /opt/devkitpro/libtonc/lib/libtonc.a(tonc_irq.o)
-                0x080005a0                irq_init
-                0x080005e4                irq_set_master
-                0x08000610                irq_set
-                0x08000724                irq_add
-                0x08000798                irq_delete
-                0x08000840                irq_enable
-                0x08000894                irq_disable
- .text          0x080008ec      0x160 /opt/devkitpro/libtonc/lib/libtonc.a(tte_init_se.o)
-                0x080008ec                tte_init_se
- .text          0x08000a4c      0x368 /opt/devkitpro/libtonc/lib/libtonc.a(tte_iohook.o)
-                0x08000a4c                tte_con_nocash
-                0x08000ac0                tte_init_con
-                0x08000b08                tte_cmd_vt100
-                0x08000c64                tte_con_write
- .text          0x08000db4      0x984 /opt/devkitpro/libtonc/lib/libtonc.a(tte_main.o)
-                0x08000db4                dummy_drawg
-                0x08000db8                dummy_erase
-                0x08000dbc                tte_set_context
-                0x08000dd4                tte_set_color_attr
-                0x08000de4                tte_set_color_attrs
-                0x08000e00                tte_set_color
-                0x08000e20                tte_set_colors
-                0x08000e70                tte_init_base
-                0x08000f00                utf8_decode_char
-                0x08000fb8                tte_cmd_skip
-                0x08000fc8                tte_cmd_next
-                0x08000ffc                tte_putc
-                0x0800104c                tte_erase_rect
-                0x08001068                tte_erase_screen
-                0x0800108c                tte_erase_line
-                0x080010b4                tte_cmd_default
-                0x08001540                tte_write
-                0x08001620                tte_write_ex
-                0x08001650                tte_get_text_size
-                0x08001718                tte_set_margins
- .text          0x08001738       0x54 /opt/devkitpro/libtonc/lib/libtonc.a(tonc_bios_ex.o)
-                0x08001738                VBlankIntrDelay
-                0x08001748                DivSafe
-                0x0800175c                Mod
-                0x08001764                DivAbs
-                0x0800176c                DivArmMod
-                0x08001774                DivArmAbs
-                0x0800177c                CpuFastFill
- .text          0x0800178c       0x8c /opt/devkitpro/libtonc/lib/libtonc.a(tonc_bios.o)
-                0x0800178c                SoftReset
-                0x08001790                RegisterRamReset
-                0x08001794                Halt
-                0x08001798                Stop
-                0x0800179c                IntrWait
-                0x080017a0                VBlankIntrWait
-                0x080017a4                Div
-                0x080017a8                DivArm
-                0x080017ac                Sqrt
-                0x080017b0                ArcTan
-                0x080017b4                ArcTan2
-                0x080017b8                CpuSet
-                0x080017bc                CpuFastSet
-                0x080017c0                BiosCheckSum
-                0x080017c4                BgAffineSet
-                0x080017c8                ObjAffineSet
-                0x080017cc                BitUnPack
-                0x080017d0                LZ77UnCompWram
-                0x080017d4                LZ77UnCompVram
-                0x080017d8                HuffUnComp
-                0x080017dc                RLUnCompWram
-                0x080017e0                RLUnCompVram
-                0x080017e4                Diff8bitUnFilterWram
-                0x080017e8                Diff8bitUnFilterVram
-                0x080017ec                Diff16bitUnFilter
-                0x080017f0                SoundBias
-                0x080017f4                SoundDriverInit
-                0x080017f8                SoundDriverMode
-                0x080017fc                SoundDriverMain
-                0x08001800                SoundDriverVSync
-                0x08001804                SoundChannelClear
-                0x08001808                MidiKey2Freq
-                0x0800180c                MultiBoot
-                0x08001810                SoundDriverVSyncOff
-                0x08001814                SoundDriverVSyncOn
- .text          0x08001818       0x3c /opt/devkitpro/libtonc/lib/libtonc.a(tonc_memset.o)
-                0x08001818                memset16
- .text          0x08001854      0x154 /opt/devkitpro/libtonc/lib/libtonc.a(tonc_surface.o)
-                0x08001854                srf_init
-                0x08001914                srf_pal_copy
-                0x08001940                srf_get_ptr
- .text          0x080019a8      0x170 /opt/devkitpro/libtonc/lib/libtonc.a(se_drawg.o)
-                0x080019a8                se_erase
-                0x080019d4                se_drawg_w8h8
-                0x08001a00                se_drawg_w8h16
-                0x08001a40                se_drawg
-                0x08001aac                se_drawg_s
- .text          0x08001b18       0x44 /opt/devkitpro/libtonc/lib/libtonc.a(tonc_memcpy.o)
-                0x08001b18                memcpy16
- .text          0x08001b5c      0x538 /opt/devkitpro/libtonc/lib/libtonc.a(tonc_sbmp16.o)
-                0x08001b5c                sbmp16_get_pixel
-                0x08001b6c                sbmp16_plot
-                0x08001b80                sbmp16_vline
-                0x08001bc0                sbmp16_line
-                0x08001cb4                sbmp16_hline
-                0x08001ce4                sbmp16_blit
-                0x08001e4c                sbmp16_frame
-                0x08001ee0                sbmp16_rect
-                0x08001f4c                sbmp16_floodfill_internal
-                0x08002064                sbmp16_floodfill
- .text          0x08002094      0x150 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_divsi3.o)
-                0x08002094                __aeabi_idiv
-                0x08002094                __divsi3
-                0x080021c4                __aeabi_idivmod
- .text          0x080021e4        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_dvmd_tls.o)
-                0x080021e4                __aeabi_ldiv0
-                0x080021e4                __aeabi_idiv0
- .text.memmove  0x080021e8       0xcc /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-memmove.o)
-                0x080021e8                memmove
+ .text.startup  0x080002b0      0x378 Main.o
+                0x080002b0                main
+ .text          0x08000628       0x58 Misc_tonc.o
+                0x08000628                htoa
+ .text          0x08000680      0x1c0 Sound_tonc.o
+                0x08000680                SndInit
+                0x08000750                SndMix
+ .text          0x08000840       0xac /opt/devkitpro/libtonc/lib/libtonc.a(tonc_input.o)
+                0x08000840                key_poll
+                0x08000898                key_wait_till_hit
+                0x080008bc                key_repeat
+                0x080008c8                key_repeat_mask
+                0x080008d8                key_repeat_limits
+ .text          0x080008ec      0x34c /opt/devkitpro/libtonc/lib/libtonc.a(tonc_irq.o)
+                0x080008ec                irq_init
+                0x08000930                irq_set_master
+                0x0800095c                irq_set
+                0x08000a70                irq_add
+                0x08000ae4                irq_delete
+                0x08000b8c                irq_enable
+                0x08000be0                irq_disable
+ .text          0x08000c38      0x160 /opt/devkitpro/libtonc/lib/libtonc.a(tte_init_se.o)
+                0x08000c38                tte_init_se
+ .text          0x08000d98      0x368 /opt/devkitpro/libtonc/lib/libtonc.a(tte_iohook.o)
+                0x08000d98                tte_con_nocash
+                0x08000e0c                tte_init_con
+                0x08000e54                tte_cmd_vt100
+                0x08000fb0                tte_con_write
+ .text          0x08001100      0x984 /opt/devkitpro/libtonc/lib/libtonc.a(tte_main.o)
+                0x08001100                dummy_drawg
+                0x08001104                dummy_erase
+                0x08001108                tte_set_context
+                0x08001120                tte_set_color_attr
+                0x08001130                tte_set_color_attrs
+                0x0800114c                tte_set_color
+                0x0800116c                tte_set_colors
+                0x080011bc                tte_init_base
+                0x0800124c                utf8_decode_char
+                0x08001304                tte_cmd_skip
+                0x08001314                tte_cmd_next
+                0x08001348                tte_putc
+                0x08001398                tte_erase_rect
+                0x080013b4                tte_erase_screen
+                0x080013d8                tte_erase_line
+                0x08001400                tte_cmd_default
+                0x0800188c                tte_write
+                0x0800196c                tte_write_ex
+                0x0800199c                tte_get_text_size
+                0x08001a64                tte_set_margins
+ .text          0x08001a84       0x54 /opt/devkitpro/libtonc/lib/libtonc.a(tonc_bios_ex.o)
+                0x08001a84                VBlankIntrDelay
+                0x08001a94                DivSafe
+                0x08001aa8                Mod
+                0x08001ab0                DivAbs
+                0x08001ab8                DivArmMod
+                0x08001ac0                DivArmAbs
+                0x08001ac8                CpuFastFill
+ .text          0x08001ad8       0x8c /opt/devkitpro/libtonc/lib/libtonc.a(tonc_bios.o)
+                0x08001ad8                SoftReset
+                0x08001adc                RegisterRamReset
+                0x08001ae0                Halt
+                0x08001ae4                Stop
+                0x08001ae8                IntrWait
+                0x08001aec                VBlankIntrWait
+                0x08001af0                Div
+                0x08001af4                DivArm
+                0x08001af8                Sqrt
+                0x08001afc                ArcTan
+                0x08001b00                ArcTan2
+                0x08001b04                CpuSet
+                0x08001b08                CpuFastSet
+                0x08001b0c                BiosCheckSum
+                0x08001b10                BgAffineSet
+                0x08001b14                ObjAffineSet
+                0x08001b18                BitUnPack
+                0x08001b1c                LZ77UnCompWram
+                0x08001b20                LZ77UnCompVram
+                0x08001b24                HuffUnComp
+                0x08001b28                RLUnCompWram
+                0x08001b2c                RLUnCompVram
+                0x08001b30                Diff8bitUnFilterWram
+                0x08001b34                Diff8bitUnFilterVram
+                0x08001b38                Diff16bitUnFilter
+                0x08001b3c                SoundBias
+                0x08001b40                SoundDriverInit
+                0x08001b44                SoundDriverMode
+                0x08001b48                SoundDriverMain
+                0x08001b4c                SoundDriverVSync
+                0x08001b50                SoundChannelClear
+                0x08001b54                MidiKey2Freq
+                0x08001b58                MultiBoot
+                0x08001b5c                SoundDriverVSyncOff
+                0x08001b60                SoundDriverVSyncOn
+ .text          0x08001b64       0x3c /opt/devkitpro/libtonc/lib/libtonc.a(tonc_memset.o)
+                0x08001b64                memset16
+ .text          0x08001ba0      0x154 /opt/devkitpro/libtonc/lib/libtonc.a(tonc_surface.o)
+                0x08001ba0                srf_init
+                0x08001c60                srf_pal_copy
+                0x08001c8c                srf_get_ptr
+ .text          0x08001cf4      0x170 /opt/devkitpro/libtonc/lib/libtonc.a(se_drawg.o)
+                0x08001cf4                se_erase
+                0x08001d20                se_drawg_w8h8
+                0x08001d4c                se_drawg_w8h16
+                0x08001d8c                se_drawg
+                0x08001df8                se_drawg_s
+ .text          0x08001e64       0x44 /opt/devkitpro/libtonc/lib/libtonc.a(tonc_memcpy.o)
+                0x08001e64                memcpy16
+ .text          0x08001ea8      0x538 /opt/devkitpro/libtonc/lib/libtonc.a(tonc_sbmp16.o)
+                0x08001ea8                sbmp16_get_pixel
+                0x08001eb8                sbmp16_plot
+                0x08001ecc                sbmp16_vline
+                0x08001f0c                sbmp16_line
+                0x08002000                sbmp16_hline
+                0x08002030                sbmp16_blit
+                0x08002198                sbmp16_frame
+                0x0800222c                sbmp16_rect
+                0x08002298                sbmp16_floodfill_internal
+                0x080023b0                sbmp16_floodfill
+ .text          0x080023e0      0x150 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_divsi3.o)
+                0x080023e0                __aeabi_idiv
+                0x080023e0                __divsi3
+                0x08002510                __aeabi_idivmod
+ .text          0x08002530        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_dvmd_tls.o)
+                0x08002530                __aeabi_ldiv0
+                0x08002530                __aeabi_idiv0
+ .text.memmove  0x08002534       0xcc /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-memmove.o)
+                0x08002534                memmove
  .text.__libc_init_array
-                0x080022b4       0x54 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-init.o)
-                0x080022b4                __libc_init_array
- .text.siscanf  0x08002308       0x50 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-siscanf.o)
-                0x08002308                siscanf
+                0x08002600       0x54 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-init.o)
+                0x08002600                __libc_init_array
+ .text.siscanf  0x08002654       0x50 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-siscanf.o)
+                0x08002654                siscanf
  .text._strtol_l.part.0
-                0x08002358      0x25c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtol.o)
+                0x080026a4      0x25c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtol.o)
  .text._strtol_r
-                0x080025b4       0x34 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtol.o)
-                0x080025b4                _strtol_r
- .text.strtol   0x080025e8       0x38 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtol.o)
-                0x080025e8                strtol
- .text.memset   0x08002620       0x8c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-memset.o)
-                0x08002620                memset
- .text.setvbuf  0x080026ac      0x1ac /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-setvbuf.o)
-                0x080026ac                setvbuf
- .text.strncpy  0x08002858       0x68 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strncpy.o)
-                0x08002858                strncpy
- .text.iprintf  0x080028c0       0x28 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-iprintf.o)
-                0x080028c0                iprintf
- .text.__sread  0x080028e8       0x34 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-stdio.o)
-                0x080028e8                __sread
+                0x08002900       0x34 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtol.o)
+                0x08002900                _strtol_r
+ .text.strtol   0x08002934       0x38 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtol.o)
+                0x08002934                strtol
+ .text.memset   0x0800296c       0x8c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-memset.o)
+                0x0800296c                memset
+ .text.setvbuf  0x080029f8      0x1ac /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-setvbuf.o)
+                0x080029f8                setvbuf
+ .text.strncpy  0x08002ba4       0x68 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strncpy.o)
+                0x08002ba4                strncpy
+ .text.iprintf  0x08002c0c       0x28 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-iprintf.o)
+                0x08002c0c                iprintf
+ .text.__sread  0x08002c34       0x34 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-stdio.o)
+                0x08002c34                __sread
  .text.__seofread
-                0x0800291c        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-stdio.o)
-                0x0800291c                __seofread
+                0x08002c68        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-stdio.o)
+                0x08002c68                __seofread
  .text.__swrite
-                0x08002920       0x4c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-stdio.o)
-                0x08002920                __swrite
- .text.__sseek  0x0800296c       0x3c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-stdio.o)
-                0x0800296c                __sseek
+                0x08002c6c       0x4c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-stdio.o)
+                0x08002c6c                __swrite
+ .text.__sseek  0x08002cb8       0x3c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-stdio.o)
+                0x08002cb8                __sseek
  .text.__sclose
-                0x080029a8       0x10 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-stdio.o)
-                0x080029a8                __sclose
- .text.get_arg  0x080029b8      0x404 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-vfiprintf.o)
+                0x08002cf4       0x10 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-stdio.o)
+                0x08002cf4                __sclose
+ .text.get_arg  0x08002d04      0x404 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-vfiprintf.o)
  .text._vfiprintf_r
-                0x08002dbc     0x16d0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-vfiprintf.o)
-                0x08002dbc                _vfiprintf_r
+                0x08003108     0x16d0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-vfiprintf.o)
+                0x08003108                _vfiprintf_r
  .text.__sbprintf
-                0x0800448c       0x7c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-vfiprintf.o)
- .text.strlen   0x08004508       0x60 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strlen.o)
-                0x08004508                strlen
- .text.get_arg  0x08004568       0x3e /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-svfiscanf.o)
+                0x080047d8       0x7c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-vfiprintf.o)
+ .text.strlen   0x08004854       0x60 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strlen.o)
+                0x08004854                strlen
+ .text.get_arg  0x080048b4       0x3e /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-svfiscanf.o)
  .text._sungetc_r
-                0x080045a6       0x7e /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-svfiscanf.o)
-                0x080045a6                _sungetc_r
+                0x080048f2       0x7e /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-svfiscanf.o)
+                0x080048f2                _sungetc_r
  .text.__ssrefill_r
-                0x08004624       0x42 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-svfiscanf.o)
-                0x08004624                __ssrefill_r
+                0x08004970       0x42 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-svfiscanf.o)
+                0x08004970                __ssrefill_r
  .text._sfread_r
-                0x08004666       0x88 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-svfiscanf.o)
-                0x08004666                _sfread_r
- *fill*         0x080046ee        0x2 ff
+                0x080049b2       0x88 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-svfiscanf.o)
+                0x080049b2                _sfread_r
+ *fill*         0x08004a3a        0x2 ff
  .text.__ssvfiscanf_r
-                0x080046f0     0x1984 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-svfiscanf.o)
-                0x080046f0                __ssvfiscanf_r
+                0x08004a3c     0x1984 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-svfiscanf.o)
+                0x08004a3c                __ssvfiscanf_r
  .text.stdio_exit_handler
-                0x08006074       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-findfp.o)
+                0x080063c0       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-findfp.o)
  .text.cleanup_stdio
-                0x08006094       0x40 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-findfp.o)
+                0x080063e0       0x40 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-findfp.o)
  .text.global_stdio_init.part.0
-                0x080060d4      0x120 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-findfp.o)
- .text.__sinit  0x080061f4       0x3c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-findfp.o)
-                0x080061f4                __sinit
+                0x08006420      0x120 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-findfp.o)
+ .text.__sinit  0x08006540       0x3c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-findfp.o)
+                0x08006540                __sinit
  .text.__sfp_lock_acquire
-                0x08006230       0x14 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-findfp.o)
-                0x08006230                __sfp_lock_acquire
+                0x0800657c       0x14 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-findfp.o)
+                0x0800657c                __sfp_lock_acquire
  .text.__sfp_lock_release
-                0x08006244       0x14 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-findfp.o)
-                0x08006244                __sfp_lock_release
+                0x08006590       0x14 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-findfp.o)
+                0x08006590                __sfp_lock_release
  .text._strtoul_l.isra.0
-                0x08006258      0x150 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtoul.o)
+                0x080065a4      0x150 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtoul.o)
  .text._strtoul_r
-                0x080063a8       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtoul.o)
-                0x080063a8                _strtoul_r
+                0x080066f4       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtoul.o)
+                0x080066f4                _strtoul_r
  .text._fwalk_sglue
-                0x080063c8       0x4c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-fwalk.o)
-                0x080063c8                _fwalk_sglue
- .text.__errno  0x08006414        0xc /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-errno.o)
-                0x08006414                __errno
+                0x08006714       0x4c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-fwalk.o)
+                0x08006714                _fwalk_sglue
+ .text.__errno  0x08006760        0xc /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-errno.o)
+                0x08006760                __errno
  .text.__sprint_r
-                0x08006420       0x24 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-sprint_r.o)
-                0x08006420                __sprint_r
+                0x0800676c       0x24 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-sprint_r.o)
+                0x0800676c                __sprint_r
  .text.iswspace
-                0x08006444       0x10 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-iswspace.o)
-                0x08006444                iswspace
+                0x08006790       0x10 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-iswspace.o)
+                0x08006790                iswspace
  .text._localeconv_r
-                0x08006454       0x1c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-localeconv.o)
-                0x08006454                _localeconv_r
- .text.realloc  0x08006470       0x18 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-realloc.o)
-                0x08006470                realloc
+                0x080067a0       0x1c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-localeconv.o)
+                0x080067a0                _localeconv_r
+ .text.realloc  0x080067bc       0x18 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-realloc.o)
+                0x080067bc                realloc
  .text._malloc_r
-                0x08006488      0x550 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mallocr.o)
-                0x08006488                _malloc_r
- .text.memchr   0x080069d8       0x74 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-memchr-stub.o)
-                0x080069d8                memchr
+                0x080067d4      0x550 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mallocr.o)
+                0x080067d4                _malloc_r
+ .text.memchr   0x08006d24       0x74 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-memchr-stub.o)
+                0x08006d24                memchr
  .text._wcrtomb_r
-                0x08006a4c       0x84 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-wcrtomb.o)
-                0x08006a4c                _wcrtomb_r
+                0x08006d98       0x84 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-wcrtomb.o)
+                0x08006d98                _wcrtomb_r
  .text._malloc_trim_r
-                0x08006ad0       0xac /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-freer.o)
-                0x08006ad0                _malloc_trim_r
- .text._free_r  0x08006b7c      0x1d8 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-freer.o)
-                0x08006b7c                _free_r
- .text.malloc   0x08006d54       0x28 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-malloc.o)
-                0x08006d54                malloc
- .text.free     0x08006d7c       0x14 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-malloc.o)
-                0x08006d7c                free
- .text.__sccl   0x08006d90       0xb0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-sccl.o)
-                0x08006d90                __sccl
+                0x08006e1c       0xac /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-freer.o)
+                0x08006e1c                _malloc_trim_r
+ .text._free_r  0x08006ec8      0x1d8 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-freer.o)
+                0x08006ec8                _free_r
+ .text.malloc   0x080070a0       0x28 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-malloc.o)
+                0x080070a0                malloc
+ .text.free     0x080070c8       0x14 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-malloc.o)
+                0x080070c8                free
+ .text.__sccl   0x080070dc       0xb0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-sccl.o)
+                0x080070dc                __sccl
  .text.__sflush_r
-                0x08006e40      0x180 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-fflush.o)
-                0x08006e40                __sflush_r
+                0x0800718c      0x180 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-fflush.o)
+                0x0800718c                __sflush_r
  .text._fflush_r
-                0x08006fc0       0x70 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-fflush.o)
-                0x08006fc0                _fflush_r
+                0x0800730c       0x70 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-fflush.o)
+                0x0800730c                _fflush_r
  .text.__smakebuf_r
-                0x08007030       0xe0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-makebuf.o)
-                0x08007030                __smakebuf_r
+                0x0800737c       0xe0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-makebuf.o)
+                0x0800737c                __smakebuf_r
  .text.__swhatbuf_r
-                0x08007110       0x5c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-makebuf.o)
-                0x08007110                __swhatbuf_r
+                0x0800745c       0x5c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-makebuf.o)
+                0x0800745c                __swhatbuf_r
  .text._realloc_r
-                0x0800716c      0x344 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-reallocr.o)
-                0x0800716c                _realloc_r
+                0x080074b8      0x344 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-reallocr.o)
+                0x080074b8                _realloc_r
  .text.__malloc_lock
-                0x080074b0       0x14 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mlock.o)
-                0x080074b0                __malloc_lock
+                0x080077fc       0x14 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mlock.o)
+                0x080077fc                __malloc_lock
  .text.__malloc_unlock
-                0x080074c4       0x14 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mlock.o)
-                0x080074c4                __malloc_unlock
+                0x08007810       0x14 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mlock.o)
+                0x08007810                __malloc_unlock
  .text._strtoull_l.isra.0
-                0x080074d8      0x1c0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtoull.o)
+                0x08007824      0x1c0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtoull.o)
  .text._strtoull_r
-                0x08007698       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtoull.o)
-                0x08007698                _strtoull_r
- .text.memcpy   0x080076b8       0xb0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-memcpy-stub.o)
-                0x080076b8                memcpy
+                0x080079e4       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtoull.o)
+                0x080079e4                _strtoull_r
+ .text.memcpy   0x08007a04       0xb0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-memcpy-stub.o)
+                0x08007a04                memcpy
  .text._wcsrtombs_r
-                0x08007768       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-wcsrtombs.o)
-                0x08007768                _wcsrtombs_r
+                0x08007ab4       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-wcsrtombs.o)
+                0x08007ab4                _wcsrtombs_r
  .text._mbrtowc_r
-                0x08007788       0x98 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mbrtowc.o)
-                0x08007788                _mbrtowc_r
+                0x08007ad4       0x98 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mbrtowc.o)
+                0x08007ad4                _mbrtowc_r
  .text.__swsetup_r
-                0x08007820       0xd4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-wsetup.o)
-                0x08007820                __swsetup_r
+                0x08007b6c       0xd4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-wsetup.o)
+                0x08007b6c                __swsetup_r
  .text.__sfvwrite_r
-                0x080078f4      0x31c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-fvwrite.o)
-                0x080078f4                __sfvwrite_r
+                0x08007c40      0x31c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-fvwrite.o)
+                0x08007c40                __sfvwrite_r
  .text.iswspace_l
-                0x08007c10       0x28 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-iswspace_l.o)
-                0x08007c10                iswspace_l
+                0x08007f5c       0x28 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-iswspace_l.o)
+                0x08007f5c                iswspace_l
  .text._fclose_r
-                0x08007c38       0xdc /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-fclose.o)
-                0x08007c38                _fclose_r
+                0x08007f84       0xdc /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-fclose.o)
+                0x08007f84                _fclose_r
  .text._strtoll_l.isra.0
-                0x08007d14      0x300 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtoll.o)
+                0x08008060      0x300 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtoll.o)
  .text._strtoll_r
-                0x08008014       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtoll.o)
-                0x08008014                _strtoll_r
+                0x08008360       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtoll.o)
+                0x08008360                _strtoll_r
  .text.__locale_mb_cur_max
-                0x08008034       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-locale.o)
-                0x08008034                __locale_mb_cur_max
+                0x08008380       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-locale.o)
+                0x08008380                __locale_mb_cur_max
  .text.__submore
-                0x08008054       0x7c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-ungetc.o)
-                0x08008054                __submore
+                0x080083a0       0x7c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-ungetc.o)
+                0x080083a0                __submore
  .text._memalign_r
-                0x080080d0      0x118 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-malignr.o)
-                0x080080d0                _memalign_r
+                0x0800841c      0x118 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-malignr.o)
+                0x0800841c                _memalign_r
  .text._wcsnrtombs_l
-                0x080081e8      0x11c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-wcsnrtombs.o)
-                0x080081e8                _wcsnrtombs_l
+                0x08008534      0x11c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-wcsnrtombs.o)
+                0x08008534                _wcsnrtombs_l
  .text._wcsnrtombs_r
-                0x08008304       0x40 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-wcsnrtombs.o)
-                0x08008304                _wcsnrtombs_r
+                0x08008650       0x40 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-wcsnrtombs.o)
+                0x08008650                _wcsnrtombs_r
  .text.__utf8_mbtowc
-                0x08008344      0x24c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mbtowc_r.o)
-                0x08008344                __utf8_mbtowc
+                0x08008690      0x24c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mbtowc_r.o)
+                0x08008690                __utf8_mbtowc
  .text.category
-                0x08008590       0x5c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-categories.o)
-                0x08008590                category
+                0x080088dc       0x5c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-categories.o)
+                0x080088dc                category
  .text.__utf8_wctomb
-                0x080085ec       0xbc /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-wctomb_r.o)
-                0x080085ec                __utf8_wctomb
+                0x08008938       0xbc /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-wctomb_r.o)
+                0x08008938                __utf8_wctomb
  .text._fstat_r
-                0x080086a8       0x5c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-fstat.o)
-                0x080086a8                _fstat_r
+                0x080089f4       0x5c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-fstat.o)
+                0x080089f4                _fstat_r
  .text.__getreent
-                0x08008704       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-getreent.o)
-                0x08008704                __getreent
+                0x08008a50       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-getreent.o)
+                0x08008a50                __getreent
  .text.__get_handle
-                0x08008724       0x34 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-handle_manager.o)
-                0x08008724                __get_handle
+                0x08008a70       0x34 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-handle_manager.o)
+                0x08008a70                __get_handle
  .text._close_r
-                0x08008758       0xb0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-handle_manager.o)
-                0x08008758                _close_r
+                0x08008aa4       0xb0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-handle_manager.o)
+                0x08008aa4                _close_r
  .text.null_write
-                0x08008808        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-iosupport.o)
+                0x08008b54        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-iosupport.o)
  .text._isatty_r
-                0x0800880c        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-isatty.o)
-                0x0800880c                _isatty_r
+                0x08008b58        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-isatty.o)
+                0x08008b58                _isatty_r
  .text._lseek_r
-                0x08008810       0x64 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-lseek.o)
-                0x08008810                _lseek_r
- .text._read_r  0x08008874       0x5c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-read.o)
-                0x08008874                _read_r
- .text._sbrk_r  0x080088d0       0x50 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-sbrk.o)
-                0x080088d0                _sbrk_r
+                0x08008b5c       0x64 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-lseek.o)
+                0x08008b5c                _lseek_r
+ .text._read_r  0x08008bc0       0x5c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-read.o)
+                0x08008bc0                _read_r
+ .text._sbrk_r  0x08008c1c       0x50 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-sbrk.o)
+                0x08008c1c                _sbrk_r
  .text.__libc_lock_acquire
-                0x08008920       0x18 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-syscall_support.o)
-                0x08008920                __libc_lock_acquire
+                0x08008c6c       0x18 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-syscall_support.o)
+                0x08008c6c                __libc_lock_acquire
  .text.__libc_lock_release
-                0x08008938       0x18 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-syscall_support.o)
-                0x08008938                __libc_lock_release
+                0x08008c84       0x18 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-syscall_support.o)
+                0x08008c84                __libc_lock_release
  .text.__libc_lock_acquire_recursive
-                0x08008950       0x18 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-syscall_support.o)
-                0x08008950                __libc_lock_acquire_recursive
+                0x08008c9c       0x18 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-syscall_support.o)
+                0x08008c9c                __libc_lock_acquire_recursive
  .text.__libc_lock_release_recursive
-                0x08008968       0x18 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-syscall_support.o)
-                0x08008968                __libc_lock_release_recursive
+                0x08008cb4       0x18 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-syscall_support.o)
+                0x08008cb4                __libc_lock_release_recursive
  .text._write_r
-                0x08008980       0x5c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-write.o)
-                0x08008980                _write_r
- .text          0x080089dc       0x14 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uqi.o)
-                0x080089dc                __gnu_thumb1_case_uqi
- .text          0x080089f0       0x14 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uhi.o)
-                0x080089f0                __gnu_thumb1_case_uhi
- .text          0x08008a04      0x11c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivsi3.o)
-                0x08008a04                __udivsi3
-                0x08008a04                __aeabi_uidiv
-                0x08008b00                __aeabi_uidivmod
- .text          0x08008b20       0x3c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_aeabi_uldivmod.o)
-                0x08008b20                __aeabi_uldivmod
+                0x08008ccc       0x5c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-write.o)
+                0x08008ccc                _write_r
+ .text          0x08008d28       0x14 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uqi.o)
+                0x08008d28                __gnu_thumb1_case_uqi
+ .text          0x08008d3c       0x14 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uhi.o)
+                0x08008d3c                __gnu_thumb1_case_uhi
+ .text          0x08008d50      0x11c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivsi3.o)
+                0x08008d50                __udivsi3
+                0x08008d50                __aeabi_uidiv
+                0x08008e4c                __aeabi_uidivmod
+ .text          0x08008e6c       0x3c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_aeabi_uldivmod.o)
+                0x08008e6c                __aeabi_uldivmod
  .text.__muldi3
-                0x08008b5c       0x58 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_muldi3.o)
-                0x08008b5c                __aeabi_lmul
-                0x08008b5c                __muldi3
+                0x08008ea8       0x58 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_muldi3.o)
+                0x08008ea8                __aeabi_lmul
+                0x08008ea8                __muldi3
  .text.__udivmoddi4
-                0x08008bb4      0x194 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivmoddi4.o)
-                0x08008bb4                __udivmoddi4
- .text          0x08008d48       0x28 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzdi2.o)
-                0x08008d48                __clzdi2
- .text          0x08008d70       0x48 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzsi2.o)
-                0x08008d70                __clzsi2
- .text.__stub   0x08008db8       0x4c linker stubs
+                0x08008f00      0x194 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivmoddi4.o)
+                0x08008f00                __udivmoddi4
+ .text          0x08009094       0x28 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzdi2.o)
+                0x08009094                __clzdi2
+ .text          0x080090bc       0x48 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzsi2.o)
+                0x080090bc                __clzsi2
+ *fill*         0x08009104        0x4 ff
+ .text.__stub   0x08009108       0x4c linker stubs
  *(.gnu.linkonce.t.*)
  *(.text.*personality*)
  *(.gnu.warning)
  *(.glue_7t)
- .glue_7t       0x08008e04        0x0 linker stubs
+ .glue_7t       0x08009154        0x0 linker stubs
  *(.glue_7)
- .glue_7        0x08008e04        0x0 linker stubs
+ .glue_7        0x08009154        0x0 linker stubs
  *(.vfp11_veneer)
- .vfp11_veneer  0x08008e04        0x0 linker stubs
-                0x08008e04                        . = ALIGN (0x4)
-                0x08008e10                        __text_end = .
+ .vfp11_veneer  0x08009154        0x0 linker stubs
+                0x08009154                        . = ALIGN (0x4)
+                0x08009160                        __text_end = .
 
-.v4_bx          0x08008e10        0x0
- .v4_bx         0x08008e10        0x0 linker stubs
+.v4_bx          0x08009160        0x0
+ .v4_bx         0x08009160        0x0 linker stubs
 
-.iplt           0x08008e10        0x0
- .iplt          0x08008e10        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/gba_crt0.o
+.iplt           0x08009160        0x0
+ .iplt          0x08009160        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/gba_crt0.o
 
-.fini           0x08008e10        0xc
+.fini           0x08009160        0xc
  *(.fini)
- .fini          0x08008e10        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crti.o
-                0x08008e10                _fini
- .fini          0x08008e14        0x8 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crtn.o
-                0x08008e1c                        . = ALIGN (0x4)
+ .fini          0x08009160        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crti.o
+                0x08009160                _fini
+ .fini          0x08009164        0x8 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crtn.o
+                0x0800916c                        . = ALIGN (0x4)
 
-.rodata         0x08008e1c     0x6a74
+.rodata         0x0800916c     0x6be0
  *(.rodata)
- .rodata        0x08008e1c       0x42 Sound.o
- *fill*         0x08008e5e        0x2 ff
- .rodata        0x08008e60     0x2914 SndData.o
-                0x08008e60                dSndPiano
- .rodata        0x0800b774       0x38 /opt/devkitpro/libtonc/lib/libtonc.a(tonc_irq.o)
- .rodata        0x0800b7ac      0x1d4 /opt/devkitpro/libtonc/lib/libtonc.a(tte_iohook.o)
-                0x0800b880                tte_dotab_nocash
-                0x0800b900                tte_dotab_stdout
- .rodata        0x0800b980      0x150 /opt/devkitpro/libtonc/lib/libtonc.a(tte_main.o)
- .rodata        0x0800bad0      0x318 /opt/devkitpro/libtonc/lib/libtonc.a(sys8.o)
-                0x0800bad0                sys8Font
-                0x0800bae8                sys8Glyphs
- .rodata        0x0800bde8       0x1c /opt/devkitpro/libtonc/lib/libtonc.a(tonc_surface.o)
+ .rodata        0x0800916c       0x42 Sound_tonc.o
+ *fill*         0x080091ae        0x2 ff
+ .rodata        0x080091b0     0x2914 SndData.o
+                0x080091b0                dSndPiano
+ .rodata        0x0800bac4       0x38 /opt/devkitpro/libtonc/lib/libtonc.a(tonc_irq.o)
+ .rodata        0x0800bafc      0x1d4 /opt/devkitpro/libtonc/lib/libtonc.a(tte_iohook.o)
+                0x0800bbd0                tte_dotab_nocash
+                0x0800bc50                tte_dotab_stdout
+ .rodata        0x0800bcd0      0x150 /opt/devkitpro/libtonc/lib/libtonc.a(tte_main.o)
+ .rodata        0x0800be20      0x318 /opt/devkitpro/libtonc/lib/libtonc.a(sys8.o)
+                0x0800be20                sys8Font
+                0x0800be38                sys8Glyphs
+ .rodata        0x0800c138       0x1c /opt/devkitpro/libtonc/lib/libtonc.a(tonc_surface.o)
  *all.rodata*(*)
  *(.roda)
  *(.rodata.*)
  .rodata.str1.4
-                0x0800be04       0xe8 Main.o
-                                 0x5b (size before relaxing)
+                0x0800c154      0x254 Main.o
+                                0x1c8 (size before relaxing)
  .rodata.str1.4
-                0x0800beec        0x0 /opt/devkitpro/libtonc/lib/libtonc.a(tte_iohook.o)
+                0x0800c3a8        0x0 /opt/devkitpro/libtonc/lib/libtonc.a(tte_iohook.o)
                                  0x3b (size before relaxing)
  .rodata._ctype_
-                0x0800beec      0x101 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-ctype_.o)
-                0x0800beec                _ctype_
+                0x0800c3a8      0x101 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-ctype_.o)
+                0x0800c3a8                _ctype_
  .rodata._vfiprintf_r.str1.1
-                0x0800bfed       0x29 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-vfiprintf.o)
- *fill*         0x0800c016        0x2 ff
+                0x0800c4a9       0x29 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-vfiprintf.o)
+ *fill*         0x0800c4d2        0x2 ff
  .rodata.zeroes.0
-                0x0800c018       0x10 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-vfiprintf.o)
+                0x0800c4d4       0x10 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-vfiprintf.o)
  .rodata.blanks.1
-                0x0800c028       0x10 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-vfiprintf.o)
+                0x0800c4e4       0x10 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-vfiprintf.o)
  .rodata.basefix.0
-                0x0800c038       0x22 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-svfiscanf.o)
- *fill*         0x0800c05a        0x2 ff
+                0x0800c4f4       0x22 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-svfiscanf.o)
+ *fill*         0x0800c516        0x2 ff
  .rodata.__action_table
-                0x0800c05c       0x6c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-svfiprintf.o)
-                0x0800c05c                __action_table
+                0x0800c518       0x6c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-svfiprintf.o)
+                0x0800c518                __action_table
  .rodata.__state_table
-                0x0800c0c8       0x6c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-svfiprintf.o)
-                0x0800c0c8                __state_table
+                0x0800c584       0x6c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-svfiprintf.o)
+                0x0800c584                __state_table
  .rodata.__chclass
-                0x0800c134      0x100 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-svfiprintf.o)
-                0x0800c134                __chclass
+                0x0800c5f0      0x100 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-svfiprintf.o)
+                0x0800c5f0                __chclass
  .rodata._mbrtowc_r.str1.4
-                0x0800c234        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mbrtowc.o)
+                0x0800c6f0        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mbrtowc.o)
                                   0x1 (size before relaxing)
  .rodata.str1.4
-                0x0800c234        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-locale.o)
+                0x0800c6f0        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-locale.o)
                                  0x4c (size before relaxing)
  .rodata.categories
-                0x0800c234     0x35dc /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-categories.o)
+                0x0800c6f0     0x35dc /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-categories.o)
  .rodata.AddDevice.str1.4
-                0x0800f810        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-iosupport.o)
+                0x0800fccc        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-iosupport.o)
                                   0x8 (size before relaxing)
  .rodata.dotab_stdnull
-                0x0800f810       0x80 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-iosupport.o)
-                0x0800f810                dotab_stdnull
+                0x0800fccc       0x80 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-iosupport.o)
+                0x0800fccc                dotab_stdnull
  *(.gnu.linkonce.r*)
-                0x0800f890                        . = ALIGN (0x4)
+                0x0800fd4c                        . = ALIGN (0x4)
 
 .ARM.extab
  *(.ARM.extab* .gnu.linkonce.armextab.*)
-                0x0800f890                        __exidx_start = .
+                0x0800fd4c                        __exidx_start = .
 
 .ARM.exidx
  *(.ARM.exidx* .gnu.linkonce.armexidx.*)
-                0x0800f890                        __exidx_end = .
+                0x0800fd4c                        __exidx_end = .
 
-.ctors          0x0800f890        0x0
+.ctors          0x0800fd4c        0x0
  *crtbegin.o(.ctors)
  *(EXCLUDE_FILE(*crtend.o) .ctors)
  *(SORT_BY_NAME(.ctors.*))
  *(.ctors)
-                0x0800f890                        . = ALIGN (0x4)
+                0x0800fd4c                        . = ALIGN (0x4)
 
-.dtors          0x0800f890        0x0
+.dtors          0x0800fd4c        0x0
  *crtbegin.o(.dtors)
  *(EXCLUDE_FILE(*crtend.o) .dtors)
  *(SORT_BY_NAME(.dtors.*))
  *(.dtors)
-                0x0800f890                        . = ALIGN (0x4)
+                0x0800fd4c                        . = ALIGN (0x4)
 
-.eh_frame       0x0800f890        0x4
+.eh_frame       0x0800fd4c        0x4
  *(.eh_frame)
- .eh_frame      0x0800f890        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crtbegin.o
- .eh_frame      0x0800f890        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crtend.o
-                0x0800f894                        . = ALIGN (0x4)
+ .eh_frame      0x0800fd4c        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crtbegin.o
+ .eh_frame      0x0800fd4c        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crtend.o
+                0x0800fd50                        . = ALIGN (0x4)
 
 .gcc_except_table
-                0x0800f894        0x0
+                0x0800fd50        0x0
  *(.gcc_except_table)
-                0x0800f894                        . = ALIGN (0x4)
-                0x0800f894                        __iwram_lma = .
+                0x0800fd50                        . = ALIGN (0x4)
+                0x0800fd50                        __iwram_lma = .
 
-.iwram          0x03000000      0x128 load address 0x0800f894
+.iwram          0x03000000      0x128 load address 0x0800fd50
                 0x03000000                        __iwram_start__ = ABSOLUTE (.)
  *(.iwram .iwram*)
  .iwram         0x03000000       0xa4 /opt/devkitpro/libtonc/lib/libtonc.a(tonc_isr_master.o)
@@ -1269,9 +1255,9 @@ Linker script and memory map
  *iwram.*(.text* .data*)
                 0x03000128                        . = ALIGN (0x4)
                 0x03000128                        __iwram_end__ = ABSOLUTE (.)
-                0x0800f9bc                        __data_lma = (__iwram_lma + SIZEOF (.iwram))
+                0x0800fe78                        __data_lma = (__iwram_lma + SIZEOF (.iwram))
 
-.bss            0x03000128      0x8dc
+.bss            0x03000128      0x344
                 0x03000128                        __bss_start = ABSOLUTE (.)
                 0x03000128                        __bss_start__ = ABSOLUTE (.)
  *(.dynbss)
@@ -1281,215 +1267,222 @@ Linker script and memory map
                 0x03000128        0x1 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crtbegin.o
  *fill*         0x03000129        0x3 
  .bss.object.0  0x0300012c       0x18 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crtbegin.o
- .bss           0x03000144        0x4 Keys.o
-                0x03000144                keyOld
-                0x03000146                keyNew
- .bss           0x03000148      0x630 Sound.o
-                0x03000148                sndVars
-                0x03000158                sndChannel
-                0x030001b8                sndMixBuffer
- .bss           0x03000778       0x78 /opt/devkitpro/libtonc/lib/libtonc.a(tonc_irq.o)
-                0x03000778                __isr_table
- .bss           0x030007f0        0x4 /opt/devkitpro/libtonc/lib/libtonc.a(tte_iohook.o)
- .bss           0x030007f4       0x48 /opt/devkitpro/libtonc/lib/libtonc.a(tte_main.o)
-                0x030007f4                __tte_main_context
+ .bss           0x03000144       0x20 Misc_tonc.o
+                0x03000144                tempStr
+ *fill*         0x03000164        0x4 
+ .bss           0x03000168       0x70 Sound_tonc.o
+                0x03000168                sndVars
+                0x03000178                sndChannel
+ .bss           0x030001d8        0x4 /opt/devkitpro/libtonc/lib/libtonc.a(tonc_input.o)
+                0x030001d8                __key_curr
+                0x030001da                __key_prev
+ .bss           0x030001dc       0x78 /opt/devkitpro/libtonc/lib/libtonc.a(tonc_irq.o)
+                0x030001dc                __isr_table
+ .bss           0x03000254        0x4 /opt/devkitpro/libtonc/lib/libtonc.a(tte_iohook.o)
+ .bss           0x03000258       0x48 /opt/devkitpro/libtonc/lib/libtonc.a(tte_main.o)
+                0x03000258                __tte_main_context
  .bss.__sfp_recursive_mutex
-                0x0300083c        0xc /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-findfp.o)
- .bss.__sf      0x03000848      0x168 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-findfp.o)
-                0x03000848                __sf
+                0x030002a0        0xc /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-findfp.o)
+ *fill*         0x030002ac        0x4 
+ .bss.__sf      0x030002b0      0x168 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-findfp.o)
+                0x030002b0                __sf
  .bss.__stdio_exit_handler
-                0x030009b0        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-findfp.o)
-                0x030009b0                __stdio_exit_handler
+                0x03000418        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-findfp.o)
+                0x03000418                __stdio_exit_handler
  .bss.__malloc_current_mallinfo
-                0x030009b4       0x28 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mallocr.o)
-                0x030009b4                __malloc_current_mallinfo
+                0x0300041c       0x28 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mallocr.o)
+                0x0300041c                __malloc_current_mallinfo
  .bss.__malloc_max_total_mem
-                0x030009dc        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mallocr.o)
-                0x030009dc                __malloc_max_total_mem
+                0x03000444        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mallocr.o)
+                0x03000444                __malloc_max_total_mem
  .bss.__malloc_max_sbrked_mem
-                0x030009e0        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mallocr.o)
-                0x030009e0                __malloc_max_sbrked_mem
+                0x03000448        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mallocr.o)
+                0x03000448                __malloc_max_sbrked_mem
  .bss.__malloc_top_pad
-                0x030009e4        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mallocr.o)
-                0x030009e4                __malloc_top_pad
+                0x0300044c        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mallocr.o)
+                0x0300044c                __malloc_top_pad
  .bss.__malloc_recursive_mutex
-                0x030009e8        0xc /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mlock.o)
+                0x03000450        0xc /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mlock.o)
  .bss.__hndl_lock
-                0x030009f4        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-handle_manager.o)
+                0x0300045c        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-handle_manager.o)
  .bss.fake_heap_start
-                0x030009f8        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-malloc_vars.o)
-                0x030009f8                fake_heap_start
+                0x03000460        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-malloc_vars.o)
+                0x03000460                fake_heap_start
  .bss.fake_heap_end
-                0x030009fc        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-malloc_vars.o)
-                0x030009fc                fake_heap_end
+                0x03000464        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-malloc_vars.o)
+                0x03000464                fake_heap_end
  .bss.heap_start.0
-                0x03000a00        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-sbrk.o)
+                0x03000468        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-sbrk.o)
  *(COMMON)
-                0x03000a04                        . = ALIGN (0x4)
-                0x03000a04                        __bss_end__ = ABSOLUTE (.)
+                0x0300046c                        . = ALIGN (0x4)
+                0x0300046c                        __bss_end__ = ABSOLUTE (.)
 
-.data           0x03000a04     0x178c load address 0x0800f9bc
-                0x03000a04                        __data_start__ = ABSOLUTE (.)
+.data           0x0300046c     0x1794 load address 0x0800fe78
+                0x0300046c                        __data_start__ = ABSOLUTE (.)
  *(.data*)
- .data          0x03000a04        0x4 /opt/devkitpro/libtonc/lib/libtonc.a(tte_main.o)
-                0x03000a04                gp_tte_context
- .data.__sglue  0x03000a08        0xc /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-findfp.o)
-                0x03000a08                __sglue
+ .data          0x0300046c        0x8 /opt/devkitpro/libtonc/lib/libtonc.a(tonc_input.o)
+                0x0300046c                __key_rpt
+ .data          0x03000474        0x4 /opt/devkitpro/libtonc/lib/libtonc.a(tte_main.o)
+                0x03000474                gp_tte_context
+ .data.__sglue  0x03000478        0xc /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-findfp.o)
+                0x03000478                __sglue
  .data.__malloc_sbrk_base
-                0x03000a14        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mallocr.o)
-                0x03000a14                __malloc_sbrk_base
+                0x03000484        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mallocr.o)
+                0x03000484                __malloc_sbrk_base
  .data.__malloc_trim_threshold
-                0x03000a18        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mallocr.o)
-                0x03000a18                __malloc_trim_threshold
- *fill*         0x03000a1c        0x4 ff
+                0x03000488        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mallocr.o)
+                0x03000488                __malloc_trim_threshold
+ *fill*         0x0300048c        0x4 ff
  .data.__malloc_av_
-                0x03000a20      0x408 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mallocr.o)
-                0x03000a20                __malloc_av_
+                0x03000490      0x408 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mallocr.o)
+                0x03000490                __malloc_av_
  .data._impure_ptr
-                0x03000e28        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-impure.o)
-                0x03000e28                _impure_ptr
- *fill*         0x03000e2c        0x4 ff
+                0x03000898        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-impure.o)
+                0x03000898                _impure_ptr
+ *fill*         0x0300089c        0x4 ff
  .data._impure_data
-                0x03000e30      0x140 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-impure.o)
-                0x03000e30                _impure_data
+                0x030008a0      0x140 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-impure.o)
+                0x030008a0                _impure_data
  .data.__global_locale
-                0x03000f70      0x16c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-locale.o)
-                0x03000f70                __global_locale
- *fill*         0x030010dc        0x4 ff
- .data.handles  0x030010e0     0x1000 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-handle_manager.o)
+                0x030009e0      0x16c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-locale.o)
+                0x030009e0                __global_locale
+ *fill*         0x03000b4c        0x4 ff
+ .data.handles  0x03000b50     0x1000 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-handle_manager.o)
  .data.__stderr_handle
-                0x030020e0        0xc /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-handle_manager.o)
+                0x03001b50        0xc /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-handle_manager.o)
  .data.__stdout_handle
-                0x030020ec        0xc /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-handle_manager.o)
+                0x03001b5c        0xc /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-handle_manager.o)
  .data.__stdin_handle
-                0x030020f8        0xc /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-handle_manager.o)
+                0x03001b68        0xc /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-handle_manager.o)
  .data.devoptab_list
-                0x03002104       0x8c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-iosupport.o)
-                0x03002104                devoptab_list
+                0x03001b74       0x8c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-iosupport.o)
+                0x03001b74                devoptab_list
  *(.gnu.linkonce.d*)
-                0x03002190                        . = ALIGN (0x4)
-                0x08011148                        __preinit_lma = (__data_lma + SIZEOF (.data))
+                0x03001c00                        . = ALIGN (0x4)
+                0x0801160c                        __preinit_lma = (__data_lma + SIZEOF (.data))
 
-.igot.plt       0x03002190        0x0 load address 0x08011148
- .igot.plt      0x03002190        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/gba_crt0.o
+.igot.plt       0x03001c00        0x0 load address 0x0801160c
+ .igot.plt      0x03001c00        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/gba_crt0.o
 
-.preinit_array  0x03002190        0x0 load address 0x08011148
-                0x03002190                        __preinit_array_start = ABSOLUTE (.)
+.preinit_array  0x03001c00        0x0 load address 0x0801160c
+                0x03001c00                        __preinit_array_start = ABSOLUTE (.)
  *(.preinit_array)
-                0x03002190                        __preinit_array_end = ABSOLUTE (.)
-                0x08011148                        __init_lma = (__preinit_lma + SIZEOF (.preinit_array))
+                0x03001c00                        __preinit_array_end = ABSOLUTE (.)
+                0x0801160c                        __init_lma = (__preinit_lma + SIZEOF (.preinit_array))
 
-.init_array     0x03002190        0x4 load address 0x08011148
-                0x03002190                        __init_array_start = ABSOLUTE (.)
+.init_array     0x03001c00        0x4 load address 0x0801160c
+                0x03001c00                        __init_array_start = ABSOLUTE (.)
  *(SORT_BY_NAME(.init_array.*))
  *(.init_array)
- .init_array    0x03002190        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crtbegin.o
-                0x03002194                        __init_array_end = ABSOLUTE (.)
-                0x0801114c                        __fini_lma = (__init_lma + SIZEOF (.init_array))
+ .init_array    0x03001c00        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crtbegin.o
+                0x03001c04                        __init_array_end = ABSOLUTE (.)
+                0x08011610                        __fini_lma = (__init_lma + SIZEOF (.init_array))
 
-.fini_array     0x03002194        0x4 load address 0x0801114c
-                0x03002194                        __fini_array_start = ABSOLUTE (.)
+.fini_array     0x03001c04        0x4 load address 0x08011610
+                0x03001c04                        __fini_array_start = ABSOLUTE (.)
  *(SORT_BY_NAME(.fini_array.*))
  *(.fini_array)
- .fini_array    0x03002194        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crtbegin.o
-                0x03002198                        __fini_array_end = ABSOLUTE (.)
-                0x08011150                        __jcr_lma = (__fini_lma + SIZEOF (.fini_array))
+ .fini_array    0x03001c04        0x4 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crtbegin.o
+                0x03001c08                        __fini_array_end = ABSOLUTE (.)
+                0x08011614                        __jcr_lma = (__fini_lma + SIZEOF (.fini_array))
 
 .jcr
  *(.jcr)
-                0x03002198                        __data_end__ = ABSOLUTE (.)
-                0x08011150                        __iwram_overlay_lma = (__jcr_lma + SIZEOF (.jcr))
-                0x03002198                        __iwram_overlay_start = .
+                0x03001c08                        __data_end__ = ABSOLUTE (.)
+                0x08011614                        __iwram_overlay_lma = (__jcr_lma + SIZEOF (.jcr))
+                0x03001c08                        __iwram_overlay_start = .
 
-.iwram0         0x03002198        0x0 load address 0x08011150
+.iwram0         0x03001c08        0x0 load address 0x08011614
  *(.iwram0)
-                0x03002198                        . = ALIGN (0x4)
-                0x08011150                        PROVIDE (__load_start_iwram0 = LOADADDR (.iwram0))
-                0x08011150                        PROVIDE (__load_stop_iwram0 = (LOADADDR (.iwram0) + SIZEOF (.iwram0)))
+                0x03001c08                        . = ALIGN (0x4)
+                0x08011614                        PROVIDE (__load_start_iwram0 = LOADADDR (.iwram0))
+                0x08011614                        PROVIDE (__load_stop_iwram0 = (LOADADDR (.iwram0) + SIZEOF (.iwram0)))
 
-.iwram1         0x03002198        0x0
+.iwram1         0x03001c08        0x0
  *(.iwram1)
-                0x03002198                        . = ALIGN (0x4)
+                0x03001c08                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__load_start_iwram1 = LOADADDR (.iwram1))
                 [!provide]                        PROVIDE (__load_stop_iwram1 = (LOADADDR (.iwram1) + SIZEOF (.iwram1)))
 
-.iwram2         0x03002198        0x0
+.iwram2         0x03001c08        0x0
  *(.iwram2)
-                0x03002198                        . = ALIGN (0x4)
+                0x03001c08                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__load_start_iwram2 = LOADADDR (.iwram2))
                 [!provide]                        PROVIDE (__load_stop_iwram2 = (LOADADDR (.iwram2) + SIZEOF (.iwram2)))
 
-.iwram3         0x03002198        0x0
+.iwram3         0x03001c08        0x0
  *(.iwram3)
-                0x03002198                        . = ALIGN (0x4)
+                0x03001c08                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__load_start_iwram3 = LOADADDR (.iwram3))
                 [!provide]                        PROVIDE (__load_stop_iwram3 = (LOADADDR (.iwram3) + SIZEOF (.iwram3)))
 
-.iwram4         0x03002198        0x0
+.iwram4         0x03001c08        0x0
  *(.iwram4)
-                0x03002198                        . = ALIGN (0x4)
+                0x03001c08                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__load_start_iwram4 = LOADADDR (.iwram4))
                 [!provide]                        PROVIDE (__load_stop_iwram4 = (LOADADDR (.iwram4) + SIZEOF (.iwram4)))
 
-.iwram5         0x03002198        0x0
+.iwram5         0x03001c08        0x0
  *(.iwram5)
-                0x03002198                        . = ALIGN (0x4)
+                0x03001c08                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__load_start_iwram5 = LOADADDR (.iwram5))
                 [!provide]                        PROVIDE (__load_stop_iwram5 = (LOADADDR (.iwram5) + SIZEOF (.iwram5)))
 
-.iwram6         0x03002198        0x0
+.iwram6         0x03001c08        0x0
  *(.iwram6)
-                0x03002198                        . = ALIGN (0x4)
+                0x03001c08                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__load_start_iwram6 = LOADADDR (.iwram6))
                 [!provide]                        PROVIDE (__load_stop_iwram6 = (LOADADDR (.iwram6) + SIZEOF (.iwram6)))
 
-.iwram7         0x03002198        0x0
+.iwram7         0x03001c08        0x0
  *(.iwram7)
-                0x03002198                        . = ALIGN (0x4)
+                0x03001c08                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__load_start_iwram7 = LOADADDR (.iwram7))
                 [!provide]                        PROVIDE (__load_stop_iwram7 = (LOADADDR (.iwram7) + SIZEOF (.iwram7)))
 
-.iwram8         0x03002198        0x0
+.iwram8         0x03001c08        0x0
  *(.iwram8)
-                0x03002198                        . = ALIGN (0x4)
+                0x03001c08                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__load_start_iwram8 = LOADADDR (.iwram8))
                 [!provide]                        PROVIDE (__load_stop_iwram8 = (LOADADDR (.iwram8) + SIZEOF (.iwram8)))
 
-.iwram9         0x03002198        0x0
+.iwram9         0x03001c08        0x0
  *(.iwram9)
-                0x03002198                        . = ALIGN (0x4)
+                0x03001c08                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__load_start_iwram9 = LOADADDR (.iwram9))
                 [!provide]                        PROVIDE (__load_stop_iwram9 = (LOADADDR (.iwram9) + SIZEOF (.iwram9)))
-                0x03002198                        __iwram_overlay_end = .
-                0x08011150                        __ewram_lma = (__iwram_overlay_lma + (__iwram_overlay_end - __iwram_overlay_start))
-                0x03002198                        __iheap_start = .
+                0x03001c08                        __iwram_overlay_end = .
+                0x08011614                        __ewram_lma = (__iwram_overlay_lma + (__iwram_overlay_end - __iwram_overlay_start))
+                0x03001c08                        __iheap_start = .
                 0x02000000                        __ewram_start = ORIGIN (ewram)
 
-.ewram          0x02000000       0x5c load address 0x08011150
+.ewram          0x02000000      0x61c load address 0x08011614
  *(.ewram*)
- .ewram         0x02000000       0x5c /opt/devkitpro/libtonc/lib/libtonc.a(tonc_nocash.o)
-                0x02000000                nocash_message
-                0x02000008                nocash_buffer
-                0x0200005c                        . = ALIGN (0x4)
-                0x0200005c                        __ewram_end = ABSOLUTE (.)
-                0x080111ac                        __pad_lma = (__ewram_lma + SIZEOF (.ewram))
+ .ewram         0x02000000      0x5c0 Sound_tonc.o
+                0x02000000                sndMixBuffer
+ .ewram         0x020005c0       0x5c /opt/devkitpro/libtonc/lib/libtonc.a(tonc_nocash.o)
+                0x020005c0                nocash_message
+                0x020005c8                nocash_buffer
+                0x0200061c                        . = ALIGN (0x4)
+                0x0200061c                        __ewram_end = ABSOLUTE (.)
+                0x08011c30                        __pad_lma = (__ewram_lma + SIZEOF (.ewram))
 
-.sbss           0x0200005c        0x0
-                0x0200005c                        __sbss_start__ = ABSOLUTE (.)
+.sbss           0x0200061c        0x0
+                0x0200061c                        __sbss_start__ = ABSOLUTE (.)
  *(.sbss*)
-                0x0200005c                        . = ALIGN (0x4)
-                0x0200005c                        __sbss_end__ = ABSOLUTE (.)
-                0x0200005c                        __end__ = ABSOLUTE (.)
-                0x0200005c                        __eheap_start = ABSOLUTE (.)
+                0x0200061c                        . = ALIGN (0x4)
+                0x0200061c                        __sbss_end__ = ABSOLUTE (.)
+                0x0200061c                        __end__ = ABSOLUTE (.)
+                0x0200061c                        __eheap_start = ABSOLUTE (.)
 
-.pad            0x0200005c        0x8 load address 0x080111ac
-                0x0200005c        0x4 LONG 0x52416b64
-                0x02000060        0x4 LONG 0x4d
-                0x02000064                        . = ALIGN (0x4)
-                0x080111b4                        __rom_end__ = (__pad_lma + SIZEOF (.pad))
+.pad            0x0200061c        0x8 load address 0x08011c30
+                0x0200061c        0x4 LONG 0x52416b64
+                0x02000620        0x4 LONG 0x4d
+                0x02000624                        . = ALIGN (0x4)
+                0x08011c38                        __rom_end__ = (__pad_lma + SIZEOF (.pad))
 
-.rel.dyn        0x02000064        0x0 load address 0x080111b4
- .rel.iplt      0x02000064        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/gba_crt0.o
+.rel.dyn        0x02000624        0x0 load address 0x08011c38
+ .rel.iplt      0x02000624        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/gba_crt0.o
 
 .stab
  *(.stab)
@@ -1513,14 +1506,16 @@ Linker script and memory map
  *(.comment)
  .comment       0x00000000       0x3b /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crtbegin.o
                                  0x19 (size before relaxing)
- .comment       0x0000003b        0x0 Irq.o
-                                 0x19 (size before relaxing)
- .comment       0x0000003b        0x0 Keys.o
+ .comment       0x0000003b        0x0 Irq_tonc.o
                                  0x19 (size before relaxing)
  .comment       0x0000003b        0x0 Main.o
                                  0x19 (size before relaxing)
- .comment       0x0000003b        0x0 Sound.o
+ .comment       0x0000003b        0x0 Misc_tonc.o
                                  0x19 (size before relaxing)
+ .comment       0x0000003b        0x0 Sound_tonc.o
+                                 0x19 (size before relaxing)
+ .comment       0x0000003b        0x0 /opt/devkitpro/libtonc/lib/libtonc.a(tonc_input.o)
+                                 0x24 (size before relaxing)
  .comment       0x0000003b        0x0 /opt/devkitpro/libtonc/lib/libtonc.a(tonc_irq.o)
                                  0x24 (size before relaxing)
  .comment       0x0000003b        0x0 /opt/devkitpro/libtonc/lib/libtonc.a(tte_init_se.o)
@@ -1554,131 +1549,132 @@ Linker script and memory map
 .debug_sfnames
  *(.debug_sfnames)
 
-.debug_aranges  0x00000000      0x1b8
+.debug_aranges  0x00000000      0x1c0
  *(.debug_aranges)
  .debug_aranges
-                0x00000000       0x20 Irq.o
+                0x00000000       0x20 Irq_tonc.o
  .debug_aranges
-                0x00000020       0x18 Keys.o
+                0x00000020       0x20 Main.o
  .debug_aranges
-                0x00000038       0x20 Main.o
+                0x00000040       0x20 Misc_tonc.o
  .debug_aranges
-                0x00000058       0x20 Sound.o
+                0x00000060       0x20 Sound_tonc.o
  .debug_aranges
-                0x00000078       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_divsi3.o)
+                0x00000080       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_divsi3.o)
  .debug_aranges
-                0x00000098       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_dvmd_tls.o)
+                0x000000a0       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_dvmd_tls.o)
  .debug_aranges
-                0x000000b8       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uqi.o)
+                0x000000c0       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uqi.o)
  .debug_aranges
-                0x000000d8       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uhi.o)
+                0x000000e0       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uhi.o)
  .debug_aranges
-                0x000000f8       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivsi3.o)
+                0x00000100       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivsi3.o)
  .debug_aranges
-                0x00000118       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_aeabi_uldivmod.o)
+                0x00000120       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_aeabi_uldivmod.o)
  .debug_aranges
-                0x00000138       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_muldi3.o)
+                0x00000140       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_muldi3.o)
  .debug_aranges
-                0x00000158       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivmoddi4.o)
+                0x00000160       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivmoddi4.o)
  .debug_aranges
-                0x00000178       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzdi2.o)
+                0x00000180       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzdi2.o)
  .debug_aranges
-                0x00000198       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzsi2.o)
+                0x000001a0       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzsi2.o)
 
 .debug_pubnames
  *(.debug_pubnames)
 
-.debug_info     0x00000000     0x17f4
+.debug_info     0x00000000     0x1c84
  *(.debug_info)
- .debug_info    0x00000000      0x1af Irq.o
- .debug_info    0x000001af      0x135 Keys.o
- .debug_info    0x000002e4      0x616 Main.o
- .debug_info    0x000008fa      0x571 Sound.o
- .debug_info    0x00000e6b       0x3e /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_divsi3.o)
- .debug_info    0x00000ea9       0x3c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_dvmd_tls.o)
- .debug_info    0x00000ee5       0x31 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uqi.o)
- .debug_info    0x00000f16       0x31 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uhi.o)
- .debug_info    0x00000f47       0x3e /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivsi3.o)
- .debug_info    0x00000f85       0x24 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_aeabi_uldivmod.o)
- .debug_info    0x00000fa9      0x433 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_muldi3.o)
- .debug_info    0x000013dc      0x3b6 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivmoddi4.o)
- .debug_info    0x00001792       0x31 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzdi2.o)
- .debug_info    0x000017c3       0x31 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzsi2.o)
+ .debug_info    0x00000000      0x1aa Irq_tonc.o
+ .debug_info    0x000001aa      0xa4b Main.o
+ .debug_info    0x00000bf5      0x1df Misc_tonc.o
+ .debug_info    0x00000dd4      0x527 Sound_tonc.o
+ .debug_info    0x000012fb       0x3e /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_divsi3.o)
+ .debug_info    0x00001339       0x3c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_dvmd_tls.o)
+ .debug_info    0x00001375       0x31 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uqi.o)
+ .debug_info    0x000013a6       0x31 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uhi.o)
+ .debug_info    0x000013d7       0x3e /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivsi3.o)
+ .debug_info    0x00001415       0x24 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_aeabi_uldivmod.o)
+ .debug_info    0x00001439      0x433 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_muldi3.o)
+ .debug_info    0x0000186c      0x3b6 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivmoddi4.o)
+ .debug_info    0x00001c22       0x31 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzdi2.o)
+ .debug_info    0x00001c53       0x31 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzsi2.o)
 
-.debug_abbrev   0x00000000      0xa03
+.debug_abbrev   0x00000000      0xa58
  *(.debug_abbrev)
- .debug_abbrev  0x00000000       0xfd Irq.o
- .debug_abbrev  0x000000fd       0x8e Keys.o
- .debug_abbrev  0x0000018b      0x262 Main.o
- .debug_abbrev  0x000003ed      0x26e Sound.o
- .debug_abbrev  0x0000065b       0x28 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_divsi3.o)
- .debug_abbrev  0x00000683       0x26 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_dvmd_tls.o)
- .debug_abbrev  0x000006a9       0x28 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uqi.o)
- .debug_abbrev  0x000006d1       0x28 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uhi.o)
- .debug_abbrev  0x000006f9       0x28 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivsi3.o)
- .debug_abbrev  0x00000721       0x14 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_aeabi_uldivmod.o)
- .debug_abbrev  0x00000735      0x158 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_muldi3.o)
- .debug_abbrev  0x0000088d      0x126 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivmoddi4.o)
- .debug_abbrev  0x000009b3       0x28 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzdi2.o)
- .debug_abbrev  0x000009db       0x28 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzsi2.o)
+ .debug_abbrev  0x00000000       0xc5 Irq_tonc.o
+ .debug_abbrev  0x000000c5      0x2a8 Main.o
+ .debug_abbrev  0x0000036d       0xf3 Misc_tonc.o
+ .debug_abbrev  0x00000460      0x250 Sound_tonc.o
+ .debug_abbrev  0x000006b0       0x28 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_divsi3.o)
+ .debug_abbrev  0x000006d8       0x26 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_dvmd_tls.o)
+ .debug_abbrev  0x000006fe       0x28 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uqi.o)
+ .debug_abbrev  0x00000726       0x28 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uhi.o)
+ .debug_abbrev  0x0000074e       0x28 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivsi3.o)
+ .debug_abbrev  0x00000776       0x14 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_aeabi_uldivmod.o)
+ .debug_abbrev  0x0000078a      0x158 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_muldi3.o)
+ .debug_abbrev  0x000008e2      0x126 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivmoddi4.o)
+ .debug_abbrev  0x00000a08       0x28 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzdi2.o)
+ .debug_abbrev  0x00000a30       0x28 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzsi2.o)
 
-.debug_line     0x00000000     0x1172
+.debug_line     0x00000000     0x125b
  *(.debug_line)
- .debug_line    0x00000000      0x1e9 Irq.o
- .debug_line    0x000001e9      0x19e Keys.o
- .debug_line    0x00000387      0x371 Main.o
- .debug_line    0x000006f8      0x494 Sound.o
- .debug_line    0x00000b8c       0x73 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_divsi3.o)
- .debug_line    0x00000bff       0x4a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_dvmd_tls.o)
- .debug_line    0x00000c49       0x52 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uqi.o)
- .debug_line    0x00000c9b       0x53 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uhi.o)
- .debug_line    0x00000cee       0x67 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivsi3.o)
- .debug_line    0x00000d55       0x4e /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_aeabi_uldivmod.o)
- .debug_line    0x00000da3      0x13d /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_muldi3.o)
- .debug_line    0x00000ee0      0x1e7 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivmoddi4.o)
- .debug_line    0x000010c7       0x54 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzdi2.o)
- .debug_line    0x0000111b       0x57 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzsi2.o)
+ .debug_line    0x00000000      0x1fc Irq_tonc.o
+ .debug_line    0x000001fc      0x42d Main.o
+ .debug_line    0x00000629      0x20a Misc_tonc.o
+ .debug_line    0x00000833      0x442 Sound_tonc.o
+ .debug_line    0x00000c75       0x73 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_divsi3.o)
+ .debug_line    0x00000ce8       0x4a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_dvmd_tls.o)
+ .debug_line    0x00000d32       0x52 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uqi.o)
+ .debug_line    0x00000d84       0x53 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uhi.o)
+ .debug_line    0x00000dd7       0x67 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivsi3.o)
+ .debug_line    0x00000e3e       0x4e /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_aeabi_uldivmod.o)
+ .debug_line    0x00000e8c      0x13d /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_muldi3.o)
+ .debug_line    0x00000fc9      0x1e7 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivmoddi4.o)
+ .debug_line    0x000011b0       0x54 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzdi2.o)
+ .debug_line    0x00001204       0x57 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzsi2.o)
 
-.debug_frame    0x00000000      0x1a0
+.debug_frame    0x00000000      0x1d0
  *(.debug_frame)
- .debug_frame   0x00000000       0x30 Irq.o
+ .debug_frame   0x00000000       0x30 Irq_tonc.o
  .debug_frame   0x00000030       0x3c Main.o
- .debug_frame   0x0000006c       0x58 Sound.o
- .debug_frame   0x000000c4       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_divsi3.o)
- .debug_frame   0x000000e4       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivsi3.o)
- .debug_frame   0x00000104       0x2c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_aeabi_uldivmod.o)
- .debug_frame   0x00000130       0x34 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_muldi3.o)
- .debug_frame   0x00000164       0x3c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivmoddi4.o)
+ .debug_frame   0x0000006c       0x30 Misc_tonc.o
+ .debug_frame   0x0000009c       0x58 Sound_tonc.o
+ .debug_frame   0x000000f4       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_divsi3.o)
+ .debug_frame   0x00000114       0x20 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivsi3.o)
+ .debug_frame   0x00000134       0x2c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_aeabi_uldivmod.o)
+ .debug_frame   0x00000160       0x34 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_muldi3.o)
+ .debug_frame   0x00000194       0x3c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivmoddi4.o)
 
-.debug_str      0x00000000      0xe4c
+.debug_str      0x00000000      0xea4
  *(.debug_str)
- .debug_str     0x00000000      0xe4c Irq.o
-                                0x23f (size before relaxing)
- .debug_str     0x00000e4c        0x0 Keys.o
-                                0x254 (size before relaxing)
- .debug_str     0x00000e4c        0x0 Main.o
-                                0x49f (size before relaxing)
- .debug_str     0x00000e4c        0x0 Sound.o
-                                0x48a (size before relaxing)
- .debug_str     0x00000e4c        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_divsi3.o)
+ .debug_str     0x00000000      0xea4 Irq_tonc.o
+                                0x25a (size before relaxing)
+ .debug_str     0x00000ea4        0x0 Main.o
+                                0x4b8 (size before relaxing)
+ .debug_str     0x00000ea4        0x0 Misc_tonc.o
+                                0x289 (size before relaxing)
+ .debug_str     0x00000ea4        0x0 Sound_tonc.o
+                                0x4aa (size before relaxing)
+ .debug_str     0x00000ea4        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_divsi3.o)
                                  0xf4 (size before relaxing)
- .debug_str     0x00000e4c        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_dvmd_tls.o)
+ .debug_str     0x00000ea4        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_dvmd_tls.o)
                                  0xf7 (size before relaxing)
- .debug_str     0x00000e4c        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uqi.o)
+ .debug_str     0x00000ea4        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uqi.o)
                                  0xf1 (size before relaxing)
- .debug_str     0x00000e4c        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uhi.o)
+ .debug_str     0x00000ea4        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uhi.o)
                                  0xf1 (size before relaxing)
- .debug_str     0x00000e4c        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivsi3.o)
+ .debug_str     0x00000ea4        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivsi3.o)
                                  0xf6 (size before relaxing)
- .debug_str     0x00000e4c        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_aeabi_uldivmod.o)
+ .debug_str     0x00000ea4        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_aeabi_uldivmod.o)
                                  0xd7 (size before relaxing)
- .debug_str     0x00000e4c        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_muldi3.o)
+ .debug_str     0x00000ea4        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_muldi3.o)
                                 0x6cc (size before relaxing)
- .debug_str     0x00000e4c        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivmoddi4.o)
+ .debug_str     0x00000ea4        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivmoddi4.o)
                                 0x6a5 (size before relaxing)
- .debug_str     0x00000e4c        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzdi2.o)
+ .debug_str     0x00000ea4        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzdi2.o)
                                  0xe4 (size before relaxing)
- .debug_str     0x00000e4c        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzsi2.o)
+ .debug_str     0x00000ea4        0x0 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzsi2.o)
                                  0xe4 (size before relaxing)
 
 .debug_loc
@@ -1716,233 +1712,229 @@ Linker script and memory map
  .ARM.attributes
                 0x0000003c       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crtbegin.o
  .ARM.attributes
-                0x00000066       0x2a Data.o
+                0x00000066       0x2a Irq_tonc.o
  .ARM.attributes
-                0x00000090       0x2a Irq.o
+                0x00000090       0x2a Main.o
  .ARM.attributes
-                0x000000ba       0x2a Keys.o
+                0x000000ba       0x2a Misc_tonc.o
  .ARM.attributes
-                0x000000e4       0x2a Main.o
+                0x000000e4       0x2a Sound_tonc.o
  .ARM.attributes
-                0x0000010e       0x2a Misc.o
+                0x0000010e       0x1a SndData.o
  .ARM.attributes
-                0x00000138       0x2a Sound.o
+                0x00000128       0x2a /opt/devkitpro/libtonc/lib/libtonc.a(tonc_input.o)
  .ARM.attributes
-                0x00000162       0x1a SndData.o
+                0x00000152       0x2a /opt/devkitpro/libtonc/lib/libtonc.a(tonc_irq.o)
  .ARM.attributes
-                0x0000017c       0x2a /opt/devkitpro/libtonc/lib/libtonc.a(tonc_irq.o)
+                0x0000017c       0x2a /opt/devkitpro/libtonc/lib/libtonc.a(tte_init_se.o)
  .ARM.attributes
-                0x000001a6       0x2a /opt/devkitpro/libtonc/lib/libtonc.a(tte_init_se.o)
+                0x000001a6       0x2a /opt/devkitpro/libtonc/lib/libtonc.a(tte_iohook.o)
  .ARM.attributes
-                0x000001d0       0x2a /opt/devkitpro/libtonc/lib/libtonc.a(tte_iohook.o)
+                0x000001d0       0x2a /opt/devkitpro/libtonc/lib/libtonc.a(tte_main.o)
  .ARM.attributes
-                0x000001fa       0x2a /opt/devkitpro/libtonc/lib/libtonc.a(tte_main.o)
+                0x000001fa       0x1a /opt/devkitpro/libtonc/lib/libtonc.a(tonc_bios_ex.o)
  .ARM.attributes
-                0x00000224       0x1a /opt/devkitpro/libtonc/lib/libtonc.a(tonc_bios_ex.o)
+                0x00000214       0x1a /opt/devkitpro/libtonc/lib/libtonc.a(tonc_bios.o)
  .ARM.attributes
-                0x0000023e       0x1a /opt/devkitpro/libtonc/lib/libtonc.a(tonc_bios.o)
+                0x0000022e       0x1a /opt/devkitpro/libtonc/lib/libtonc.a(tonc_isr_master.o)
  .ARM.attributes
-                0x00000258       0x1a /opt/devkitpro/libtonc/lib/libtonc.a(tonc_isr_master.o)
+                0x00000248       0x1a /opt/devkitpro/libtonc/lib/libtonc.a(tonc_memset.o)
  .ARM.attributes
-                0x00000272       0x1a /opt/devkitpro/libtonc/lib/libtonc.a(tonc_memset.o)
+                0x00000262       0x1a /opt/devkitpro/libtonc/lib/libtonc.a(tonc_nocash.o)
  .ARM.attributes
-                0x0000028c       0x1a /opt/devkitpro/libtonc/lib/libtonc.a(tonc_nocash.o)
+                0x0000027c       0x1a /opt/devkitpro/libtonc/lib/libtonc.a(sys8.o)
  .ARM.attributes
-                0x000002a6       0x1a /opt/devkitpro/libtonc/lib/libtonc.a(sys8.o)
+                0x00000296       0x2a /opt/devkitpro/libtonc/lib/libtonc.a(tonc_surface.o)
  .ARM.attributes
-                0x000002c0       0x2a /opt/devkitpro/libtonc/lib/libtonc.a(tonc_surface.o)
+                0x000002c0       0x2a /opt/devkitpro/libtonc/lib/libtonc.a(se_drawg.o)
  .ARM.attributes
-                0x000002ea       0x2a /opt/devkitpro/libtonc/lib/libtonc.a(se_drawg.o)
+                0x000002ea       0x1a /opt/devkitpro/libtonc/lib/libtonc.a(tonc_memcpy.o)
  .ARM.attributes
-                0x00000314       0x1a /opt/devkitpro/libtonc/lib/libtonc.a(tonc_memcpy.o)
+                0x00000304       0x2a /opt/devkitpro/libtonc/lib/libtonc.a(tonc_sbmp16.o)
  .ARM.attributes
-                0x0000032e       0x2a /opt/devkitpro/libtonc/lib/libtonc.a(tonc_sbmp16.o)
+                0x0000032e       0x1c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_divsi3.o)
  .ARM.attributes
-                0x00000358       0x1c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_divsi3.o)
+                0x0000034a       0x1c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_dvmd_tls.o)
  .ARM.attributes
-                0x00000374       0x1c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_dvmd_tls.o)
+                0x00000366       0x1c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_sync_none.o)
  .ARM.attributes
-                0x00000390       0x1c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_sync_none.o)
+                0x00000382       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-memmove.o)
  .ARM.attributes
-                0x000003ac       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-memmove.o)
+                0x000003ac       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-init.o)
  .ARM.attributes
-                0x000003d6       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-init.o)
+                0x000003d6       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-siscanf.o)
  .ARM.attributes
-                0x00000400       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-siscanf.o)
+                0x00000400       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtol.o)
  .ARM.attributes
-                0x0000042a       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtol.o)
+                0x0000042a       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-ctype_.o)
  .ARM.attributes
-                0x00000454       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-ctype_.o)
+                0x00000454       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-memset.o)
  .ARM.attributes
-                0x0000047e       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-memset.o)
+                0x0000047e       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-setvbuf.o)
  .ARM.attributes
-                0x000004a8       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-setvbuf.o)
+                0x000004a8       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strncpy.o)
  .ARM.attributes
-                0x000004d2       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strncpy.o)
+                0x000004d2       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-iprintf.o)
  .ARM.attributes
-                0x000004fc       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-iprintf.o)
+                0x000004fc       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-stdio.o)
  .ARM.attributes
-                0x00000526       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-stdio.o)
+                0x00000526       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-vfiprintf.o)
  .ARM.attributes
-                0x00000550       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-vfiprintf.o)
+                0x00000550       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strlen.o)
  .ARM.attributes
-                0x0000057a       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strlen.o)
+                0x0000057a       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-svfiscanf.o)
  .ARM.attributes
-                0x000005a4       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-svfiscanf.o)
+                0x000005a4       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-findfp.o)
  .ARM.attributes
-                0x000005ce       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-findfp.o)
+                0x000005ce       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtoul.o)
  .ARM.attributes
-                0x000005f8       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtoul.o)
+                0x000005f8       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-fwalk.o)
  .ARM.attributes
-                0x00000622       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-fwalk.o)
+                0x00000622       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-errno.o)
  .ARM.attributes
-                0x0000064c       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-errno.o)
+                0x0000064c       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-sprint_r.o)
  .ARM.attributes
-                0x00000676       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-sprint_r.o)
+                0x00000676       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-iswspace.o)
  .ARM.attributes
-                0x000006a0       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-iswspace.o)
+                0x000006a0       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-localeconv.o)
  .ARM.attributes
-                0x000006ca       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-localeconv.o)
+                0x000006ca       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-realloc.o)
  .ARM.attributes
-                0x000006f4       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-realloc.o)
+                0x000006f4       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mallocr.o)
  .ARM.attributes
-                0x0000071e       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mallocr.o)
+                0x0000071e       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-memchr-stub.o)
  .ARM.attributes
-                0x00000748       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-memchr-stub.o)
+                0x00000748       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-wcrtomb.o)
  .ARM.attributes
-                0x00000772       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-wcrtomb.o)
+                0x00000772       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-freer.o)
  .ARM.attributes
-                0x0000079c       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-freer.o)
+                0x0000079c       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-malloc.o)
  .ARM.attributes
-                0x000007c6       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-malloc.o)
+                0x000007c6       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-sccl.o)
  .ARM.attributes
-                0x000007f0       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-sccl.o)
+                0x000007f0       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-fflush.o)
  .ARM.attributes
-                0x0000081a       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-fflush.o)
+                0x0000081a       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-makebuf.o)
  .ARM.attributes
-                0x00000844       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-makebuf.o)
+                0x00000844       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-reallocr.o)
  .ARM.attributes
-                0x0000086e       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-reallocr.o)
+                0x0000086e       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-impure.o)
  .ARM.attributes
-                0x00000898       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-impure.o)
+                0x00000898       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mlock.o)
  .ARM.attributes
-                0x000008c2       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mlock.o)
+                0x000008c2       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtoull.o)
  .ARM.attributes
-                0x000008ec       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtoull.o)
+                0x000008ec       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-memcpy-stub.o)
  .ARM.attributes
-                0x00000916       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-memcpy-stub.o)
+                0x00000916       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-wcsrtombs.o)
  .ARM.attributes
-                0x00000940       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-wcsrtombs.o)
+                0x00000940       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-svfiprintf.o)
  .ARM.attributes
-                0x0000096a       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-svfiprintf.o)
+                0x0000096a       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mbrtowc.o)
  .ARM.attributes
-                0x00000994       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mbrtowc.o)
+                0x00000994       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-wsetup.o)
  .ARM.attributes
-                0x000009be       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-wsetup.o)
+                0x000009be       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-fvwrite.o)
  .ARM.attributes
-                0x000009e8       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-fvwrite.o)
+                0x000009e8       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-iswspace_l.o)
  .ARM.attributes
-                0x00000a12       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-iswspace_l.o)
+                0x00000a12       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-fclose.o)
  .ARM.attributes
-                0x00000a3c       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-fclose.o)
+                0x00000a3c       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtoll.o)
  .ARM.attributes
-                0x00000a66       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strtoll.o)
+                0x00000a66       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-locale.o)
  .ARM.attributes
-                0x00000a90       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-locale.o)
+                0x00000a90       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-ungetc.o)
  .ARM.attributes
-                0x00000aba       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-ungetc.o)
+                0x00000aba       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-ssprint_r.o)
  .ARM.attributes
-                0x00000ae4       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-ssprint_r.o)
+                0x00000ae4       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-malignr.o)
  .ARM.attributes
-                0x00000b0e       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-malignr.o)
+                0x00000b0e       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strcat.o)
  .ARM.attributes
-                0x00000b38       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strcat.o)
+                0x00000b38       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-wcsnrtombs.o)
  .ARM.attributes
-                0x00000b62       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-wcsnrtombs.o)
+                0x00000b62       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mbtowc_r.o)
  .ARM.attributes
-                0x00000b8c       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-mbtowc_r.o)
+                0x00000b8c       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strlcpy.o)
  .ARM.attributes
-                0x00000bb6       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strlcpy.o)
+                0x00000bb6       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strcasecmp.o)
  .ARM.attributes
-                0x00000be0       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strcasecmp.o)
+                0x00000be0       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strcpy.o)
  .ARM.attributes
-                0x00000c0a       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strcpy.o)
+                0x00000c0a       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-categories.o)
  .ARM.attributes
-                0x00000c34       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-categories.o)
+                0x00000c34       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-getenv_r.o)
  .ARM.attributes
-                0x00000c5e       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-getenv_r.o)
+                0x00000c5e       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-ssputs_r.o)
  .ARM.attributes
-                0x00000c88       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-ssputs_r.o)
+                0x00000c88       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strncasecmp.o)
  .ARM.attributes
-                0x00000cb2       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strncasecmp.o)
+                0x00000cb2       0x1a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strcmp.o)
  .ARM.attributes
-                0x00000cdc       0x1a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strcmp.o)
+                0x00000ccc       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-wctomb_r.o)
  .ARM.attributes
-                0x00000cf6       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-wctomb_r.o)
+                0x00000cf6       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strncmp.o)
  .ARM.attributes
-                0x00000d20       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strncmp.o)
+                0x00000d20       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strchr.o)
  .ARM.attributes
-                0x00000d4a       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-strchr.o)
+                0x00000d4a       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-envlock.o)
  .ARM.attributes
-                0x00000d74       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-envlock.o)
+                0x00000d74       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-environ.o)
  .ARM.attributes
-                0x00000d9e       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libg.a(libc_a-environ.o)
+                0x00000d9e       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-fstat.o)
  .ARM.attributes
-                0x00000dc8       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-fstat.o)
+                0x00000dc8       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-getreent.o)
  .ARM.attributes
-                0x00000df2       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-getreent.o)
+                0x00000df2       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-handle_manager.o)
  .ARM.attributes
-                0x00000e1c       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-handle_manager.o)
+                0x00000e1c       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-iosupport.o)
  .ARM.attributes
-                0x00000e46       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-iosupport.o)
+                0x00000e46       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-isatty.o)
  .ARM.attributes
-                0x00000e70       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-isatty.o)
+                0x00000e70       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-lseek.o)
  .ARM.attributes
-                0x00000e9a       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-lseek.o)
+                0x00000e9a       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-malloc_vars.o)
  .ARM.attributes
-                0x00000ec4       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-malloc_vars.o)
+                0x00000ec4       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-read.o)
  .ARM.attributes
-                0x00000eee       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-read.o)
+                0x00000eee       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-sbrk.o)
  .ARM.attributes
-                0x00000f18       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-sbrk.o)
+                0x00000f18       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-syscall_support.o)
  .ARM.attributes
-                0x00000f42       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-syscall_support.o)
+                0x00000f42       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-write.o)
  .ARM.attributes
-                0x00000f6c       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-write.o)
+                0x00000f6c       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-clocks.o)
  .ARM.attributes
-                0x00000f96       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/libsysbase.a(libsysbase_libsysbase_a-clocks.o)
+                0x00000f96       0x1c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uqi.o)
  .ARM.attributes
-                0x00000fc0       0x1c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uqi.o)
+                0x00000fb2       0x1c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uhi.o)
  .ARM.attributes
-                0x00000fdc       0x1c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_thumb1_case_uhi.o)
+                0x00000fce       0x1c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivsi3.o)
  .ARM.attributes
-                0x00000ff8       0x1c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivsi3.o)
+                0x00000fea       0x1c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_aeabi_uldivmod.o)
  .ARM.attributes
-                0x00001014       0x1c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_aeabi_uldivmod.o)
+                0x00001006       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_muldi3.o)
  .ARM.attributes
-                0x00001030       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_muldi3.o)
+                0x00001030       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivmoddi4.o)
  .ARM.attributes
-                0x0000105a       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivmoddi4.o)
+                0x0000105a       0x1c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzdi2.o)
  .ARM.attributes
-                0x00001084       0x1c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzdi2.o)
+                0x00001076       0x1c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzsi2.o)
  .ARM.attributes
-                0x000010a0       0x1c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_clzsi2.o)
+                0x00001092       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crtend.o
  .ARM.attributes
-                0x000010bc       0x2a /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crtend.o
- .ARM.attributes
-                0x000010e6       0x1c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crtn.o
+                0x000010bc       0x1c /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crtn.o
 
 /DISCARD/
  *(.note.GNU-stack)
 LOAD /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/../../../../arm-none-eabi/lib/thumb/gba_crt0.o
 LOAD /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crti.o
 LOAD /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/crtbegin.o
-LOAD Data.o
-LOAD Irq.o
-LOAD Keys.o
+LOAD Irq_tonc.o
 LOAD Main.o
-LOAD Misc.o
-LOAD Sound.o
+LOAD Misc_tonc.o
+LOAD Sound_tonc.o
 LOAD SndData.o
 LOAD /opt/devkitpro/libgba/lib/libmm.a
 LOAD /opt/devkitpro/libtonc/lib/libtonc.a
@@ -1958,26 +1950,28 @@ OUTPUT(/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-ton
 LOAD linker stubs
 
 .debug_loclists
-                0x00000000      0x564
+                0x00000000      0x62a
  .debug_loclists
-                0x00000000       0x3a Main.o
+                0x00000000       0x48 Main.o
  .debug_loclists
-                0x0000003a       0xee Sound.o
+                0x00000048       0xe0 Misc_tonc.o
  .debug_loclists
-                0x00000128      0x193 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_muldi3.o)
+                0x00000128       0xc6 Sound_tonc.o
  .debug_loclists
-                0x000002bb      0x2a9 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivmoddi4.o)
+                0x000001ee      0x193 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_muldi3.o)
+ .debug_loclists
+                0x00000381      0x2a9 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivmoddi4.o)
 
 .debug_rnglists
-                0x00000000       0x8e
+                0x00000000       0x83
  .debug_rnglists
                 0x00000000       0x14 Main.o
  .debug_rnglists
-                0x00000014       0x38 Sound.o
+                0x00000014       0x2d Sound_tonc.o
  .debug_rnglists
-                0x0000004c       0x2e /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_muldi3.o)
+                0x00000041       0x2e /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_muldi3.o)
  .debug_rnglists
-                0x0000007a       0x14 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivmoddi4.o)
+                0x0000006f       0x14 /opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.2.0/thumb/libgcc.a(_udivmoddi4.o)
 
 .debug_line_str
                 0x00000000       0xd5

@@ -1,5 +1,5 @@
-#include "Misc.h"
-#include "Sound.h"
+#include "Misc_tonc.h"
+#include "Sound_tonc.h"
 
 // structure to store all the frequency settings we allow
 typedef struct _FREQ_TABLE {
@@ -26,22 +26,24 @@ SOUND_VARS sndVars;
 // This is the actual double buffer memory. The size is taken from
 // the highest entry in the frequency table above.
 // s8 sndMixBuffer[736 * 2] IN_EWRAM;
-// s8 EWRAM_CODE sndMixBuffer[736 * 2];
-s8 sndMixBuffer[736 * 2];
+s8 EWRAM_CODE sndMixBuffer[736 * 2];
+// s8 sndMixBuffer[736 * 2];
 
 // Call this once at startup
 void SndInit(SND_FREQ freq) {
   s32 i;
 
   // enable sound
-  REG_SOUNDCNT_H = SDS_AL | SDS_AR | SDS_ARESET | SDS_A100;
-
-  REG_SOUNDCNT_X = SSTAT_ENABLE;
+  // REG_SOUNDCNT_H = SDS_AL | SDS_AR | SDS_ARESET | SDS_A100;
+  REG_SOUNDCNT_H = 0x0B04;
+  // REG_SOUNDCNT_X = SSTAT_ENABLE;
+  REG_SOUNDCNT_X = 0x80;
 
   // clear the whole buffer area
-  i = 0;
-  Dma3(sndMixBuffer, &i, 736 * 2 / 4, (DMA_SRC_FIXED|DMA_32|DMA_ENABLE));
-
+  // i = 0;
+  // Dma3(sndMixBuffer, &i, 736 * 2 / 4, 0x8500);
+  s8 clear_buff[736 * 2] = {0};
+  Dma3(sndMixBuffer, clear_buff, (736 * 2) / 4, 0x8500);
   // initialize main sound variables
   sndVars.mixBufferSize = freqTable[freq].bufSize;
   sndVars.mixBufferBase = sndMixBuffer;
@@ -64,8 +66,10 @@ void SndInit(SND_FREQ freq) {
 
   // set up the DMA settings, but let the VBlank interrupt
   // actually start it up, so the timing is right
-  REG_DMA[1].cnt = 0; // shut off any previous transfer
-  REG_DMA[1].dst = (u32*)&REG_FIFO_A;
+  // REG_DMA[1].cnt = (u32)0; // shut off any previous transfer
+  REG_DMA1CNT = 0x00000000;
+  // REG_DMA[1].dst = (u32*)&REG_FIFO_A;
+  REG_DMA1DAD = (u32)&REG_FIFO_A;
 
 } // SndInit
 
@@ -78,11 +82,14 @@ void SndMix() {
   // you'll need to make this bigger.
   // To be safe, it would be best to set it to the buffer
   // size of the highest frequency we allow in freqTable
-  s16 tempBuffer[304];
+  s16 tempBuffer[304]= {0};
 
   // zero the buffer
-  i = 0;
-  Dma3(tempBuffer, &i, sndVars.mixBufferSize * sizeof(s16) / 4, (DMA_SRC_FIXED|DMA_32|DMA_ENABLE));
+  // i = 0;
+  // Dma3(tempBuffer, &i, sndVars.mixBufferSize * sizeof(s16) / 4, 0x8500);
+  // s16 clear_tempBuffer[304]={0};
+  // Dma3(tempBuffer, clear_tempBuffer, (sndVars.mixBufferSize * 2 / 4), 0x8500);
+
 
   for (curChn = 0; curChn < SND_MAX_CHANNELS; curChn++) {
     SOUND_CHANNEL *chnPtr = &sndChannel[curChn];

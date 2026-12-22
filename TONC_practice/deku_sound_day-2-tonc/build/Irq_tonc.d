@@ -1,6 +1,6 @@
-Sound.o: \
- /home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/source/Sound.c \
- /home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/include/Misc.h \
+Irq_tonc.o: \
+ /home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/source/Irq_tonc.c \
+ /home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/include/Irq_tonc.h \
  /opt/devkitpro/libtonc/include/tonc.h \
  /opt/devkitpro/libtonc/include/tonc_types.h \
  /opt/devkitpro/libtonc/include/tonc_memmap.h \
@@ -16,8 +16,8 @@ Sound.o: \
  /opt/devkitpro/libtonc/include/tonc_video.h \
  /opt/devkitpro/libtonc/include/tonc_nocash.h \
  /opt/devkitpro/libtonc/include/tonc_text.h \
- /home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/include/Sound.h
-/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/include/Misc.h:
+ /home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/include/Sound_tonc.h
+/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/include/Irq_tonc.h:
 /opt/devkitpro/libtonc/include/tonc.h:
 /opt/devkitpro/libtonc/include/tonc_types.h:
 /opt/devkitpro/libtonc/include/tonc_memmap.h:
@@ -33,4 +33,4 @@ Sound.o: \
 /opt/devkitpro/libtonc/include/tonc_video.h:
 /opt/devkitpro/libtonc/include/tonc_nocash.h:
 /opt/devkitpro/libtonc/include/tonc_text.h:
-/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/include/Sound.h:
+/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/deku_sound_day-2-tonc/include/Sound_tonc.h:

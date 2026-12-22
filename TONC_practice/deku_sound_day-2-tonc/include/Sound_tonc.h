@@ -1,5 +1,6 @@
 #ifndef SOUND_H
 #define SOUND_H
+
 #include <tonc.h>
 
 #define SND_MAX_CHANNELS 4
