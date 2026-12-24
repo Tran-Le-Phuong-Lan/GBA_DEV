@@ -49,6 +49,8 @@ int main() {
   tte_printf("#{P:0,16}");        
   tte_printf("B: stop all sounds");
 
+  static int frame_cnt = 0;
+
   while (1) {
     // VSync();
     VBlankIntrWait();
@@ -127,56 +129,61 @@ int main() {
       }
     }
 
-    // Print out some info on the screen
-    tte_printf("#{P:0,32}");
-    tte_printf("C0.data:");
-    tte_printf("#{P:64,32}");
-    tte_printf(htoa((s32)sndChannel[0].data));
-    tte_printf("#{P:0,40}");
-    tte_printf("C0.pos:");
-    tte_printf("#{P:64,40}");
-    tte_printf(htoa((s32)sndChannel[0].pos));
-    tte_printf("#{P:0,48}");
-    tte_printf("C0.inc:");
-    tte_printf("#{P:64,48}");
-    tte_printf(htoa((s32)sndChannel[0].inc));
-    tte_printf("#{P:0,58}");
-    tte_printf("C0.vol:");
-    tte_printf("#{P:64,56}");
-    tte_printf(htoa((s32)sndChannel[0].vol));
-    tte_printf("#{P:0,64}");
-    tte_printf("C0.len:");
-    tte_printf("#{P:64,64}");
-    tte_printf(htoa((s32)sndChannel[0].length));
-    tte_printf("#{P:0,72}");
-    tte_printf("C0.len:");
-    tte_printf("#{P:64,72}");
-    tte_printf(htoa((s32)sndChannel[0].loopLength));
+    frame_cnt = frame_cnt +1;
+    
+    if (frame_cnt == 30)
+    {
+      // Print out some info on the screen
+      tte_printf("#{P:0,32}");
+      tte_printf("C0.data:");
+      tte_printf("#{P:64,32}");
+      tte_printf(htoa((s32)sndChannel[0].data));
+      tte_printf("#{P:0,40}");
+      tte_printf("C0.pos:");
+      tte_printf("#{P:64,40}");
+      tte_printf(htoa((s32)sndChannel[0].pos));
+      tte_printf("#{P:0,48}");
+      tte_printf("C0.inc:");
+      tte_printf("#{P:64,48}");
+      tte_printf(htoa((s32)sndChannel[0].inc));
+      tte_printf("#{P:0,58}");
+      tte_printf("C0.vol:");
+      tte_printf("#{P:64,56}");
+      tte_printf(htoa((s32)sndChannel[0].vol));
+      tte_printf("#{P:0,64}");
+      tte_printf("C0.len:");
+      tte_printf("#{P:64,64}");
+      tte_printf(htoa((s32)sndChannel[0].length));
+      tte_printf("#{P:0,72}");
+      tte_printf("C0.len:");
+      tte_printf("#{P:64,72}");
+      tte_printf(htoa((s32)sndChannel[0].loopLength));
 
-    tte_printf("#{P:0,88}");
-    tte_printf("C1.data:");
-    tte_printf("#{P:64,88}");
-    tte_printf(htoa((s32)sndChannel[1].data));
-    tte_printf("#{P:0,96}");
-    tte_printf("C1.data:");
-    tte_printf("#{P:64,96}");
-    tte_printf(htoa((s32)sndChannel[1].pos));
-    tte_printf("#{P:0,104}");
-    tte_printf("C1.inc:");
-    tte_printf("#{P:64,104}");
-    tte_printf(htoa((s32)sndChannel[1].inc));
-    tte_printf("#{P:0,112}");
-    tte_printf("C1.inc:");
-    tte_printf("#{P:64,112}");
-    tte_printf(htoa((s32)sndChannel[1].vol));
-    tte_printf("#{P:0,120}");
-    tte_printf("C1.inc:");
-    tte_printf("#{P:64,120}");
-    tte_printf(htoa((s32)sndChannel[1].length));
-    tte_printf("#{P:0,128}");
-    tte_printf("C1.loop:");
-    tte_printf("#{P:64,128}");
-    tte_printf(htoa((s32)sndChannel[1].loopLength));
+      tte_printf("#{P:0,88}");
+      tte_printf("C1.data:");
+      tte_printf("#{P:64,88}");
+      tte_printf(htoa((s32)sndChannel[1].data));
+      tte_printf("#{P:0,96}");
+      tte_printf("C1.data:");
+      tte_printf("#{P:64,96}");
+      tte_printf(htoa((s32)sndChannel[1].pos));
+      tte_printf("#{P:0,104}");
+      tte_printf("C1.inc:");
+      tte_printf("#{P:64,104}");
+      tte_printf(htoa((s32)sndChannel[1].inc));
+      tte_printf("#{P:0,112}");
+      tte_printf("C1.inc:");
+      tte_printf("#{P:64,112}");
+      tte_printf(htoa((s32)sndChannel[1].vol));
+      tte_printf("#{P:0,120}");
+      tte_printf("C1.inc:");
+      tte_printf("#{P:64,120}");
+      tte_printf(htoa((s32)sndChannel[1].length));
+      tte_printf("#{P:0,128}");
+      tte_printf("C1.loop:");
+      tte_printf("#{P:64,128}");
+      tte_printf(htoa((s32)sndChannel[1].loopLength));
+    }
 
     // Fill the next sound buffer. This can be done anywhere you like.
     // It takes a while if you have many channels running,
