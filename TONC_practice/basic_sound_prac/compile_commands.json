@@ -1,0 +1,27 @@
+[
+  {
+    "arguments": [
+      "/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc",
+      "-g",
+      "-Wall",
+      "-O3",
+      "-mcpu=arm7tdmi",
+      "-mtune=arm7tdmi",
+      "-fomit-frame-pointer",
+      "-ffast-math",
+      "-mthumb",
+      "-mthumb-interwork",
+      "-iquote",
+      "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/basic_sound_prac/include",
+      "-I/opt/devkitpro/libgba/include",
+      "-I/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/basic_sound_prac/build",
+      "-c",
+      "-o",
+      "MaxModExample.o",
+      "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/basic_sound_prac/source/MaxModExample.c"
+    ],
+    "directory": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/basic_sound_prac/build",
+    "file": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/basic_sound_prac/source/MaxModExample.c",
+    "output": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/basic_sound_prac/build/MaxModExample.o"
+  }
+]

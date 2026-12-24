@@ -1,0 +1,10 @@
+#define MOD_PIANO    0
+#define SFX_BACK    1
+#define SFX_BUILD    2
+#define SFX_CURSOR    3
+#define SFX_ERROR    4
+#define SFX_MEEBLE    5
+#define SFX_POINTS    6
+#define MSL_NSONGS    1
+#define MSL_NSAMPS    7
+#define MSL_BANKSIZE    8
