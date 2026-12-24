@@ -40,7 +40,7 @@ int main() {
     mmInitDefault( (mm_addr)soundbank_bin, 8 );
 
 	// Start playing module
-	mmStart( MOD_PIANO, MM_PLAY_LOOP );
+	// mmStart( MOD_PIANO, MM_PLAY_LOOP );
 
 	mm_sound_effect sfx_cur = {
 		{ SFX_CURSOR } ,			// id

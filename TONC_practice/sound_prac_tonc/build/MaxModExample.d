@@ -18,7 +18,8 @@ MaxModExample.o: \
  /opt/devkitpro/libgba/include/maxmod.h \
  /opt/devkitpro/libgba/include/mm_types.h \
  /home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/sound_prac_tonc/music_data/soundbank.h \
- /home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/sound_prac_tonc/build/soundbank_bin.h
+ /home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/sound_prac_tonc/build/soundbank_bin.h \
+ /opt/devkitpro/libtonc/include/tonc_input.h
 /opt/devkitpro/libtonc/include/tonc.h:
 /opt/devkitpro/libtonc/include/tonc_types.h:
 /opt/devkitpro/libtonc/include/tonc_memmap.h:
@@ -38,3 +39,4 @@ MaxModExample.o: \
 /opt/devkitpro/libgba/include/mm_types.h:
 /home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/sound_prac_tonc/music_data/soundbank.h:
 /home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/sound_prac_tonc/build/soundbank_bin.h:
+/opt/devkitpro/libtonc/include/tonc_input.h:

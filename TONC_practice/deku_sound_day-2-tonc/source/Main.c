@@ -4,32 +4,28 @@
 #include <tonc.h>
 
 IWRAM_CODE void isr_master();
-
-const fnptr master_isrs[1]=
-{
-	(fnptr)isr_master
-};
-
-// ===========
-// BG 0 - TEXT 
-// ===========
-#define CBB_0_TEXT 0  // tiles for text	
-#define SBB_0_TEXT 31 // map for text
-
-// input vars, to detect wether a button was
-// pressed just now, or being held down since last frame
-// u16 keyNew, keyOld;
+typedef enum GAME_STATE {
+	START,
+	END
+} GAME_STATE;
 
 int main() {
   s32 i;
 
+  GAME_STATE game_state = START;
   // // sound will actually start playing here (although the buffer
   // // is empty at this point, so you won't hear anything)
   // REG_IME = 1;
   // Init interrupts and VBlank irq.
-  irq_init(master_isrs[0]);
+  irq_init(isr_master);
 	irq_add(II_VBLANK, SndVSync);
-  // irq_add(II_VBLANK, NULL);
+    // Fill the next sound buffer. This can be done anywhere you like.
+    // It takes a while if you have many channels running,
+    // so it's best to do it after you're done with everything else.
+    // If you think you could get missed frames, you might want to
+    // do this in your VBlank function, just so you know for sure
+    // it will happen every frame.
+  // irq_add(II_TIMER2, SndMix);
 
   SndInit(SND_FREQ_18157);
 
@@ -49,16 +45,22 @@ int main() {
   tte_printf("#{P:0,16}");        
   tte_printf("B: stop all sounds");
 
-  static int frame_cnt = 0;
+
+  // setup the timer 2 for mmFrame
+	// ~ 17ms (using the python file `TONC_practice/calculation.ipynb` to calculate)
+	// REG_TM2D= 65257;
 
   while (1) {
     // VSync();
     VBlankIntrWait();
     // update input vars
     key_poll();
-    // keyOld = keyNew;
-    // keyNew = REG_P1;
 
+    // if (game_state == START)
+		// {
+		// 	REG_TM2CNT= TM_FREQ_1024|TM_IRQ|TM_ENABLE ;
+		// 	game_state = END;
+		// }
 
     // if (KEYPRESS(KEY_L)) 
     if (key_hit(KEY_L)) 
@@ -129,69 +131,57 @@ int main() {
       }
     }
 
-    frame_cnt = frame_cnt +1;
-    
-    if (frame_cnt == 30)
-    {
-      // Print out some info on the screen
-      tte_printf("#{P:0,32}");
-      tte_printf("C0.data:");
-      tte_printf("#{P:64,32}");
-      tte_printf(htoa((s32)sndChannel[0].data));
-      tte_printf("#{P:0,40}");
-      tte_printf("C0.pos:");
-      tte_printf("#{P:64,40}");
-      tte_printf(htoa((s32)sndChannel[0].pos));
-      tte_printf("#{P:0,48}");
-      tte_printf("C0.inc:");
-      tte_printf("#{P:64,48}");
-      tte_printf(htoa((s32)sndChannel[0].inc));
-      tte_printf("#{P:0,58}");
-      tte_printf("C0.vol:");
-      tte_printf("#{P:64,56}");
-      tte_printf(htoa((s32)sndChannel[0].vol));
-      tte_printf("#{P:0,64}");
-      tte_printf("C0.len:");
-      tte_printf("#{P:64,64}");
-      tte_printf(htoa((s32)sndChannel[0].length));
-      tte_printf("#{P:0,72}");
-      tte_printf("C0.len:");
-      tte_printf("#{P:64,72}");
-      tte_printf(htoa((s32)sndChannel[0].loopLength));
+    // Print out some info on the screen
+    tte_printf("#{P:0,32}");
+    tte_printf("C0.data:");
+    tte_printf("#{P:64,32}");
+    tte_printf(htoa((s32)sndChannel[0].data));
+    tte_printf("#{P:0,40}");
+    tte_printf("C0.pos:");
+    tte_printf("#{P:64,40}");
+    tte_printf(htoa((s32)sndChannel[0].pos));
+    tte_printf("#{P:0,48}");
+    tte_printf("C0.inc:");
+    tte_printf("#{P:64,48}");
+    tte_printf(htoa((s32)sndChannel[0].inc));
+    tte_printf("#{P:0,58}");
+    tte_printf("C0.vol:");
+    tte_printf("#{P:64,56}");
+    tte_printf(htoa((s32)sndChannel[0].vol));
+    tte_printf("#{P:0,64}");
+    tte_printf("C0.len:");
+    tte_printf("#{P:64,64}");
+    tte_printf(htoa((s32)sndChannel[0].length));
+    tte_printf("#{P:0,72}");
+    tte_printf("C0.len:");
+    tte_printf("#{P:64,72}");
+    tte_printf(htoa((s32)sndChannel[0].loopLength));
 
-      tte_printf("#{P:0,88}");
-      tte_printf("C1.data:");
-      tte_printf("#{P:64,88}");
-      tte_printf(htoa((s32)sndChannel[1].data));
-      tte_printf("#{P:0,96}");
-      tte_printf("C1.data:");
-      tte_printf("#{P:64,96}");
-      tte_printf(htoa((s32)sndChannel[1].pos));
-      tte_printf("#{P:0,104}");
-      tte_printf("C1.inc:");
-      tte_printf("#{P:64,104}");
-      tte_printf(htoa((s32)sndChannel[1].inc));
-      tte_printf("#{P:0,112}");
-      tte_printf("C1.inc:");
-      tte_printf("#{P:64,112}");
-      tte_printf(htoa((s32)sndChannel[1].vol));
-      tte_printf("#{P:0,120}");
-      tte_printf("C1.inc:");
-      tte_printf("#{P:64,120}");
-      tte_printf(htoa((s32)sndChannel[1].length));
-      tte_printf("#{P:0,128}");
-      tte_printf("C1.loop:");
-      tte_printf("#{P:64,128}");
-      tte_printf(htoa((s32)sndChannel[1].loopLength));
-    }
+    tte_printf("#{P:0,88}");
+    tte_printf("C1.data:");
+    tte_printf("#{P:64,88}");
+    tte_printf(htoa((s32)sndChannel[1].data));
+    tte_printf("#{P:0,96}");
+    tte_printf("C1.data:");
+    tte_printf("#{P:64,96}");
+    tte_printf(htoa((s32)sndChannel[1].pos));
+    tte_printf("#{P:0,104}");
+    tte_printf("C1.inc:");
+    tte_printf("#{P:64,104}");
+    tte_printf(htoa((s32)sndChannel[1].inc));
+    tte_printf("#{P:0,112}");
+    tte_printf("C1.inc:");
+    tte_printf("#{P:64,112}");
+    tte_printf(htoa((s32)sndChannel[1].vol));
+    tte_printf("#{P:0,120}");
+    tte_printf("C1.inc:");
+    tte_printf("#{P:64,120}");
+    tte_printf(htoa((s32)sndChannel[1].length));
+    tte_printf("#{P:0,128}");
+    tte_printf("C1.loop:");
+    tte_printf("#{P:64,128}");
+    tte_printf(htoa((s32)sndChannel[1].loopLength));
 
-    // Fill the next sound buffer. This can be done anywhere you like.
-    // It takes a while if you have many channels running,
-    // so it's best to do it after you're done with everything else.
-    // If you think you could get missed frames, you might want to
-    // do this in your VBlank function, just so you know for sure
-    // it will happen every frame.
-    SndMix();
   }
 
   return 0;

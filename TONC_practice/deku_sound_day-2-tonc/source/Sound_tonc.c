@@ -26,7 +26,7 @@ SOUND_VARS sndVars;
 // This is the actual double buffer memory. The size is taken from
 // the highest entry in the frequency table above.
 // s8 sndMixBuffer[736 * 2] IN_EWRAM;
-s8 EWRAM_CODE sndMixBuffer[736 * 2];
+s8 sndMixBuffer[736 * 2]= {0};
 // s8 sndMixBuffer[736 * 2];
 
 // Call this once at startup
@@ -42,8 +42,8 @@ void SndInit(SND_FREQ freq) {
   // clear the whole buffer area
   // i = 0;
   // Dma3(sndMixBuffer, &i, 736 * 2 / 4, 0x8500);
-  s8 clear_buff[736 * 2] = {0};
-  Dma3(sndMixBuffer, clear_buff, (736 * 2) / 4, 0x8500);
+  // s8 clear_buff[736 * 2] = {0};
+  // Dma3(sndMixBuffer, clear_buff, (736 * 2) / 4, 0x8400);
   // initialize main sound variables
   sndVars.mixBufferSize = freqTable[freq].bufSize;
   sndVars.mixBufferBase = sndMixBuffer;
@@ -61,7 +61,8 @@ void SndInit(SND_FREQ freq) {
   }
 
   // start up the timer we will be using
-  REG_TM0D = freqTable[freq].timer;
+  // REG_TM0D = freqTable[freq].timer;
+  REG_TM0D = 64612;
   REG_TM0CNT = TM_ENABLE;
 
   // set up the DMA settings, but let the VBlank interrupt
@@ -73,59 +74,59 @@ void SndInit(SND_FREQ freq) {
 
 } // SndInit
 
-// Call this every frame to fill the buffer. It can be
-// called anywhere as long as it happens once per frame.
-void SndMix() {
-  s32 i, curChn;
+// // Call this every frame to fill the buffer. It can be
+// // called anywhere as long as it happens once per frame.
+// void SndMix() {
+//   s32 i, curChn;
 
-  // If you want to use a higher frequency than 18157,
-  // you'll need to make this bigger.
-  // To be safe, it would be best to set it to the buffer
-  // size of the highest frequency we allow in freqTable
-  s16 tempBuffer[304]= {0};
+//   // If you want to use a higher frequency than 18157,
+//   // you'll need to make this bigger.
+//   // To be safe, it would be best to set it to the buffer
+//   // size of the highest frequency we allow in freqTable
+//   s16 tempBuffer[304]= {0};
 
-  // zero the buffer
-  // i = 0;
-  // Dma3(tempBuffer, &i, sndVars.mixBufferSize * sizeof(s16) / 4, 0x8500);
-  // s16 clear_tempBuffer[304]={0};
-  // Dma3(tempBuffer, clear_tempBuffer, (sndVars.mixBufferSize * 2 / 4), 0x8500);
+//   // zero the buffer
+//   // i = 0;
+//   // Dma3(tempBuffer, &i, sndVars.mixBufferSize * sizeof(s16) / 4, 0x8500);
+//   // s16 clear_tempBuffer[304]={0};
+//   // Dma3(tempBuffer, clear_tempBuffer, (sndVars.mixBufferSize * 2 / 4), 0x8500);
 
 
-  for (curChn = 0; curChn < SND_MAX_CHANNELS; curChn++) {
-    SOUND_CHANNEL *chnPtr = &sndChannel[curChn];
+//   for (curChn = 0; curChn < SND_MAX_CHANNELS; curChn++) {
+//     SOUND_CHANNEL *chnPtr = &sndChannel[curChn];
 
-    // check special active flag value
-    if (chnPtr->data != 0) {
-      // this channel is active, so mix its data into the intermediate buffer
-      for (i = 0; i < sndVars.mixBufferSize; i++) {
-        // mix a sample into the intermediate buffer
-        tempBuffer[i] += chnPtr->data[chnPtr->pos >> 12] * chnPtr->vol;
-        chnPtr->pos += chnPtr->inc;
+//     // check special active flag value
+//     if (chnPtr->data != 0) {
+//       // this channel is active, so mix its data into the intermediate buffer
+//       for (i = 0; i < sndVars.mixBufferSize; i++) {
+//         // mix a sample into the intermediate buffer
+//         tempBuffer[i] += chnPtr->data[chnPtr->pos >> 12] * chnPtr->vol;
+//         chnPtr->pos += chnPtr->inc;
 
-        // loop the sound if it hits the end
-        if (chnPtr->pos >= chnPtr->length) {
-          // check special loop on/off flag value
-          if (chnPtr->loopLength == 0) {
-            // disable the channel and break from the i loop
-            chnPtr->data = 0;
-            i = sndVars.mixBufferSize;
-          } else {
-            // loop back
-            while (chnPtr->pos >= chnPtr->length) {
-              chnPtr->pos -= chnPtr->loopLength;
-            }
-          }
-        }
-      } // end for i = 0 to bufSize
-    }   // end data != 0
-  }     // end channel loop
+//         // loop the sound if it hits the end
+//         if (chnPtr->pos >= chnPtr->length) {
+//           // check special loop on/off flag value
+//           if (chnPtr->loopLength == 0) {
+//             // disable the channel and break from the i loop
+//             chnPtr->data = 0;
+//             i = sndVars.mixBufferSize;
+//           } else {
+//             // loop back
+//             while (chnPtr->pos >= chnPtr->length) {
+//               chnPtr->pos -= chnPtr->loopLength;
+//             }
+//           }
+//         }
+//       } // end for i = 0 to bufSize
+//     }   // end data != 0
+//   }     // end channel loop
 
-  // now downsample the 16-bit buffer and copy it into the actual playing buffer
-  for (i = 0; i < sndVars.mixBufferSize; i++) {
-    // >>6 to divide off the volume, >>2 to divide by 4 channels
-    // to prevent overflow. Could make a define for this up with
-    // SOUND_MAX_CHANNELS, but I'll hardcode it for now
-    sndVars.curMixBuffer[i] = tempBuffer[i] >> 8;
-  }
+//   // now downsample the 16-bit buffer and copy it into the actual playing buffer
+//   for (i = 0; i < sndVars.mixBufferSize; i++) {
+//     // >>6 to divide off the volume, >>2 to divide by 4 channels
+//     // to prevent overflow. Could make a define for this up with
+//     // SOUND_MAX_CHANNELS, but I'll hardcode it for now
+//     sndVars.curMixBuffer[i] = tempBuffer[i] >> 8;
+//   }
 
-} // SndMix
+// } // SndMix
