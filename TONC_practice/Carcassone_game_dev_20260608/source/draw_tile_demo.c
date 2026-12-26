@@ -17,6 +17,11 @@
 #include "tiles-bg1.h"
 #include "carcas_libs.h"
 
+// TODO
+#include <maxmod.h>
+#include "soundbank.h"
+#include "soundbank_bin.h"
+
 // ===========
 // DEBUG
 // ===========
@@ -821,11 +826,79 @@ void init_array (u8* array, u16 array_sz)
 	return;
 }
 
+// TODO
+// combine mmVBlank and mmFrame
+void sound_funcs ()
+{
+	mmVBlank();
+
+	mmFrame();
+}
+
+IWRAM_CODE void isr_master();
+
 // === 
 // 0. MAIN GAME LOOP
 // ===
 void game_loop()
 {
+	// TODO
+	// ===
+	// MUSIC
+	// ===
+	// initialise maxmod with soundbank and 8 channels
+    mmInitDefault( (mm_addr)soundbank_bin, 8 );
+
+	// Start playing module
+	// mmStart( MOD_CARCASSONNE, MM_PLAY_LOOP );
+	mm_sound_effect sfx_gain_pnts = {
+		{ SFX_POINTS } ,			// id
+		(int)(1.0f * (1<<10)),	// rate
+		0,		// handle
+		255,	// volume
+		0,		// panning
+	};
+
+	mm_sound_effect sfx_invalid_tile = {
+		{ SFX_ERROR } ,			// id
+		(int)(1.0f * (1<<10)),	// rate
+		0,		// handle
+		255,	// volume
+		0,		// panning
+	};
+
+	mm_sound_effect sfx_tile_down = {
+		{ SFX_BUILD } ,			// id
+		(int)(1.0f * (1<<10)),	// rate
+		0,		// handle
+		255,	// volume
+		0,		// panning
+	};
+
+	mm_sound_effect sfx_cur_rot = {
+		{ SFX_BACK } ,			// id
+		(int)(1.0f * (1<<10)),	// rate
+		0,		// handle
+		255,	// volume
+		0,		// panning
+	};
+
+	mm_sound_effect sfx_cur_mv = {
+		{ SFX_CURSOR } ,			// id
+		(int)(1.0f * (1<<10)),	// rate
+		0,		// handle
+		255,	// volume
+		0,		// panning
+	};
+
+	mm_sound_effect sfx_meep_down = {
+		{ SFX_MEEBLE } ,			// id
+		(int)(1.0f * (1<<10)),	// rate
+		0,		// handle
+		255,	// volume
+		255,	// panning
+	};
+
 	// === 
 	// POINT COUNT 
 	// ===
@@ -1061,8 +1134,16 @@ void game_loop()
 					y = obj_y_min;
 				}
 				obj_set_pos(cursor, x, y);
-
 				// BG MUST BE STATIC
+
+				// TODO
+				// sfx
+				if ((key_tri_horz() != 0)
+					|| (key_tri_vert() != 0))
+				{
+					mmEffectEx(&sfx_cur_mv);
+				}
+
 			}
 
 			
@@ -1091,6 +1172,15 @@ void game_loop()
 				bg1_pt.x += (24*key_tri_horz());
 				bg1_pt.y += (24*key_tri_vert());
 				REG_BG_OFS[1]=bg1_pt;
+
+				// TODO
+				// sfx
+				if ((key_tri_horz() != 0)
+					|| (key_tri_vert() != 0))
+				{
+					mmEffectEx(&sfx_cur_mv);
+				}
+				
 
 			}
 
@@ -1633,6 +1723,11 @@ void game_loop()
 						// adj and match conds are valid, then allow put down the tile
 						if (cnd_flg != 0 && cnd_chk == 0x00001111)
 						{
+							// TODO
+							// sfx
+							mmEffectEx(&sfx_tile_down);
+
+							// logic
 							COORD_2D tile_wrap_coord;
 							for (cas_r = 0; cas_r < 3; cas_r++)
 							{
@@ -1924,6 +2019,11 @@ void game_loop()
 
 							}
 						}
+						else {
+							// TODO
+							// sfx
+							mmEffectEx(&sfx_invalid_tile);
+						}
 
 					};
 
@@ -1934,6 +2034,11 @@ void game_loop()
 					// rot_dir = rot_dir + 1*key_tri_shoulder();
 					if (key_hit(KEY_R))
 					{
+						// TODO
+						// sfx
+						mmEffectEx(&sfx_cur_rot);
+
+						// logic
 						if ( rand_cat == rand_cat_max)
 							rand_cat = rand_cat_min;
 						else
@@ -1941,6 +2046,11 @@ void game_loop()
 					}
 					else if (key_hit(KEY_L))
 					{
+						// TODO
+						// sfx
+						mmEffectEx(&sfx_cur_rot);
+
+						// logic
 						if (rand_cat == rand_cat_min)
 							rand_cat = rand_cat_max;
 						else
@@ -3338,8 +3448,9 @@ void game_loop()
 int main()
 {
 	// Init interrupts and VBlank irq.
-	irq_init(NULL);
-	irq_add(II_VBLANK, NULL);
+	// TODO
+	irq_init(isr_master);
+	irq_add(II_VBLANK, sound_funcs);
 
 	// #define DCNT_OBJ			0x1000	//!< Enable objects
 	// DCNT_OBJ = set 12th-bit to 1 =
