@@ -850,7 +850,10 @@ void game_loop()
     mmInitDefault( (mm_addr)soundbank_bin, 8 );
 
 	// Start playing module
-	// mmStart( MOD_CARCASSONNE, MM_PLAY_LOOP );
+	mmSetModuleVolume(256);
+	mmStart( MOD_CARCASSONNE, MM_PLAY_LOOP );
+
+	// SFXs
 	mm_sound_effect sfx_gain_pnts = {
 		{ SFX_POINTS } ,			// id
 		(int)(1.0f * (1<<10)),	// rate
