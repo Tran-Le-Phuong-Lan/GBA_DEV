@@ -8,6 +8,15 @@
 #include "soundbank_bin.h"
 #include "tonc_input.h"
 
+
+// combine mmVBlank and mmFrame
+void sound_funcs ()
+{
+	mmVBlank();
+
+	mmFrame();
+}
+
 IWRAM_CODE void isr_master();
 
 typedef enum GAME_STATE {
@@ -21,8 +30,9 @@ int main() {
 
 	// Init interrupts and VBlank irq.
   	irq_init(isr_master);
-	irq_add(II_VBLANK, mmVBlank);
-	irq_add(II_TIMER2, mmFrame);
+	// irq_add(II_VBLANK, mmVBlank);
+	// irq_add(II_TIMER2, mmFrame);
+	irq_add(II_VBLANK, sound_funcs);
 
 
 	// initialize BG for printing text
@@ -38,10 +48,10 @@ int main() {
     mmInitDefault( (mm_addr)soundbank_bin, 8 );
 
 	// Start playing module
-	mmStart( MOD_FLATOUTLIES, MM_PLAY_LOOP );
+	mmStart( MOD_CARCASSONNE, MM_PLAY_LOOP );
 
 	mm_sound_effect sfx_cur = {
-		{ SFX_AMBULANCE } ,			// id
+		{ SFX_MEEBLE } ,			// id
 		(int)(1.0f * (1<<10)),	// rate
 		0,		// handle
 		255,	// volume
@@ -49,7 +59,7 @@ int main() {
 	};
 
 	mm_sound_effect sfx_meep = {
-		{ SFX_BOOM } ,			// id
+		{ SFX_ERROR } ,			// id
 		(int)(1.0f * (1<<10)),	// rate
 		0,		// handle
 		255,	// volume
@@ -69,7 +79,7 @@ int main() {
 
 	// setup the timer 2 for mmFrame
 	// ~ 17ms (using the python file `TONC_practice/calculation.ipynb` to calculate)
-	REG_TM2D= 65257;
+	// REG_TM2D= 65257;
 
 	do {
 
@@ -77,11 +87,11 @@ int main() {
 		
 		VBlankIntrWait();
 		// mmFrame();
-		if (game_state == START)
-		{
-			REG_TM2CNT= TM_FREQ_1024|TM_IRQ|TM_ENABLE ;
-			game_state = END;
-		}
+		// if (game_state == START)
+		// {
+		// 	REG_TM2CNT= TM_FREQ_1024|TM_IRQ|TM_ENABLE ;
+		// 	game_state = END;
+		// }
 	
 		// scanKeys();
 		key_poll();

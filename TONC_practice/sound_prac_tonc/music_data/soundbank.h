@@ -1,6 +1,10 @@
-#define SFX_AMBULANCE	0
-#define SFX_BOOM	1
-#define MOD_FLATOUTLIES	0
-#define MSL_NSONGS	1
-#define MSL_NSAMPS	32
-#define MSL_BANKSIZE	33
+#define MOD_CARCASSONNE    0
+#define SFX_BACK    8
+#define SFX_BUILD    9
+#define SFX_CURSOR    10
+#define SFX_ERROR    11
+#define SFX_MEEBLE    12
+#define SFX_POINTS    13
+#define MSL_NSONGS    1
+#define MSL_NSAMPS    14
+#define MSL_BANKSIZE    15
