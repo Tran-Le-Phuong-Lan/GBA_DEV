@@ -26,7 +26,7 @@
 // DEBUG
 // ===========
 #ifndef DEBUG
-#define DEBUG 1
+#define DEBUG 0
 #endif
 
 // ===========
@@ -1953,6 +1953,11 @@ void game_loop()
 										// earn points
 										if (not_count)
 										{
+											// TODO
+											// sfx
+											mmEffectEx(&sfx_gain_pnts);
+											
+											// logic
 											u32 total_points = 0;
 											switch(players[0].player_meeples[iter_meeple].owned_feature_type)
 											{
@@ -2285,7 +2290,6 @@ void game_loop()
 				// player data registration
 
 				// === PUTDOWN
-				// REDO !
 				// at the current meeple 
 				// 1. check which feature the meeple wants to claim, create the feature node for the meeple
 				u16 meeple_tile_vram_id = cas_tile_map_id[rand_cat][meeple_y*3 + meeple_x] + CAR_TILE_OFFSET_IN_VRAM;
@@ -2749,6 +2753,11 @@ void game_loop()
 					{
 						if (players[0].remained_meeple == 0)
 						{
+							// TODO
+							// sfx
+							mmEffectEx(&sfx_invalid_tile);
+							
+							// logic
 							// no more meeple to count points for this finished feature
 							// load the cas graphics into the buffer of the cursor: the shaded
 							for (cas_r = 0; cas_r < 3; cas_r++)
@@ -2780,6 +2789,11 @@ void game_loop()
 						}
 						else
 						{
+							// TODO
+							// sfx
+							mmEffectEx(&sfx_gain_pnts);
+							
+							// logic
 							// the player has points, 
 							// but no need register the meeple,
 							// or change the player meeple status
@@ -2845,6 +2859,11 @@ void game_loop()
 						if (meeple_iter<7)
 							// there is empty meeple to register this feature
 						{
+							// TODO
+							// sfx
+							mmEffectEx(&sfx_meep_down);
+
+							// logic
 							players[0].player_meeples[meeple_iter].owned_feature_type = meeple_feature_type;
 							players[0].player_meeples[meeple_iter].owned_feature_root.root = meeple_owned_feature.root;	
 							players[0].player_meeples[meeple_iter].pos.y = 	meeple_y;
@@ -2870,6 +2889,11 @@ void game_loop()
 						}
 						else
 						{
+							// TODO
+							// sfx
+							mmEffectEx(&sfx_invalid_tile);
+							
+							// logic
 							// load the cas graphics into the buffer of the cursor: the shaded
 							for (cas_r = 0; cas_r < 3; cas_r++)
 							{
@@ -2903,6 +2927,11 @@ void game_loop()
 				}
 				else
 				{
+					// TODO
+					// sfx
+					mmEffectEx(&sfx_invalid_tile);
+					
+					// logic
 					// debug_num_fds = 13;
 					// load the cas graphics into the buffer of the cursor: the shaded
 					for (cas_r = 0; cas_r < 3; cas_r++)
