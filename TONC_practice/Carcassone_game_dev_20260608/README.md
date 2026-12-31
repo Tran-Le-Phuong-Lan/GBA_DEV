@@ -513,6 +513,22 @@ void win_textbox(int bgnr, int left, int top, int right, int bottom, int bldy)
             
             - then, get back to `MEEPLE_EXPLORE`
 
+# Title screen
+
+- using bitmap to have the opening screen.
+
+- **IMPORTANT**
+
+    - when there is the transition from a setup of `REG_DISPCNT` to another different `REG_DISPCNT` setup, if the vram is not probaly reset; the residual will be clearly seen on the next graphic appears (e.g distorted graphic on background grpahics, wrong colors, etc).
+
+    - Especially transit from bitmap (in title screen) to regular/affine backgrounds in the current game, if the `memset32(vid_mem_front...)` transfer the amount of the data > than what is expected from the destination capacity, then there is unexpected bugs. For example, `vid_mem_front` expects <= (240 * 160) (bytes), but 
+
+        - if when loading the graphics into `vid_mem_front` with the size of `titleBitmapLen` (bytes) = (240 * 161), it is fine for the static bitmap graphic, but when it transits to the regular backgrounds, there is always a defects because of the overflow byte in the regular background graphic which can not be clear!.
+
+        - because we want to reset the content from the bitmap to prepare for the regular backgrounds coming, the `memset32(vid_mem_front...)` in side the function `reset_vram` transfer `titleBitmapLen` (bytes) = (240 * 161) > capacity of `vid_mem_front`, it will causes hanging !. 
+
+        - **THEREFORE, always respect the exact limit of the destination capacity** (with the help from gemini ai).
+
 # General C language
 
 - if a standard `.c` lib is included more than twice, there is no problem, because it is always guarded by `#ifndef .. #define .. #endif`?

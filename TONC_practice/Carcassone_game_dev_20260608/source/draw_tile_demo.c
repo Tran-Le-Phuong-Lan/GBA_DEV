@@ -17,10 +17,14 @@
 #include "tiles-bg1.h"
 #include "carcas_libs.h"
 
-// TODO
 #include <maxmod.h>
 #include "soundbank.h"
 #include "soundbank_bin.h"
+#include "tonc_input.h"
+#include "tonc_memdef.h"
+
+#include"title.h"s
+#include "tonc_memmap.h"
 
 // ===========
 // DEBUG
@@ -157,8 +161,8 @@ void init_reg_obj ()
 void init_reg_bg1 ()
 {
 
-	// == initialize regular background 1
-	REG_BG1CNT= BG_CBB(CBB_0_BG1) | BG_SBB(SBB_0_BG1) | BG_REG_64x64 | BG_WRAP;
+	// // == initialize regular background 1
+	// REG_BG1CNT= BG_CBB(CBB_0_BG1) | BG_SBB(SBB_0_BG1) | BG_REG_64x64 | BG_WRAP;
 	// set the initial position of the screen same as bg2-aff
 	REG_BG_OFS[1]=bg1_pt;
 
@@ -826,7 +830,6 @@ void init_array (u8* array, u16 array_sz)
 	return;
 }
 
-// TODO
 // combine mmVBlank and mmFrame
 void sound_funcs ()
 {
@@ -842,7 +845,6 @@ IWRAM_CODE void isr_master();
 // ===
 void game_loop()
 {
-	// TODO
 	// ===
 	// MUSIC
 	// ===
@@ -1139,7 +1141,6 @@ void game_loop()
 				obj_set_pos(cursor, x, y);
 				// BG MUST BE STATIC
 
-				// TODO
 				// sfx
 				if ((key_tri_horz() != 0)
 					|| (key_tri_vert() != 0))
@@ -1176,7 +1177,6 @@ void game_loop()
 				bg1_pt.y += (24*key_tri_vert());
 				REG_BG_OFS[1]=bg1_pt;
 
-				// TODO
 				// sfx
 				if ((key_tri_horz() != 0)
 					|| (key_tri_vert() != 0))
@@ -1726,7 +1726,6 @@ void game_loop()
 						// adj and match conds are valid, then allow put down the tile
 						if (cnd_flg != 0 && cnd_chk == 0x00001111)
 						{
-							// TODO
 							// sfx
 							mmEffectEx(&sfx_tile_down);
 
@@ -1956,7 +1955,6 @@ void game_loop()
 										// earn points
 										if (not_count)
 										{
-											// TODO
 											// sfx
 											mmEffectEx(&sfx_gain_pnts);
 											
@@ -2028,7 +2026,6 @@ void game_loop()
 							}
 						}
 						else {
-							// TODO
 							// sfx
 							mmEffectEx(&sfx_invalid_tile);
 						}
@@ -2042,7 +2039,6 @@ void game_loop()
 					// rot_dir = rot_dir + 1*key_tri_shoulder();
 					if (key_hit(KEY_R))
 					{
-						// TODO
 						// sfx
 						mmEffectEx(&sfx_cur_rot);
 
@@ -2054,7 +2050,6 @@ void game_loop()
 					}
 					else if (key_hit(KEY_L))
 					{
-						// TODO
 						// sfx
 						mmEffectEx(&sfx_cur_rot);
 
@@ -2756,7 +2751,6 @@ void game_loop()
 					{
 						if (players[0].remained_meeple == 0)
 						{
-							// TODO
 							// sfx
 							mmEffectEx(&sfx_invalid_tile);
 							
@@ -2792,7 +2786,6 @@ void game_loop()
 						}
 						else
 						{
-							// TODO
 							// sfx
 							mmEffectEx(&sfx_gain_pnts);
 							
@@ -2862,7 +2855,6 @@ void game_loop()
 						if (meeple_iter<7)
 							// there is empty meeple to register this feature
 						{
-							// TODO
 							// sfx
 							mmEffectEx(&sfx_meep_down);
 
@@ -2892,7 +2884,6 @@ void game_loop()
 						}
 						else
 						{
-							// TODO
 							// sfx
 							mmEffectEx(&sfx_invalid_tile);
 							
@@ -2930,7 +2921,6 @@ void game_loop()
 				}
 				else
 				{
-					// TODO
 					// sfx
 					mmEffectEx(&sfx_invalid_tile);
 					
@@ -3019,7 +3009,6 @@ void game_loop()
 			&& (current_game_state == GET_TILE))
 		{
 			// should allow to put down the meeple on the last tile
-			// TODO
 
 			// count the ufinished cities for players
 			// CITY
@@ -3477,107 +3466,151 @@ void game_loop()
 	}
 }
 
+void load_gfx()
+{
+	const unsigned int *frontBitmap = titleBitmap;
+    // memcpy32(vid_mem_front, frontBitmap, titleBitmapLen /4);
+	memcpy32(vid_mem_front, frontBitmap, (240 * 160) / 4);
+	memcpy16(&pal_bg_mem[0], titlePal, titlePalLen/2);
+	return;
+}
+
+void reset_vram()
+{
+
+	memset32(vid_mem_front, 0, (240 * 160) / 4);
+	// memcpy32(vid_mem_front, reset_map, titleBitmapLen /4);
+	memcpy16(&pal_bg_mem[0], 0, 256);
+
+}
+
+typedef enum _SYS_STATE {
+	TILE_SCREEN,
+	TRANSIT_SCREEN,
+	MAIN_GAME_LOOP
+} SYS_STATE;
+
 int main()
 {
-	// Init interrupts and VBlank irq.
-	// TODO
-	irq_init(isr_master);
-	irq_add(II_VBLANK, sound_funcs);
+	SYS_STATE sys_state = TILE_SCREEN;
 
-	// #define DCNT_OBJ			0x1000	//!< Enable objects
-	// DCNT_OBJ = set 12th-bit to 1 =
-	// in GBATEK- LCD I/O Display Control, 
-	// it is defined as Screen Display OBJ  (0=Off, 1=On).
-	// #define DCNT_OBJ_1D			0x0040	//!< OBJ-VRAM as array
-	// DCNT_OBJ_1D = set 6th-bit to 1 =
-	// using 1D sprite map mode to load the tile data.
-
-	// BG 0 = for text
-	// BG 1 = meeples, indications..
-	// BG 2 = Carcassonne game map
-	REG_DISPCNT= DCNT_MODE1 | DCNT_BG0 | DCNT_BG1 | DCNT_BG2 | DCNT_OBJ | DCNT_OBJ_1D;
-
-	// init text
-	// Init BG 0 for text on screen entries, using CBB 
-	tte_init_chr4c_b4_default(0, BG_CBB(CBB_0_TEXT)|BG_SBB(SBB_0_TEXT));
-	tte_init_con();
-	// left, top, right, bottom
-	// tte_set_margins(8, 120, 232, 156);
-	//	void win_textbox(int bgnr, int left, int top, int right, int bottom, int bldy)
-	//	bgnr = bg for windows; coordinates in unit [pixel]
-	//			   l,       r,
-	//				  t         b	
-	win_textbox(0, 8, 110, 232, 156, 8);
-
-	init_reg_obj();
-	init_reg_bg();
-
-	// init the OAM, and make sure that 
-	// the all the sprites (all 128 sprites) are hidden at the beginning.
-	// The author inits 128 sprites, 
-	// even though there is only one sprite (= 1 data of a sprite image stored in VRAM).
-	// the function is in `./toolbox.c` 
-	oam_init(obj_buffer, 128);
-	
-	// == 
-	// BG2 aff testing
-	// ==
-	// test background tiles
-	// SAE (screen affine entry) only 8 bit, and we have to write 16/32 bit !!!! because SEs is in VRAM
-	// write 2 DTILEs at once
-	SCR_ENTRY *pse_tiles= bg2_map;
-	// 0th row
-					    // SAE 1, SAE 0 
-	pse_tiles[0*(map_width_unit_tile >> 1) + 0] = 0x0001;
-	pse_tiles[0*(map_width_unit_tile >> 1) + 0] = 0x0200 | pse_tiles[0*(map_width_unit_tile >> 1) + 0];
-						// SAE 3, SAE 2
-	pse_tiles[0*16 + 1] = 0x0302; 
-	pse_tiles[0*16 + 2] = 0x0506; 
-	pse_tiles[0*16 + 3] = 0x0807; 
-	pse_tiles[0*16 + 4] = 0x0A09; 
-	pse_tiles[0*16 + 5] = 0x0C0B; 
-	pse_tiles[0*16 + 6] = 0x0E0D; 
-	pse_tiles[0*16 + 7] = 0x100F;
-					    // SAE 13, SAE 12
-	pse_tiles[0*16 + ((map_width_unit_tile >> 1) - 2)] = 0x1413;
-				// the screen fits only 30 tiles, 
-				// so last 2 tiles can not be seen,
-				// if no screen rolling is applied.
-	pse_tiles[0*16 + 15] = 0x1413;
-
-	// 1st row
-	pse_tiles[1*(map_width_unit_tile >> 1) + 0] = 0x1211;
-	pse_tiles[1*(map_width_unit_tile >> 1) + 1] = 0x1615; 
-
-	// == 
-	// BG1 regular, testing
-	// ==
-	init_reg_bg1 ();
-	// IMPORTANT: bg1 has not been rolled to the same position as bg2 yet,
-	// at the moment bg1 top left corner = screen top left corner. 
-	// regular background SE is always 16-bit, whether reg background is 4bpp/ 8pp
-	SCR_ENTRY *pse_tiles_bg1= bg1_map;
-	// pse_tiles_bg1[0] = bg1_tile_map_id[0][0];
-	// pse_tiles_bg1[1] = bg1_tile_map_id[0][1];
-	// draw the cursor on bg 1
-		int iter_r, iter_col;
-	// int str_idx =1;
-	for (iter_r = 0; iter_r < 3; iter_r++)
+	while (1)
 	{
-		for (iter_col=0; iter_col<3; iter_col++)
-		{
-			COORD_2D iter_coord;
-			u32 sea_idx,se_idx;
-			iter_coord.x = 50 + iter_col;
-			iter_coord.y = 0 + iter_r;
-			wrapping_tile_coord(&iter_coord);
-			sea_idx = map_to_reg_se_index(iter_coord.x, iter_coord.y, bg1_width_unit_tile); 
-			pse_tiles_bg1[sea_idx] = bg1_tile_map_id[0][iter_r*3 + iter_col];
-		}
+		switch (sys_state)
+			{
+				case TILE_SCREEN:
+					{
+						irq_init(NULL);
+						irq_add(II_VBLANK, NULL);
+						load_gfx();
+						REG_DISPCNT= DCNT_MODE4 | DCNT_BG2;
+						while(1)
+						{
+							VBlankIntrWait();
+							key_poll();
+							if (key_hit(KEY_START))
+							{
+								sys_state = TRANSIT_SCREEN;
+								break;
+							}
+
+						}
+
+						break;
+					}
+				case TRANSIT_SCREEN:
+					{
+						// irq_init(NULL);
+						// irq_add(II_VBLANK, NULL);
+						reset_vram();
+						REG_DISPCNT= DCNT_MODE4 | DCNT_BG2;
+						while(1)
+						{
+							VBlankIntrWait();
+							key_poll();
+							if (key_hit(KEY_START))
+							{
+								sys_state = MAIN_GAME_LOOP;
+								// reset_vram();
+								break;
+							}
+
+						}
+						break;
+					}
+				case MAIN_GAME_LOOP:
+					{
+						// Init interrupts and VBlank irq.
+						irq_init(isr_master);
+						irq_add(II_VBLANK, sound_funcs);
+
+						// #define DCNT_OBJ			0x1000	//!< Enable objects
+						// DCNT_OBJ = set 12th-bit to 1 =
+						// in GBATEK- LCD I/O Display Control, 
+						// it is defined as Screen Display OBJ  (0=Off, 1=On).
+						// #define DCNT_OBJ_1D			0x0040	//!< OBJ-VRAM as array
+						// DCNT_OBJ_1D = set 6th-bit to 1 =
+						// using 1D sprite map mode to load the tile data.
+
+						// BG 0 = for text
+						// BG 1 = meeples, indications..
+						// BG 2 = Carcassonne game map
+						REG_DISPCNT= DCNT_MODE1 | DCNT_BG0 | DCNT_BG1 | DCNT_BG2 | DCNT_OBJ | DCNT_OBJ_1D;
+						// REG_DISPCNT= DCNT_MODE1 | DCNT_BG1 | DCNT_BG2 | DCNT_OBJ | DCNT_OBJ_1D;
+
+
+						// ====
+						// init text
+						// ====
+						// Init BG 0 for text on screen entries, using CBB 
+						tte_init_chr4c_b4_default(0, BG_CBB(CBB_0_TEXT)|BG_SBB(SBB_0_TEXT));
+						tte_init_con();
+						// left, top, right, bottom
+						// tte_set_margins(8, 120, 232, 156);
+						//	void win_textbox(int bgnr, int left, int top, int right, int bottom, int bldy)
+						//	bgnr = bg for windows; coordinates in unit [pixel]
+						//			   l,       r,
+						//				  t         b	
+						win_textbox(0, 8, 110, 232, 156, 8);
+
+						//===
+						// init objs
+						//===
+						init_reg_obj();
+
+						// init the OAM, and make sure that 
+						// the all the sprites (all 128 sprites) are hidden at the beginning.
+						// The author inits 128 sprites, 
+						// even though there is only one sprite (= 1 data of a sprite image stored in VRAM).
+						// the function is in `./toolbox.c` 
+						oam_init(obj_buffer, 128);
+						
+						// == 
+						// BG2 aff testing
+						// ==
+						init_reg_bg();
+						// test background tiles
+						// SAE (screen affine entry) only 8 bit, and we have to write 16/32 bit !!!! because SEs is in VRAM
+						// write 2 DTILEs at once
+
+						// == 
+						// BG1 regular, testing
+						// ==
+						init_reg_bg1 ();
+						// IMPORTANT: bg1 has not been rolled to the same position as bg2 yet,
+						// at the moment bg1 top left corner = screen top left corner. 
+						// regular background SE is always 16-bit, whether reg background is 4bpp/ 8pp
+
+						game_loop();
+						break;
+					}
+				default:
+					{
+						break;
+					}
+			}
+
 	}
-
-
-	game_loop();
-
+	
 	return 0;
 }
