@@ -3505,6 +3505,16 @@ int main()
 						load_gfx();
 						REG_DISPCNT= DCNT_MODE4 | DCNT_BG2;
 
+						//===
+						// timer
+						//===
+						// setup the timer 2 for mmFrame
+						// ~ 30ms (using the python file `TONC_practice/calculation.ipynb` to calculate)
+						// REG_TM2D= 65044;
+
+						//===
+						// init text
+						//===
 						// Example code: `libtonc-examples/adv/tte_demo/source/main.c` - func `test_fonts`
 						// 2. Initialize TTE for Mode 4 bitmap text
 						// tte_init_bmp_default(4);              // macro for tte_init_bmp(4, &vwf_default, NULL)
@@ -3520,17 +3530,29 @@ int main()
 
 						tte_set_font_table(fontTable);
 						// P: position, f: font (normal, italics, bold), ci: color from the palette of the current background
-						tte_printf("#{P:100,100;f:2;ci:43}PRESS START#{w:60}");
+						// tte_printf("#{P:100,100;f:2;ci:43}PRESS START#{w:60}");
+
+						u32 cnt =0;
 
 						while(1)
 						{
 							VBlankIntrWait();
 							key_poll();
-							if (key_hit(KEY_START))
+
+							if (key_hit(KEY_ANY))
 							{
 								sys_state = TRANSIT_SCREEN;
 								break;
 							}
+
+							if ((cnt%2) == 0)
+							{
+								tte_printf("#{P:81,101;f:2;ci:43}HOLD START#{w:60}");
+							}
+							else {
+								tte_printf("#{P:80,100;f:2;ci:8}HOLD START#{w:60}");
+							}
+							cnt = cnt+1;
 
 						}
 
