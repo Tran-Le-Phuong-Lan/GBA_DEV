@@ -1,0 +1,78 @@
+[
+  {
+    "arguments": [
+      "/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc",
+      "-g",
+      "-Wall",
+      "-O2",
+      "-mcpu=arm7tdmi",
+      "-mtune=arm7tdmi",
+      "-mthumb",
+      "-mthumb-interwork",
+      "-iquote",
+      "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/title_screen_game/include",
+      "-I/opt/devkitpro/libgba/include",
+      "-I/opt/devkitpro/libtonc/include",
+      "-I/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/title_screen_game/music_data",
+      "-I/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/title_screen_game/build",
+      "-c",
+      "-o",
+      "main.o",
+      "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/title_screen_game/source/main.c"
+    ],
+    "directory": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/title_screen_game/build",
+    "file": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/title_screen_game/source/main.c",
+    "output": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/title_screen_game/build/main.o"
+  },
+  {
+    "arguments": [
+      "/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc",
+      "-x",
+      "assembler-with-cpp",
+      "-g",
+      "-mthumb",
+      "-mthumb-interwork",
+      "-c",
+      "-o",
+      "title-screen_0.o",
+      "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/title_screen_game/source/title-screen_0.s"
+    ],
+    "directory": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/title_screen_game/build",
+    "file": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/title_screen_game/source/title-screen_0.s",
+    "output": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/title_screen_game/build/title-screen_0.o"
+  },
+  {
+    "arguments": [
+      "/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc",
+      "-x",
+      "assembler-with-cpp",
+      "-g",
+      "-mthumb",
+      "-mthumb-interwork",
+      "-c",
+      "-o",
+      "title-screen_sky_1.o",
+      "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/title_screen_game/source/title-screen_sky_1.s"
+    ],
+    "directory": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/title_screen_game/build",
+    "file": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/title_screen_game/source/title-screen_sky_1.s",
+    "output": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/title_screen_game/build/title-screen_sky_1.o"
+  },
+  {
+    "arguments": [
+      "/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc",
+      "-x",
+      "assembler-with-cpp",
+      "-g",
+      "-mthumb",
+      "-mthumb-interwork",
+      "-c",
+      "-o",
+      "title.o",
+      "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/title_screen_game/source/title.s"
+    ],
+    "directory": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/title_screen_game/build",
+    "file": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/title_screen_game/source/title.s",
+    "output": "/home/lantran/GBA_DEV/DELL-GBA/GBA_DEV/TONC_practice/title_screen_game/build/title.o"
+  }
+]
