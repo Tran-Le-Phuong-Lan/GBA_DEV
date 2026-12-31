@@ -3504,6 +3504,24 @@ int main()
 						irq_add(II_VBLANK, NULL);
 						load_gfx();
 						REG_DISPCNT= DCNT_MODE4 | DCNT_BG2;
+
+						// Example code: `libtonc-examples/adv/tte_demo/source/main.c` - func `test_fonts`
+						// 2. Initialize TTE for Mode 4 bitmap text
+						// tte_init_bmp_default(4);              // macro for tte_init_bmp(4, &vwf_default, NULL)
+						tte_init_bmp_default(4);
+						// Or explicit renderer/font:
+						// tte_init_bmp(4, &vwf_default, (fnDrawg)bmp8_drawg_b1cts);
+
+						tte_init_con();
+						const TFont *fontTable[4]=
+						{
+							&verdana9Font, &verdana9iFont, &verdana9bFont, &verdana10Font
+						};
+
+						tte_set_font_table(fontTable);
+						// P: position, f: font (normal, italics, bold), ci: color from the palette of the current background
+						tte_printf("#{P:100,100;f:2;ci:43}PRESS START#{w:60}");
+
 						while(1)
 						{
 							VBlankIntrWait();
@@ -3520,22 +3538,8 @@ int main()
 					}
 				case TRANSIT_SCREEN:
 					{
-						// irq_init(NULL);
-						// irq_add(II_VBLANK, NULL);
 						reset_vram();
-						REG_DISPCNT= DCNT_MODE4 | DCNT_BG2;
-						while(1)
-						{
-							VBlankIntrWait();
-							key_poll();
-							if (key_hit(KEY_START))
-							{
-								sys_state = MAIN_GAME_LOOP;
-								// reset_vram();
-								break;
-							}
-
-						}
+						sys_state = MAIN_GAME_LOOP;
 						break;
 					}
 				case MAIN_GAME_LOOP:
